@@ -377,16 +377,20 @@ onchange="updateOrderPurchaseUrl('${o.id}', this.value)">
     收件信箱：${escapeHtml(o.email || "未填寫")}
   </div>
 
-  <div style="font-size:13px;margin-bottom:10px;">
-    通知狀態：
-    ${
-      o.purchase_notice_sent_at
-      ? `<span style="color:#16a34a;">✅ 已發送
-          ${new Date(o.purchase_notice_sent_at).toLocaleString("zh-TW")}
+<div
+  id="purchase-notice-status-${o.id}"
+  style="font-size:13px;margin-bottom:10px;"
+>
+  通知狀態：
+  ${
+    o.purchase_notice_sent_at
+      ? `<span style="color:#16a34a;">
+           ✅ 已發送
+           ${new Date(o.purchase_notice_sent_at).toLocaleString("zh-TW")}
          </span>`
       : `<span style="color:#ea580c;">尚未發送</span>`
-    }
-  </div>
+  }
+</div>
 
  <button
   type="button"
@@ -562,16 +566,20 @@ ${
     </b>
   </div>
 
-  <div style="font-size:13px;margin-bottom:10px;">
-    通知狀態：
-    ${
-      o.payment_notice_sent_at
-        ? `<span style="color:#16a34a;">
-             ✅ 已發送 ${new Date(o.payment_notice_sent_at).toLocaleString("zh-TW")}
-           </span>`
-        : `<span style="color:#ea580c;">尚未發送</span>`
-    }
-  </div>
+<div
+  id="payment-notice-status-${o.id}"
+  style="font-size:13px;margin-bottom:10px;"
+>
+  通知狀態：
+  ${
+    o.payment_notice_sent_at
+      ? `<span style="color:#16a34a;">
+           ✅ 已發送
+           ${new Date(o.payment_notice_sent_at).toLocaleString("zh-TW")}
+         </span>`
+      : `<span style="color:#ea580c;">尚未發送</span>`
+  }
+</div>
 
   <button
     type="button"
@@ -2156,8 +2164,8 @@ if (sendError) {
       alert("💗 ThaiBuy 可下單通知已成功送出！");
     }
 
-    // 重新讀取訂單，更新通知狀態
-    await loadOrders();
+  // 只更新這筆訂單的可下單通知狀態
+await refreshOrderNoticeStatus(orderId, "purchase");
 
   } catch (err) {
 
@@ -2408,7 +2416,7 @@ window.sendPaymentNotice = async function(orderId) {
       alert("💗 ThaiBuy 補款通知已成功送出！");
     }
 
-    await loadOrders();
+    await refreshOrderNoticeStatus(orderId, "payment");
 
   } catch (err) {
 
@@ -2430,3 +2438,62 @@ window.sendPaymentNotice = async function(orderId) {
   }
 
 };
+
+// ==========================================
+// 寄信成功後，只更新單筆訂單通知狀態
+// 不重新整理整個訂單列表
+// ==========================================
+
+async function refreshOrderNoticeStatus(orderId, type) {
+
+  const { data: order, error } = await supabase
+    .from("orders")
+    .select(`
+      purchase_notice_sent_at,
+      payment_notice_sent_at
+    `)
+    .eq("id", orderId)
+    .single();
+
+  if (error || !order) {
+    console.error("更新通知顯示失敗：", error);
+    return;
+  }
+
+  const isPayment = type === "payment";
+
+  const elementId = isPayment
+    ? `payment-notice-status-${orderId}`
+    : `purchase-notice-status-${orderId}`;
+
+  const sentAt = isPayment
+    ? order.payment_notice_sent_at
+    : order.purchase_notice_sent_at;
+
+  const box = document.getElementById(elementId);
+
+  if (!box) return;
+
+  if (sentAt) {
+
+    const date = new Date(sentAt)
+      .toLocaleString("zh-TW");
+
+    box.innerHTML = `
+      通知狀態：
+      <span style="color:#16a34a;">
+        ✅ 已發送 ${escapeHtml(date)}
+      </span>
+    `;
+
+  } else {
+
+    box.innerHTML = `
+      通知狀態：
+      <span style="color:#ea580c;">
+        尚未發送
+      </span>
+    `;
+
+  }
+}
