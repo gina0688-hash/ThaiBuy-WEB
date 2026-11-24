@@ -2331,10 +2331,14 @@ window.sendPaymentNotice = async function(orderId) {
     return;
   }
 
-  if (order.second_payment_status !== "unpaid") {
-    alert("❌ 這筆訂單不是尚未補款狀態");
-    return;
-  }
+const paymentStatus = String(
+  order.second_payment_status || "unpaid"
+).trim();
+
+if (paymentStatus !== "unpaid") {
+  alert("❌ 這筆訂單不是尚未補款狀態");
+  return;
+}
 
   // 3. 已寄送過的提醒
   if (order.payment_notice_sent_at) {
