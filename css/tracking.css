@@ -1,0 +1,442 @@
+/* ========================================
+   ThaiBuy 前台貨態狀況
+   ======================================== */
+
+body{
+  background:
+    radial-gradient(
+      circle at top left,
+      #fff4ea 0%,
+      #fff9f5 36%,
+      #ffffff 74%
+    );
+  color:#4f433c;
+  font-family:"Segoe UI","Microsoft JhengHei",sans-serif;
+}
+
+.tracking-page{
+  max-width:1080px;
+  margin:40px auto 64px;
+  padding:0 20px;
+}
+
+/* ========================================
+   頁首公告
+   ======================================== */
+
+.tracking-hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(
+    135deg,
+    #ffbe7a 0%,
+    #ff9e58 55%,
+    #ff7f11 100%
+  );
+  border-radius:28px;
+  padding:32px 28px 24px;
+  margin-bottom:24px;
+  color:#fff;
+  box-shadow:0 12px 30px rgba(255,127,17,0.15);
+}
+
+.tracking-hero::before{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.14);
+  top:-80px;
+  right:-45px;
+}
+
+.tracking-hero::after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.10);
+  left:-30px;
+  bottom:-45px;
+}
+
+.tracking-hero > *{
+  position:relative;
+  z-index:1;
+}
+
+.hero-badge{
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.28);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.tracking-hero h2{
+  margin:0 0 10px;
+  font-size:32px;
+  font-weight:800;
+  color:#fff;
+}
+
+.tracking-hero p{
+  margin:0;
+  font-size:15px;
+  line-height:1.9;
+  max-width:780px;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.meta-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.28);
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+}
+
+.hero-note{
+  margin-top:16px;
+  background:rgba(255,255,255,0.16);
+  border-left:4px solid #fff0d8;
+  border-radius:12px;
+  padding:12px 14px;
+  line-height:1.8;
+  font-size:13px;
+}
+
+/* ========================================
+   搜尋及篩選
+   ======================================== */
+
+.tracking-filter{
+  background:#fff;
+  border:1px solid #f1ddd2;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:26px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.03);
+}
+
+.filter-title{
+  font-size:16px;
+  font-weight:800;
+  color:#b76a36;
+  margin-bottom:14px;
+}
+
+.tracking-filter input[type="search"],
+.tracking-filter select{
+  width:100%;
+  box-sizing:border-box;
+  padding:11px 13px;
+  margin:0;
+  border:1px solid #e8d9cc;
+  border-radius:9px;
+  color:#4f433c;
+  background:#fffdfb;
+  font-size:14px;
+}
+
+.tracking-filter input:focus,
+.tracking-filter select:focus{
+  outline:none;
+  border-color:#efa36b;
+  box-shadow:0 0 0 3px #fff0e2;
+}
+
+.filter-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+
+.filter-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+  color:#9a8576;
+  font-size:13px;
+}
+
+.completed-toggle{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#7a6558;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.completed-toggle input{
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:#e9781f;
+}
+
+/* ========================================
+   月份分組
+   ======================================== */
+
+.tracking-list{
+  display:grid;
+  gap:26px;
+}
+
+.month-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.month-title{
+  border-left:5px solid #ff9c58;
+  padding-left:12px;
+  color:#4a0d12;
+  font-size:20px;
+  font-weight:800;
+}
+
+.month-count{
+  font-size:12px;
+  color:#a18b7c;
+}
+
+.month-card{
+  background:#fff;
+  border:1px solid #f1ddd2;
+  border-radius:18px;
+  padding:0 20px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.025);
+}
+
+/* ========================================
+   商品貨態
+   ======================================== */
+
+.tracking-item{
+  padding:18px 0;
+}
+
+.tracking-item:not(:last-child){
+  border-bottom:1px solid #f3e8df;
+}
+
+.tracking-item-main{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+}
+
+.tracking-product-name{
+  flex:1;
+  min-width:0;
+  color:#4a0d12;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+
+.tracking-stage{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:7px 13px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.tracking-note{
+  margin-top:9px;
+  color:#7a6558;
+  background:#fff9f4;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:13px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.tracking-date{
+  margin-top:8px;
+  color:#a18b7c;
+  font-size:12px;
+}
+
+/* ========================================
+   貨態顏色
+   ======================================== */
+
+.stage-order_open{
+  background:#e9f4e9;
+  color:#417b4c;
+}
+
+.stage-order_closed{
+  background:#eeeae6;
+  color:#7c7066;
+}
+
+.stage-official_pending{
+  background:#fff2db;
+  color:#956b26;
+}
+
+.stage-warehouse{
+  background:#e8eff8;
+  color:#52799c;
+}
+
+.stage-packing{
+  background:#f1eaf8;
+  color:#80649d;
+}
+
+.stage-customs{
+  background:#eae7f7;
+  color:#74619a;
+}
+
+.stage-checking{
+  background:#e8f3f2;
+  color:#48837e;
+}
+
+.stage-ready_to_order{
+  background:#fff0e2;
+  color:#b87545;
+}
+
+.stage-preparing_shipment{
+  background:#ffeadb;
+  color:#bd672c;
+}
+
+.stage-completed{
+  background:#e7eee9;
+  color:#6a8270;
+}
+
+.stage-unknown{
+  background:#eee;
+  color:#777;
+}
+
+/* ========================================
+   無資料
+   ======================================== */
+
+.tracking-empty{
+  background:#fff;
+  border:1px dashed #e5d5c8;
+  border-radius:16px;
+  padding:32px 18px;
+  text-align:center;
+  color:#9a8576;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .tracking-page{
+    margin:24px auto 40px;
+    padding:0 14px;
+  }
+
+  .tracking-hero{
+    padding:24px 18px;
+    border-radius:20px;
+  }
+
+  .tracking-hero h2{
+    font-size:26px;
+  }
+
+  .tracking-hero p{
+    font-size:14px;
+  }
+
+  .tracking-filter{
+    padding:15px;
+    border-radius:14px;
+  }
+
+  .filter-grid{
+    gap:8px;
+  }
+
+  .tracking-filter select{
+    min-width:0;
+    font-size:13px;
+    padding:10px 8px;
+  }
+
+  .month-title{
+    font-size:18px;
+  }
+
+  .month-card{
+    padding:0 14px;
+    border-radius:14px;
+  }
+
+  .tracking-item{
+    padding:15px 0;
+  }
+
+  .tracking-item-main{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .tracking-product-name{
+    font-size:15px;
+  }
+
+  .tracking-stage{
+    font-size:12px;
+    padding:5px 10px;
+  }
+
+  .tracking-note{
+    font-size:12px;
+  }
+
+  .tracking-date{
+    font-size:11px;
+  }
+}

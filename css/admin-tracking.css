@@ -1,0 +1,431 @@
+/* ========================================
+   ThaiBuy 後台貨態管理
+   ======================================== */
+
+body{
+  background:#f7f5f2;
+}
+
+.tracking-admin{
+  max-width:1500px;
+  margin:28px auto;
+  padding:0 24px 40px;
+}
+
+.page-heading h2{
+  margin:0 0 6px;
+  color:var(--brand-red-brown);
+}
+
+.page-heading p{
+  margin:0 0 24px;
+  color:#938175;
+  font-size:14px;
+}
+
+/* 統計區 */
+
+.tracking-summary{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.summary-item{
+  background:white;
+  border:1px solid #eee2d9;
+  border-radius:14px;
+  padding:18px;
+}
+
+.summary-item span{
+  display:block;
+  color:#938175;
+  font-size:13px;
+}
+
+.summary-item strong{
+  display:block;
+  margin-top:8px;
+  font-size:28px;
+  color:#4a0d12;
+}
+
+/* 卡片 */
+
+.tracking-admin .card{
+  padding:20px;
+  border-radius:14px;
+  border:1px solid #eee2d9;
+  box-shadow:0 3px 12px rgba(0,0,0,0.03);
+}
+
+.tracking-admin .card h3{
+  margin:0 0 18px;
+  font-size:17px;
+  color:#b76a36;
+}
+
+/* 新增表單 */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:14px;
+}
+
+.form-group{
+  min-width:0;
+}
+
+.form-group.full{
+  grid-column:1 / -1;
+}
+
+.form-group label{
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  color:#69564a;
+  margin-bottom:6px;
+}
+
+.form-group small{
+  font-size:12px;
+  color:#aa9688;
+}
+
+.tracking-admin input,
+.tracking-admin select{
+  box-sizing:border-box;
+  margin:0;
+  padding:9px 10px;
+  font-size:13px;
+  border:1px solid #e5d9d0;
+  border-radius:6px;
+  background:white;
+  color:#4f433c;
+}
+
+.tracking-admin input:focus,
+.tracking-admin select:focus{
+  outline:none;
+  border-color:#ef9d60;
+  box-shadow:0 0 0 2px #fff0e2;
+}
+
+.btn-row{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:18px;
+}
+
+.tracking-admin button{
+  width:auto;
+  margin:0;
+  padding:10px 15px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.tracking-admin button:disabled{
+  opacity:0.55;
+  cursor:not-allowed;
+}
+
+/* 搜尋及篩選 */
+
+.table-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+#recordCount,
+#selectedCount{
+  color:#938175;
+  font-size:13px;
+}
+
+.filter-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.filter-row input[type="text"]{
+  flex:1;
+  min-width:180px;
+  width:auto;
+}
+
+.filter-row select{
+  width:155px;
+}
+
+.checkbox-label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  font-size:13px;
+}
+
+.tracking-admin input[type="checkbox"]{
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:#e9781f;
+  cursor:pointer;
+}
+
+/* 批次操作 */
+
+.batch-toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px;
+  background:#fff7ef;
+  border:1px solid #f1e0d3;
+  border-radius:8px;
+  margin-bottom:14px;
+}
+
+.batch-toolbar select{
+  width:190px;
+}
+
+#saveTrackingBtn{
+  margin-left:auto;
+}
+
+/* Excel 表格 */
+
+.tracking-table-wrap{
+  width:100%;
+  overflow:auto;
+  max-height:65vh;
+  border:1px solid #e7ddd5;
+  border-radius:8px;
+}
+
+.tracking-table{
+  width:100%;
+  min-width:1150px;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:13px;
+}
+
+.tracking-table th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#f5e9de;
+  color:#76533c;
+  text-align:left;
+  padding:12px 10px;
+  white-space:nowrap;
+  border-bottom:1px solid #dfd0c4;
+  border-right:1px solid #e7ddd5;
+}
+
+.tracking-table td{
+  padding:8px;
+  border-bottom:1px solid #eee7e1;
+  border-right:1px solid #eee7e1;
+  vertical-align:middle;
+}
+
+.tracking-table th:last-child,
+.tracking-table td:last-child{
+  border-right:none;
+}
+
+.tracking-table tbody tr:nth-child(even){
+  background:#fcfaf8;
+}
+
+.tracking-table tbody tr:hover{
+  background:#fff5eb;
+}
+
+.tracking-table tbody tr.is-dirty{
+  background:#fff3da;
+}
+
+.tracking-table tbody tr.is-hidden{
+  color:#9a8e85;
+}
+
+/* 欄位寬度 */
+
+.tracking-table th:nth-child(1){
+  width:32px;
+}
+
+.tracking-table th:nth-child(2){
+  width:125px;
+}
+
+.tracking-table th:nth-child(3){
+  min-width:220px;
+}
+
+.tracking-table th:nth-child(4){
+  width:155px;
+}
+
+.tracking-table th:nth-child(5){
+  min-width:180px;
+}
+
+.tracking-table th:nth-child(6){
+  width:55px;
+}
+
+.tracking-table th:nth-child(7){
+  width:45px;
+}
+
+.tracking-table th:nth-child(8){
+  width:135px;
+}
+
+.tracking-table th:nth-child(9){
+  width:55px;
+}
+
+.tracking-table input,
+.tracking-table select{
+  width:100%;
+  min-width:0;
+  padding:7px 6px;
+}
+
+.tracking-table .series-cell{
+  font-weight:600;
+  line-height:1.6;
+}
+
+.tracking-table .date-cell{
+  color:#938175;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.tracking-table .center-cell{
+  text-align:center;
+}
+
+.tracking-table .delete-btn{
+  padding:6px 9px;
+  color:#c75e58;
+  background:#fcebe9;
+}
+
+/* 貨態配色 */
+
+.stage-order_open{
+  background:#e9f4e9 !important;
+  color:#417b4c !important;
+}
+
+.stage-order_closed{
+  background:#eeeae6 !important;
+  color:#7c7066 !important;
+}
+
+.stage-official_pending{
+  background:#fff2db !important;
+  color:#956b26 !important;
+}
+
+.stage-warehouse{
+  background:#e8eff8 !important;
+  color:#52799c !important;
+}
+
+.stage-packing,
+.stage-customs{
+  background:#f1eaf8 !important;
+  color:#80649d !important;
+}
+
+.stage-checking{
+  background:#e8f3f2 !important;
+  color:#48837e !important;
+}
+
+.stage-ready_to_order,
+.stage-preparing_shipment{
+  background:#ffeadb !important;
+  color:#bd672c !important;
+}
+
+.stage-completed{
+  background:#e7eee9 !important;
+  color:#6a8270 !important;
+}
+
+.table-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  font-size:12px;
+  color:#9a8576;
+}
+
+.empty-text{
+  text-align:center;
+  padding:30px !important;
+  color:#9a8576;
+}
+
+/* 手機版 */
+
+@media(max-width:768px){
+
+  .tracking-admin{
+    padding:0 12px 24px;
+    margin:20px auto;
+  }
+
+  .tracking-summary{
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+  .form-grid{
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+  .tracking-admin .card{
+    padding:14px;
+  }
+
+  .filter-row input[type="text"]{
+    flex-basis:100%;
+  }
+
+  .filter-row select{
+    flex:1;
+    min-width:130px;
+  }
+
+  #saveTrackingBtn{
+    margin-left:0;
+  }
+
+  .tracking-table-wrap{
+    max-height:60vh;
+  }
+}
