@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/page/wallet-query.html",
+      "destination": "/page/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/js/wallet-query.js",
+      "destination": "/page/index.html",
+      "permanent": false
+    }
+  ]
+}
