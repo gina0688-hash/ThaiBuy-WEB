@@ -427,6 +427,9 @@ const deposit_required =
   const preorder_note = document.getElementById("preorder_note").value.trim()
 const payment_method = document.getElementById("payment_method").value.trim()
 const second_payment_rule = document.getElementById("second_payment_rule").value
+
+const event_registration_enabled =
+  document.getElementById("event_registration_enabled").value === "true"
 const shipping_method = document.getElementById("shipping_method").value.trim()
 
   let productId = null
@@ -449,6 +452,7 @@ const shipping_method = document.getElementById("shipping_method").value.trim()
   preorder_note,
   payment_method,
   second_payment_rule,
+  event_registration_enabled,
   shipping_method,
   series_id,
   is_active
@@ -484,6 +488,7 @@ const shipping_method = document.getElementById("shipping_method").value.trim()
   preorder_note,
   payment_method,
   second_payment_rule,
+  event_registration_enabled,
   shipping_method,
   series_id,
   is_active
@@ -781,7 +786,20 @@ const hasMoreThanThree = variantLines.length > 3
 const visibleVariantLines = isExpanded ? variantLines : variantLines.slice(0, 3)
 
 div.innerHTML = `
-  <b>${p.name}</b>
+    <b>${p.name}</b>
+
+  ${p.event_registration_enabled === true
+    ? `<span style="
+        margin-left:8px;
+        padding:3px 8px;
+        border-radius:6px;
+        background:#fce7f3;
+        color:#be185d;
+        font-size:12px;
+        font-weight:bold;
+      ">🎫 活動登記</span>`
+    : ""
+  }
   <span style="margin-left:8px; color:${p.is_active ? 'green' : 'red'};">
     ${p.is_active ? '上架中' : '已下架'}
   </span>
@@ -961,6 +979,8 @@ document.getElementById("deposit_amount").value = product.deposit_amount || 0
 document.getElementById("preorder_note").value = product.preorder_note || ""
 document.getElementById("payment_method").value = product.payment_method || ""
 document.getElementById("second_payment_rule").value = product.second_payment_rule || "none"
+document.getElementById("event_registration_enabled").value =
+  String(product.event_registration_enabled === true)
 document.getElementById("shipping_method").value = product.shipping_method || ""
 document.getElementById("is_active").value = String(product.is_active)
 
@@ -1047,6 +1067,7 @@ document.getElementById("deposit_required").value = "false"
   document.getElementById("preorder_note").value = ""
 document.getElementById("payment_method").value = ""
 document.getElementById("second_payment_rule").value = "none"
+document.getElementById("event_registration_enabled").value = "false"
 document.getElementById("shipping_method").value = ""
   document.getElementById("series_id").value = ""
   document.getElementById("is_active").value = "true"

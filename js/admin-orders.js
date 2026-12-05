@@ -34,10 +34,17 @@ const keyword = document.getElementById("searchInput")?.value.trim() || ""
 const statusFilter = document.getElementById("statusFilter")?.value || "all"
 const adminStatusFilter = document.getElementById("adminStatusFilter")?.value || "all"
 
-  let query = supabase
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false })
+let query = supabase
+  .from("orders")
+  .select(`
+    *,
+    order_event_registrations (
+      id,
+      product_id,
+      product_name
+    )
+  `)
+  .order("created_at", { ascending: false })
 
   // ⭐ 搜尋
 if(keyword){
@@ -280,6 +287,20 @@ ${
   : ""
 }
  📦 ${items.length}項商品
+
+ ${
+  o.order_event_registrations?.length > 0
+  ? `<span style="
+      margin-left:6px;
+      padding:3px 8px;
+      border-radius:6px;
+      background:#fce7f3;
+      color:#be185d;
+      font-size:12px;
+      font-weight:bold;
+    ">🎫 活動登記</span>`
+  : ""
+}
 
 ${
   items.some(i=>i.status==="cancelled")
@@ -600,6 +621,58 @@ ${
 
 </div>
 
+  
+
+${
+  o.order_event_registrations?.length > 0
+  ? `
+    <div style="
+      margin:12px 0;
+      padding:12px;
+      border:1px solid #f5c6d8;
+      border-radius:10px;
+      background:#fff4f8;
+    ">
+
+      <div style="
+        font-weight:bold;
+        color:#be185d;
+        margin-bottom:10px;
+      ">
+        🎫 活動登記資料
+      </div>
+
+      ${o.order_event_registrations.map(r => `
+        <div style="margin-bottom:6px;">
+          ${escapeHtml(r.product_name)}
+        </div>
+      `).join("")}
+
+      <button
+        type="button"
+        onclick="loadEventRegistrations('${o.id}')"
+        style="
+          background:#ec4899;
+          color:white;
+          border:none;
+          padding:7px 12px;
+          border-radius:6px;
+          cursor:pointer;
+          margin-top:8px;
+        "
+      >
+        查看／收合護照資料
+      </button>
+
+      <div
+        id="event-registration-${o.id}"
+        style="display:none;margin-top:10px;"
+      ></div>
+
+    </div>
+  `
+  : ""
+}
         <b>商品：</b><br>
         ${items.map(i=>{
 
@@ -2500,4 +2573,87 @@ async function refreshOrderNoticeStatus(orderId, type) {
     `;
 
   }
+}
+
+// ======================================
+// 活動登記：查看護照資料
+// ======================================
+
+window.loadEventRegistrations = async function(orderId){
+
+  const box = document.getElementById(
+    `event-registration-${orderId}`
+  )
+
+  if(!box) return
+
+  if(box.style.display === "block"){
+    box.style.display = "none"
+    box.innerHTML = ""
+    return
+  }
+
+  box.style.display = "block"
+  box.textContent = "讀取中..."
+
+  const { data, error } = await supabase
+    .from("order_event_registrations")
+    .select(`
+      product_name,
+      passport_name,
+      passport_number,
+      created_at
+    `)
+    .eq("order_id", orderId)
+    .order("created_at", { ascending: true })
+
+  if(box.style.display !== "block") return
+
+  if(error){
+    box.textContent = "活動登記資料讀取失敗"
+    return
+  }
+
+  if(!data || data.length === 0){
+    box.textContent = "目前沒有活動登記資料"
+    return
+  }
+
+  box.innerHTML = data.map(r => `
+    <div style="
+      background:white;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #fbcfe8;
+      margin-bottom:8px;
+      line-height:1.8;
+    ">
+
+      <div style="
+        font-weight:bold;
+        color:#be185d;
+      ">
+        ${escapeHtml(r.product_name)}
+      </div>
+
+      <div>
+        護照英文姓名：
+        <b>${escapeHtml(r.passport_name)}</b>
+      </div>
+
+      <div>
+        護照號碼：
+        <b>${escapeHtml(r.passport_number)}</b>
+      </div>
+
+      <div style="
+        font-size:12px;
+        color:#6b7280;
+      ">
+        登記時間：
+        ${new Date(r.created_at).toLocaleString("zh-TW")}
+      </div>
+
+    </div>
+  `).join("")
 }

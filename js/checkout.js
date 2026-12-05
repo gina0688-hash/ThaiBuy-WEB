@@ -12,6 +12,9 @@ function escapeHtml(str){
 
 let cart = getCart()
 let isSubmitting = false
+let eventProducts = []
+let eventProductsLoaded = false
+
 function getOriginalItemsTotal(){
   return cart.reduce((sum, item) => {
     return sum + Number(item.original_price || 0) * Number(item.quantity || 1)
@@ -208,6 +211,189 @@ async function validateCartWithLatestData(){
   return { ok: !hasError }
 }
 
+// ======================================
+// 活動登記：讀取購物車內的活動商品
+// ======================================
+
+async function loadEventProducts(){
+
+  eventProductsLoaded = false
+
+  const section = document.getElementById(
+    "eventRegistrationSection"
+  )
+
+  const productIds = [...new Set(
+    cart.map(i => i.product_id).filter(Boolean)
+  )]
+
+  if(productIds.length === 0){
+    eventProducts = []
+    eventProductsLoaded = true
+    renderEventRegistration()
+    return
+  }
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, name, event_registration_enabled")
+    .in("id", productIds)
+
+  if(error){
+    console.error("活動商品讀取失敗:", error)
+
+    if(section){
+      section.style.display = "block"
+      document.getElementById(
+        "eventRegistrationList"
+      ).textContent = "活動資料載入失敗，請重新整理頁面。"
+    }
+
+    return
+  }
+
+  eventProducts = (data || []).filter(
+    p => p.event_registration_enabled === true
+  )
+
+  eventProductsLoaded = true
+
+  renderEventRegistration()
+}
+
+// ======================================
+// 活動登記：顯示填寫區塊
+// ======================================
+
+function renderEventRegistration(){
+
+  const section = document.getElementById(
+    "eventRegistrationSection"
+  )
+
+  const list = document.getElementById(
+    "eventRegistrationList"
+  )
+
+  if(!section || !list) return
+
+  if(eventProducts.length === 0){
+    section.style.display = "none"
+    list.innerHTML = ""
+    return
+  }
+
+  section.style.display = "block"
+
+  list.innerHTML = eventProducts.map(p => `
+    <div style="
+      margin-top:12px;
+      padding:14px;
+      border:1px solid #f5c6d8;
+      border-radius:10px;
+      background:#fff4f8;
+    ">
+
+      <div style="
+        font-weight:bold;
+        color:#be185d;
+        margin-bottom:10px;
+      ">
+        🎫 ${escapeHtml(p.name)}
+      </div>
+
+      <label style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        cursor:pointer;
+      ">
+        <input
+          type="checkbox"
+          id="eventJoin-${p.id}"
+          onchange="toggleEventFields('${p.id}')"
+          style="width:auto;"
+        >
+        <span>我要參加活動登記</span>
+      </label>
+
+      <div
+        id="eventFields-${p.id}"
+        style="display:none;margin-top:14px;"
+      >
+
+        <div class="form-grid two-col">
+
+          <div class="field full">
+            <label>護照英文姓名（必填）</label>
+            <input
+              id="passportName-${p.id}"
+              placeholder="請依護照英文姓名填寫"
+              autocomplete="off"
+              maxlength="150"
+            >
+          </div>
+
+          <div class="field full">
+            <label>護照號碼（必填）</label>
+            <input
+              id="passportNumber-${p.id}"
+              placeholder="請填寫護照號碼"
+              autocomplete="off"
+              maxlength="30"
+            >
+          </div>
+
+        </div>
+
+        <small style="
+          display:block;
+          color:#9d174d;
+          margin-top:8px;
+          line-height:1.7;
+        ">
+          勾選參加活動即表示同意提供上述資料，
+          供 ThaiBuy 及活動主辦單位辦理本次活動登記使用。
+          請務必確認資料正確。
+        </small>
+
+      </div>
+    </div>
+  `).join("")
+}
+
+// ======================================
+// 活動登記：展開或隱藏護照欄位
+// ======================================
+
+window.toggleEventFields = function(productId){
+
+  const checked = document.getElementById(
+    `eventJoin-${productId}`
+  )?.checked
+
+  const fields = document.getElementById(
+    `eventFields-${productId}`
+  )
+
+  const passportName = document.getElementById(
+    `passportName-${productId}`
+  )
+
+  const passportNumber = document.getElementById(
+    `passportNumber-${productId}`
+  )
+
+  if(!fields) return
+
+  fields.style.display = checked ? "block" : "none"
+
+  if(!checked){
+    if(passportName) passportName.value = ""
+    if(passportNumber) passportNumber.value = ""
+  }
+}
+
 function render(){
   const summary = document.getElementById("orderSummary")
   summary.innerHTML = ""
@@ -311,6 +497,55 @@ const shippingFee = shippingMethod === "交貨便"
       : ""
   }
 }
+// ======================================
+// 活動登記：收集及驗證資料
+// ======================================
+
+function collectEventRegistrations(){
+
+  if(!eventProductsLoaded){
+    alert("活動資料尚未載入完成，請重新整理或稍後再試")
+    return null
+  }
+
+  const registrations = []
+
+  for(const p of eventProducts){
+
+    const checked = document.getElementById(
+      `eventJoin-${p.id}`
+    )?.checked
+
+    if(!checked) continue
+
+    const passportName = document.getElementById(
+      `passportName-${p.id}`
+    )?.value.trim() || ""
+
+    const passportNumber = document.getElementById(
+      `passportNumber-${p.id}`
+    )?.value.trim() || ""
+
+    if(!passportName){
+      alert(`請填寫「${p.name}」的護照英文姓名`)
+      return null
+    }
+
+    if(!passportNumber){
+      alert(`請填寫「${p.name}」的護照號碼`)
+      return null
+    }
+
+    registrations.push({
+      product_id: p.id,
+      passport_name: passportName.toUpperCase(),
+      passport_number: passportNumber.toUpperCase()
+    })
+  }
+
+  return registrations
+}
+
 
 window.submitOrder = async function(){
   if(isSubmitting){
@@ -410,6 +645,12 @@ window.submitOrder = async function(){
     return
   }
 
+const eventRegistrations = collectEventRegistrations()
+
+if(eventRegistrations === null){
+  return
+}
+
   const hasLimitedDeposit = cart.some(i =>
     i.preorder_type === "limited" && i.deposit_required
   )
@@ -459,7 +700,7 @@ if(!validation.ok){
 
   return
 }
- const { data, error } = await supabase.rpc("create_order_with_items_and_stock", {
+ const { data, error } = await supabase.rpc("create_order_with_event_registration", {
   p_customer_name: name,
   p_phone: phone,
   p_community_name: communityName || null,
@@ -476,13 +717,14 @@ if(!validation.ok){
   p_shipping_fee_mode: shippingMethod === "交貨便" ? c2cFeeMode : null,
   p_receiver_name: shippingMethod === "交貨便" ? receiverName : null,
   p_receiver_phone: shippingMethod === "交貨便" ? receiverPhone : null,
-  p_store_name: shippingMethod === "交貨便" ? storeName : null,
-  p_store_code: shippingMethod === "交貨便" ? storeCode : null,
-  p_items: rpcItems
+p_store_name: shippingMethod === "交貨便" ? storeName : null,
+p_store_code: shippingMethod === "交貨便" ? storeCode : null,
+p_items: rpcItems,
+p_event_registrations: eventRegistrations
 })
 
   if(error){
-    console.error("create_order_with_items_and_stock error:", error)
+    console.error("create_order_with_event_registration error:", error)
     alert(`訂單建立失敗：${error.message || "未知錯誤"}`)
     return
   }
@@ -527,3 +769,4 @@ window.refreshCheckout = function(){
 }
 
 render()
+loadEventProducts()
