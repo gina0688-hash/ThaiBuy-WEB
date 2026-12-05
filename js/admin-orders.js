@@ -1031,9 +1031,14 @@ window.updateStatus = async function(id, status){
 // ⭐ 補款開關
 window.updateSecondPayment = async function(id, value){
 
+  const updateData = {
+    need_second_payment: value,
+    second_payment_status: value ? "unpaid" : "paid"
+  }
+
   const { error } = await supabase
     .from("orders")
-    .update({ need_second_payment: value })
+    .update(updateData)
     .eq("id", id)
 
   if(error){
@@ -1042,7 +1047,6 @@ window.updateSecondPayment = async function(id, value){
     return
   }
 
-  await recalcOrder(id)
   alert("二補狀態已更新，畫面未重整，請手動F5查看")
 }
 
