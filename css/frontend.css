@@ -1119,3 +1119,15 @@ body.thai-frontend:has(.shop-page){
     font-size:12px;
   }
 }
+
+@media(max-width:768px){
+
+  .thai-frontend .product-card{
+    margin-bottom:0;
+  }
+
+  .thai-frontend .product-section-grid{
+    gap:12px;
+  }
+
+}
