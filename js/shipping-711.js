@@ -38,7 +38,7 @@ async function loadMarkets(){
 
       <a
         class="market-link"
-       href="${safeUrl(item.market_url)}"
+       href="${escapeHtml(safeUrl(item.market_url))}"
         target="_blank"
         rel="noopener noreferrer"
       >

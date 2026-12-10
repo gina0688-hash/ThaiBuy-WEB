@@ -1,97 +1,124 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
+
   <meta charset="UTF-8">
-  <title>賣貨便專區</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>賣貨便專區｜ThaiBuy</title>
 
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/shipping-711.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/shipping-711-v2.css">
+
 </head>
-<body>
 
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">泰國代購</div>
-    </div>
-  </div>
+<body class="thai-frontend tb-shipping711-page">
 
-  <div class="topbar-nav">
-    <a href="./index.html" class="topbar-link">商品頁</a>
-    <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-    <a href="./notice.html" class="topbar-link">購物須知</a>
-    <a href="./tracking.html" class="topbar-link">貨態狀況</a>
-    <a href="./shipping.html" class="topbar-link">運送須知</a>
-    <a href="./contact.html" class="topbar-link">聯繫方式</a>
-     <a href="./shipping-711.html" class="topbar-link active">賣貨便</a>
-     <a href="./news.html" class="topbar-link">最新活動</a>
-  </div>
-</div>
 
-<div class="shipping711-page">
+<!-- 共用品牌頁首 -->
+
+<div id="site-header"></div>
+
+
+<main class="shipping711-page">
+
+
+  <!-- ========================================
+       頁面標題
+       ======================================== -->
 
   <section class="shipping711-hero">
-    <div class="hero-badge">THAI BUY 取貨連結</div>
+
+    <div class="hero-badge">
+      THAI BUY 取貨連結
+    </div>
+
     <h1>賣貨便專區</h1>
+
     <p>
-      這裡會提供 THAI BUY 指定的賣貨便賣場連結，請找尋自己下單的品項賣場進行下單。<br>
-      下單前請先再次確認賣場內的名稱是否是自己的名字。<br>
-      若是發現自己的品項被下走了，請立即聯繫我們。
+      這裡會提供 THAI BUY 指定的賣貨便賣場連結，
+      請找尋自己訂購商品所對應的賣場進行下單。
     </p>
+
+    <p>
+      下單前請再次確認賣場內的品項名稱是否為自己的名字。
+      若發現自己的品項已被其他人下單，請立即聯繫我們。
+    </p>
+
   </section>
+
+
+  <!-- ========================================
+       下單提醒
+       ======================================== -->
 
   <section class="warning-box">
-    <div class="warning-icon">⚠️</div>
-    <div>
-      <h3>下單前請務必確認</h3>
-      <p>請勿下單到其他人的單子，僅限下單 <b>有自己名稱的品項</b>，若下錯訂單，請立即聯繫我們。</p>
+
+    <div class="warning-icon">
+      ⚠️
     </div>
+
+    <div class="warning-content">
+
+      <h3>下單前請務必確認</h3>
+
+      <p>
+        請勿下單到其他人的單子，
+        僅限下單 <b>有自己名稱的品項</b>。
+        若不慎下錯訂單，請立即聯繫我們。
+      </p>
+
+    </div>
+
   </section>
+
+
+  <!-- ========================================
+       目前開放賣場
+       由 shipping-711.js 動態載入
+       ======================================== -->
 
   <section class="shipping711-card">
-    <div class="section-title">目前可下單賣場</div>
-    <div id="marketList" class="market-list">
-      <div class="loading-box">載入中...</div>
+
+    <div class="section-title">
+      目前可下單賣場
     </div>
+
+    <div id="marketList"
+         class="market-list"
+         aria-live="polite">
+
+      <div class="loading-box">
+        載入中...
+      </div>
+
+    </div>
+
   </section>
 
-</div>
 
-<footer class="site-footer">
+</main>
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
+<!-- 共用品牌頁尾 -->
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+<div id="site-footer"></div>
 
-  <div class="footer-divider"></div>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
+<!-- 共用品牌版型 -->
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
+<script src="../js/frontend-layout.js"></script>
 
-</footer>
+
+<!-- 原本賣貨便功能 -->
 
 <script type="module" src="../js/shipping-711.js"></script>
+
+
 </body>
+
 </html>

@@ -1,0 +1,538 @@
+/* ========================================
+   ThaiBuy 賣貨便專區 V2
+   ======================================== */
+
+body.thai-frontend.tb-shipping711-page{
+  margin:0;
+
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* ========================================
+   頁面內容
+   ======================================== */
+
+.tb-shipping711-page .shipping711-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.tb-shipping711-page .shipping711-hero{
+  padding-bottom:26px;
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-shipping711-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-shipping711-page .shipping711-hero h1{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 14px;
+}
+
+.tb-shipping711-page .shipping711-hero p{
+  color:var(--tb-muted);
+
+  font-size:15px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-shipping711-page .shipping711-hero p + p{
+  margin-top:8px;
+}
+
+
+/* ========================================
+   下單前重要提醒
+   ======================================== */
+
+.tb-shipping711-page .warning-box{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:flex-start;
+
+  gap:14px;
+
+  background:#F3E4D9;
+
+  border:1px solid var(--tb-line);
+  border-left:4px solid var(--tb-terracotta);
+  border-radius:8px;
+
+  color:var(--brand-orange-dark);
+
+  padding:20px;
+  margin-bottom:26px;
+}
+
+.tb-shipping711-page .warning-icon{
+  flex-shrink:0;
+
+  font-size:23px;
+  line-height:1.3;
+}
+
+.tb-shipping711-page .warning-content{
+  flex:1;
+
+  min-width:0;
+}
+
+.tb-shipping711-page .warning-box h3{
+  color:var(--tb-cocoa);
+
+  font-size:17px;
+  font-weight:700;
+  line-height:1.5;
+
+  margin:0 0 8px;
+}
+
+.tb-shipping711-page .warning-box p{
+  color:var(--brand-orange-dark);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-shipping711-page .warning-box b{
+  color:var(--tb-cocoa);
+}
+
+
+/* ========================================
+   賣場列表主要卡片
+   ======================================== */
+
+.tb-shipping711-page .shipping711-card{
+  box-sizing:border-box;
+
+  min-width:0;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:28px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+
+/* ========================================
+   分類標題
+   ======================================== */
+
+.tb-shipping711-page .section-title{
+  display:block;
+
+  color:var(--tb-cocoa);
+
+  font-size:21px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding-bottom:18px;
+  margin-bottom:20px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+
+/* ========================================
+   賣場列表
+   ======================================== */
+
+.tb-shipping711-page .market-list{
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr);
+
+  gap:16px;
+}
+
+
+/* ========================================
+   個別賣場卡片
+   ======================================== */
+
+.tb-shipping711-page .market-item{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:24px;
+
+  min-width:0;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:9px;
+
+  padding:20px;
+}
+
+
+/* ========================================
+   左側賣場資訊
+   ======================================== */
+
+.tb-shipping711-page .market-left{
+  flex:1;
+
+  min-width:0;
+}
+
+
+/* ========================================
+   賣場名稱
+   ======================================== */
+
+.tb-shipping711-page .market-name{
+  color:var(--tb-cocoa);
+
+  font-size:18px;
+  font-weight:700;
+  line-height:1.65;
+
+  margin:0 0 8px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   賣場網址
+   ======================================== */
+
+.tb-shipping711-page .market-url{
+  color:var(--tb-muted);
+
+  font-size:13px;
+  line-height:1.8;
+
+  margin:0 0 12px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   賣場備註
+   ======================================== */
+
+.tb-shipping711-page .market-note{
+  box-sizing:border-box;
+
+  display:block;
+
+  max-width:100%;
+
+  background:#F0E1D6;
+
+  border-left:3px solid var(--tb-caramel);
+  border-radius:6px;
+
+  color:var(--brand-orange-dark);
+
+  padding:10px 12px;
+
+  font-size:13px;
+  font-weight:500;
+  line-height:1.85;
+
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   前往賣場按鈕
+   ======================================== */
+
+.tb-shipping711-page .market-link{
+  box-sizing:border-box;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  flex-shrink:0;
+
+  min-width:132px;
+  min-height:44px;
+
+  background:var(--brand-orange);
+
+  border:1px solid transparent;
+  border-radius:7px;
+
+  color:#fff;
+
+  padding:12px 18px;
+
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+
+  text-decoration:none;
+  white-space:nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* 按鈕右側箭頭 */
+
+.tb-shipping711-page .market-link::after{
+  content:"→";
+
+  font-size:16px;
+}
+
+
+/* 按鈕滑過效果 */
+
+.tb-shipping711-page .market-link:hover{
+  background:var(--brand-orange-dark);
+
+  color:#fff;
+
+  transform:translateY(-1px);
+}
+
+.tb-shipping711-page .market-link:focus-visible{
+  outline:2px solid var(--tb-terracotta);
+  outline-offset:3px;
+}
+
+
+/* ========================================
+   載入中及無資料
+   ======================================== */
+
+.tb-shipping711-page .empty-box,
+.tb-shipping711-page .loading-box{
+  box-sizing:border-box;
+
+  background:#F8EEE5;
+
+  border:1px dashed var(--tb-caramel);
+  border-radius:9px;
+
+  color:var(--tb-muted);
+
+  padding:40px 20px;
+
+  font-size:14px;
+  line-height:1.9;
+
+  text-align:center;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   手機版 RWD
+   ======================================== */
+
+@media(max-width:768px){
+
+  /* 頁面內容 */
+
+  .tb-shipping711-page .shipping711-page{
+    padding:24px 14px 24px;
+  }
+
+
+  /* 頁面標題 */
+
+  .tb-shipping711-page .shipping711-hero{
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+
+  .tb-shipping711-page .shipping711-hero h1{
+    font-size:26px;
+  }
+
+  .tb-shipping711-page .shipping711-hero p{
+    font-size:14px;
+  }
+
+
+  /* 下單提醒 */
+
+  .tb-shipping711-page .warning-box{
+    padding:14px;
+
+    gap:10px;
+
+    margin-bottom:20px;
+  }
+
+  .tb-shipping711-page .warning-icon{
+    font-size:20px;
+  }
+
+  .tb-shipping711-page .warning-box h3{
+    font-size:15px;
+  }
+
+  .tb-shipping711-page .warning-box p{
+    font-size:13px;
+  }
+
+
+  /* 主要賣場卡片 */
+
+  .tb-shipping711-page .shipping711-card{
+    padding:20px 18px;
+
+    border-radius:10px;
+  }
+
+  .tb-shipping711-page .section-title{
+    font-size:18px;
+
+    padding-bottom:14px;
+    margin-bottom:16px;
+  }
+
+
+  /* 賣場列表 */
+
+  .tb-shipping711-page .market-list{
+    gap:12px;
+  }
+
+  .tb-shipping711-page .market-item{
+    flex-direction:column;
+
+    align-items:stretch;
+
+    gap:14px;
+
+    padding:16px;
+  }
+
+
+  /* 賣場資訊 */
+
+  .tb-shipping711-page .market-name{
+    font-size:16px;
+  }
+
+  .tb-shipping711-page .market-url{
+    font-size:12px;
+  }
+
+  .tb-shipping711-page .market-note{
+    font-size:13px;
+
+    padding:9px 10px;
+  }
+
+
+  /* 手機版按鈕 */
+
+  .tb-shipping711-page .market-link{
+    width:100%;
+
+    min-height:44px;
+
+    font-size:14px;
+  }
+
+
+  /* 無資料 */
+
+  .tb-shipping711-page .empty-box,
+  .tb-shipping711-page .loading-box{
+    padding:32px 16px;
+
+    font-size:13px;
+  }
+
+}
+
+
+/* ========================================
+   小尺寸手機
+   ======================================== */
+
+@media(max-width:360px){
+
+  .tb-shipping711-page .shipping711-card{
+    padding:16px 14px;
+  }
+
+  .tb-shipping711-page .market-item{
+    padding:14px;
+  }
+
+}
+
+
+/* ========================================
+   減少動畫設定
+   ======================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .tb-shipping711-page .market-link{
+    transition:none;
+  }
+
+  .tb-shipping711-page .market-link:hover{
+    transform:none;
+  }
+
+}
