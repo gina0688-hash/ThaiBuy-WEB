@@ -2,36 +2,27 @@
 <html lang="zh-Hant">
 
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>後台登入｜ThaiBuy</title>
 
+  <!-- 原有樣式 -->
   <link rel="stylesheet" href="../css/style.css">
+
+  <!-- 共用前台品牌樣式 -->
+  <link rel="stylesheet" href="../css/frontend.css">
+
+  <!-- 登入頁專屬樣式 -->
   <link rel="stylesheet" href="../css/login.css">
+
 </head>
 
-<body class="login-page">
+<body class="thai-frontend login-page">
 
-  <!-- 品牌列 -->
-  <header class="login-header">
-
-    <div class="login-brand">
-      <img src="../LOGO.png" alt="ThaiBuy Logo">
-
-      <div>
-        <div class="login-brand-title">THAI BUY</div>
-        <div class="login-brand-subtitle">
-          可愛又安心的泰國代購
-        </div>
-      </div>
-    </div>
-
-    <div class="login-header-label">
-      ADMIN SYSTEM
-    </div>
-
-  </header>
+  <!-- ThaiBuy 共用 Topbar -->
+  <div id="site-header"></div>
 
 
   <!-- 登入區域 -->
@@ -129,43 +120,14 @@
   </main>
 
 
-  <!-- Footer -->
-  <footer class="login-footer">
+  <!-- ThaiBuy 共用 Footer -->
+  <div id="site-footer"></div>
 
-    <div class="login-footer-brand">
-      THAI BUY ♡
-    </div>
 
-    <div class="login-footer-links">
+  <!-- 共用品牌元件 -->
+  <script src="../js/frontend-layout.js"></script>
 
-      <a href="./notice.html">購物須知</a>
-
-      <span>｜</span>
-
-      <a href="./shipping.html">運送須知</a>
-
-      <span>｜</span>
-
-      <a href="./contact.html">聯繫方式</a>
-
-    </div>
-
-    <div class="login-footer-email">
-      <a href="mailto:thaibuyyy@gmail.com">
-        thaibuyyy@gmail.com
-      </a>
-    </div>
-
-    <div class="login-footer-company">
-      泰百企業社｜統一編號：61423049
-    </div>
-
-    <div class="login-footer-copyright">
-      © ThaiBuy 版權所有
-    </div>
-
-  </footer>
-
+  <!-- 登入功能 -->
   <script type="module" src="../js/login.js"></script>
 
 </body>
