@@ -1,4 +1,11 @@
 import { supabase } from "./supabase.js"
+import { loadAuth, bindLogout } from "./auth.js"
+
+const user = await loadAuth()
+
+if(!user) throw new Error("未登入")
+
+bindLogout()
 
 // ========================================
 // 貨態設定
@@ -31,40 +38,7 @@ const $ = id => document.getElementById(id)
 // 初始化
 // ========================================
 
-checkAdminAndInitialize()
-
-async function checkAdminAndInitialize(){
-
-  const container =
-    document.querySelector(".tracking-admin")
-
-  container.inert = true
-
-  const { data, error } =
-    await supabase.auth.getUser()
-
-  const adminIds = [
-    "6dfc15fc-dacc-4515-ae56-49a8722fe534",
-    "fa754f11-9a7e-4ced-8cbb-da30f01292e0"
-  ]
-
-  if(
-    error ||
-    !data?.user ||
-    !adminIds.includes(data.user.id)
-  ){
-
-    alert("請先登入管理員帳號，再使用貨態管理功能。")
-
-    return
-
-  }
-
-  await initialize()
-
-  container.inert = false
-
-}
+initialize()
 
 async function initialize(){
 
