@@ -1,4 +1,11 @@
 import { supabase } from "./supabase.js"
+import { loadAuth, bindLogout } from "./auth.js"
+
+const user = await loadAuth()
+
+if(!user) throw new Error("未登入")
+
+bindLogout()
 
 let allBatches = []
 let products = []

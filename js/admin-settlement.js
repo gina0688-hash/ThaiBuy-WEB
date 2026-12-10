@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js"
+import { loadAuth, bindLogout } from "./auth.js"
 
 function escapeHtml(str){
   return String(str || "")
@@ -36,8 +37,14 @@ window.toggleItemForm = toggleItemForm
 init()
 
 async function init(){
-  const { data: { user } } = await supabase.auth.getUser()
+
+  const user = await loadAuth()
+
+  if(!user) return
+
   currentUser = user
+
+  bindLogout()
 
   bindAutoCalc()
   ensureActionButtons()
