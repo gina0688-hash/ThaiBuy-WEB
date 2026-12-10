@@ -1,0 +1,496 @@
+/* ========================================
+   ThaiBuy 隱私權政策
+   ======================================== */
+
+body.thai-frontend.tb-privacy-page{
+  margin:0;
+
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* ========================================
+   頁面內容
+   ======================================== */
+
+.tb-privacy-page .privacy-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.tb-privacy-page .privacy-hero{
+  padding-bottom:26px;
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-privacy-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-privacy-page .privacy-hero h1{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 14px;
+}
+
+.tb-privacy-page .privacy-hero p{
+  color:var(--tb-muted);
+
+  font-size:15px;
+  line-height:1.95;
+
+  margin:0;
+}
+
+
+/* ========================================
+   品牌提醒
+   ======================================== */
+
+.tb-privacy-page .privacy-intro{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:center;
+  gap:24px;
+
+  background:#F3E4D9;
+
+  border:1px solid var(--tb-line);
+  border-radius:12px;
+
+  padding:24px;
+  margin-bottom:26px;
+}
+
+.tb-privacy-page .privacy-intro > div{
+  flex:1;
+  min-width:0;
+}
+
+.tb-privacy-page .privacy-mascot{
+  display:block;
+
+  width:100px;
+  height:auto;
+
+  flex-shrink:0;
+
+  object-fit:contain;
+}
+
+.tb-privacy-page .privacy-intro h2{
+  color:var(--tb-cocoa);
+
+  font-size:21px;
+  font-weight:700;
+  line-height:1.5;
+
+  margin:0 0 10px;
+}
+
+.tb-privacy-page .privacy-intro p{
+  color:var(--brand-orange-dark);
+
+  font-size:14px;
+  line-height:1.95;
+
+  margin:0;
+}
+
+
+/* ========================================
+   政策卡片
+   ======================================== */
+
+.tb-privacy-page .privacy-card{
+  box-sizing:border-box;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:28px;
+  margin-bottom:22px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   章節編號
+   ======================================== */
+
+.tb-privacy-page .section-number{
+  color:var(--tb-terracotta);
+
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.8px;
+
+  margin-bottom:8px;
+}
+
+
+/* ========================================
+   章節標題
+   ======================================== */
+
+.tb-privacy-page .privacy-card h2{
+  color:var(--tb-cocoa);
+
+  font-size:22px;
+  font-weight:700;
+  line-height:1.6;
+
+  padding-bottom:16px;
+  margin:0 0 20px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+
+/* ========================================
+   次標題
+   ======================================== */
+
+.tb-privacy-page .privacy-card h3{
+  color:var(--brand-orange-dark);
+
+  font-size:16px;
+  font-weight:700;
+  line-height:1.7;
+
+  margin:24px 0 10px;
+}
+
+
+/* ========================================
+   內文
+   ======================================== */
+
+.tb-privacy-page .privacy-card p{
+  color:var(--brand-text);
+
+  font-size:15px;
+  line-height:1.95;
+
+  margin:0 0 14px;
+}
+
+.tb-privacy-page .privacy-card p:last-child{
+  margin-bottom:0;
+}
+
+
+/* ========================================
+   條列內容
+   ======================================== */
+
+.tb-privacy-page .privacy-list{
+  color:var(--brand-text);
+
+  font-size:15px;
+  line-height:1.95;
+
+  padding-left:24px;
+  margin:10px 0 18px;
+}
+
+.tb-privacy-page ul.privacy-list{
+  list-style:disc;
+}
+
+.tb-privacy-page ol.privacy-list{
+  list-style:decimal;
+}
+
+.tb-privacy-page .privacy-list li{
+  padding-left:4px;
+  margin-bottom:7px;
+}
+
+.tb-privacy-page .privacy-list li:last-child{
+  margin-bottom:0;
+}
+
+.tb-privacy-page .privacy-list li::marker{
+  color:var(--tb-terracotta);
+}
+
+
+/* ========================================
+   重要提醒
+   ======================================== */
+
+.tb-privacy-page .privacy-note{
+  background:#F3E4D9;
+
+  border:1px solid var(--tb-line);
+  border-left:3px solid var(--tb-terracotta);
+  border-radius:7px;
+
+  color:var(--brand-orange-dark);
+
+  padding:16px 18px;
+  margin:18px 0;
+
+  font-size:14px;
+  line-height:1.95;
+}
+
+.tb-privacy-page .privacy-note:last-child{
+  margin-bottom:0;
+}
+
+
+/* ========================================
+   聯繫資訊
+   ======================================== */
+
+.tb-privacy-page .privacy-contact{
+  box-sizing:border-box;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:9px;
+
+  padding:22px;
+  margin-top:22px;
+}
+
+.tb-privacy-page .contact-company{
+  color:var(--tb-cocoa);
+
+  font-size:19px;
+  font-weight:700;
+
+  margin-bottom:8px;
+}
+
+.tb-privacy-page .contact-tax,
+.tb-privacy-page .contact-email{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin-bottom:6px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-privacy-page .contact-email a{
+  color:var(--brand-orange-dark);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+
+/* ========================================
+   聯繫按鈕
+   ======================================== */
+
+.tb-privacy-page .privacy-contact-btn{
+  box-sizing:border-box;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-height:42px;
+
+  background:var(--brand-orange);
+  color:white;
+
+  border-radius:7px;
+
+  padding:11px 18px;
+  margin-top:14px;
+
+  font-size:14px;
+  font-weight:600;
+
+  text-decoration:none;
+
+  transition:background 0.2s ease;
+}
+
+.tb-privacy-page .privacy-contact-btn:hover{
+  background:var(--brand-orange-dark);
+  color:white;
+}
+
+
+/* ========================================
+   底部品牌文字
+   ======================================== */
+
+.tb-privacy-page .privacy-ending{
+  padding:26px 16px 8px;
+
+  text-align:center;
+}
+
+.tb-privacy-page .ending-heart{
+  color:var(--tb-terracotta);
+
+  font-family:var(--tb-serif);
+  font-size:30px;
+
+  margin-bottom:10px;
+}
+
+.tb-privacy-page .ending-english{
+  color:var(--brand-orange);
+
+  font-family:var(--tb-serif);
+  font-size:22px;
+  font-style:italic;
+
+  margin-bottom:8px;
+}
+
+.tb-privacy-page .privacy-ending p{
+  color:var(--tb-muted);
+
+  font-size:13px;
+  line-height:1.8;
+
+  margin:0;
+}
+
+
+/* ========================================
+   手機版 RWD
+   ======================================== */
+
+@media(max-width:768px){
+
+  .tb-privacy-page .privacy-page{
+    padding:24px 14px 24px;
+  }
+
+  .tb-privacy-page .privacy-hero{
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+
+  .tb-privacy-page .privacy-hero h1{
+    font-size:26px;
+  }
+
+  .tb-privacy-page .privacy-hero p{
+    font-size:14px;
+  }
+
+  .tb-privacy-page .privacy-intro{
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:22px 18px;
+    margin-bottom:20px;
+
+    gap:12px;
+  }
+
+  .tb-privacy-page .privacy-mascot{
+    width:76px;
+  }
+
+  .tb-privacy-page .privacy-intro h2{
+    font-size:18px;
+  }
+
+  .tb-privacy-page .privacy-intro p{
+    font-size:13px;
+  }
+
+  .tb-privacy-page .privacy-card{
+    padding:20px 18px;
+    margin-bottom:16px;
+
+    border-radius:10px;
+  }
+
+  .tb-privacy-page .section-number{
+    font-size:10px;
+    letter-spacing:1.4px;
+  }
+
+  .tb-privacy-page .privacy-card h2{
+    font-size:19px;
+
+    padding-bottom:14px;
+    margin-bottom:16px;
+  }
+
+  .tb-privacy-page .privacy-card h3{
+    font-size:15px;
+    margin-top:20px;
+  }
+
+  .tb-privacy-page .privacy-card p,
+  .tb-privacy-page .privacy-list{
+    font-size:14px;
+    line-height:1.95;
+  }
+
+  .tb-privacy-page .privacy-list{
+    padding-left:20px;
+  }
+
+  .tb-privacy-page .privacy-note{
+    padding:13px 14px;
+
+    font-size:13px;
+  }
+
+  .tb-privacy-page .privacy-contact{
+    padding:18px 16px;
+  }
+
+  .tb-privacy-page .contact-company{
+    font-size:17px;
+  }
+
+  .tb-privacy-page .privacy-contact-btn{
+    width:100%;
+  }
+
+  .tb-privacy-page .ending-english{
+    font-size:19px;
+  }
+
+}

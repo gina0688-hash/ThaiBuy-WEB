@@ -306,6 +306,7 @@ function isActive(page) {
               <a href="./shipping.html">運送須知</a>
               <a href="./order-query.html">訂單查詢</a>
               <a href="./contact.html">聯繫方式</a>
+              <a href="./privacy.html">隱私權政策</a>
             </div>
 
             <div class="tb-footer-email">
