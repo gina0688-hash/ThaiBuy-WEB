@@ -30,13 +30,22 @@ const shopPages = [
   "product-detail-v2.html"
 ];
 
-  function isActive(page) {
-    if (page === "index.html") {
-      return shopPages.includes(currentPage);
-    }
+function isActive(page) {
 
-    return currentPage === page;
+  if (page === "index.html") {
+    return shopPages.includes(currentPage);
   }
+
+  if (page === "order-query.html") {
+    return (
+      currentPage === "order-query.html" ||
+      currentPage === "order-query-v2.html"
+    );
+  }
+
+  return currentPage === page;
+
+}
 
   /* =========================
      Header

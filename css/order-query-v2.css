@@ -1,0 +1,878 @@
+/* =========================================
+   ThaiBuy 訂單查詢頁 V2
+   ========================================= */
+
+body.thai-frontend.tb-query-page{
+  margin:0;
+
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* =========================================
+   頁面內容
+   ========================================= */
+
+.tb-query-page .query-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* =========================================
+   頁面標題
+   ========================================= */
+
+.tb-query-page .query-hero{
+  padding:0 0 24px;
+
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-query-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-query-page .query-hero h2{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 10px;
+}
+
+.tb-query-page .query-hero p{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   主要版面
+   ========================================= */
+
+.tb-query-page .query-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:24px;
+  align-items:start;
+}
+
+.tb-query-page .query-card{
+  box-sizing:border-box;
+
+  min-width:0;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:24px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+.tb-query-page .query-card.full{
+  grid-column:1 / -1;
+}
+
+
+/* =========================================
+   區塊標題
+   ========================================= */
+
+.tb-query-page .section-title{
+  display:block;
+
+  color:var(--tb-cocoa);
+
+  font-size:20px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding:0 0 14px;
+
+  margin-bottom:18px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-query-page .section-desc{
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.95;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   上方查詢說明
+   ========================================= */
+
+.tb-query-page .query-guide{
+  background:transparent;
+
+  border:0;
+  border-radius:0;
+
+  padding:4px 2px 16px;
+
+  box-shadow:none;
+}
+
+.tb-query-page .query-guide .section-title{
+  font-size:18px;
+
+  border:0;
+
+  padding-bottom:0;
+
+  margin-bottom:12px;
+}
+
+
+/* 查詢提醒 */
+
+.tb-query-page .tip-box{
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.95;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-query-page .tip-box strong{
+  color:var(--brand-orange-dark);
+}
+
+
+/* =========================================
+   LINE 客服連結
+   ========================================= */
+
+.tb-query-page .contact-links{
+  display:flex;
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  margin-top:16px;
+}
+
+.tb-query-page .contact-btn{
+  box-sizing:border-box;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  min-height:40px;
+  max-width:100%;
+
+  padding:10px 16px;
+
+  border-radius:7px;
+
+  text-decoration:none;
+
+  font-size:14px;
+  font-weight:600;
+
+  transition:background 0.2s ease;
+}
+
+.tb-query-page .contact-btn.line{
+  background:var(--tb-oat);
+
+  border:1px solid var(--tb-line);
+
+  color:var(--tb-cocoa);
+}
+
+.tb-query-page .contact-btn.line:hover{
+  background:#DFC9BA;
+}
+
+
+/* =========================================
+   查詢表單
+   ========================================= */
+
+.tb-query-page .query-form{
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:18px;
+}
+
+.tb-query-page .query-field{
+  display:flex;
+  flex-direction:column;
+
+  gap:8px;
+
+  min-width:0;
+}
+
+.tb-query-page .query-field.full{
+  grid-column:1 / -1;
+}
+
+.tb-query-page .query-form label{
+  color:var(--brand-text);
+
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+}
+
+
+/* 輸入框 */
+
+.tb-query-page .query-form input{
+  box-sizing:border-box;
+
+  width:100%;
+  min-width:0;
+  min-height:46px;
+
+  padding:12px 14px;
+
+  border:1px solid var(--tb-line);
+  border-radius:8px;
+
+  background:var(--brand-card);
+
+  color:var(--brand-text);
+
+  font-size:15px;
+  font-family:inherit;
+
+  outline:none;
+  box-shadow:none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tb-query-page .query-form input::placeholder{
+  color:#99867C;
+}
+
+.tb-query-page .query-form input:focus{
+  border-color:var(--tb-terracotta);
+
+  box-shadow:
+    0 0 0 3px rgba(181,104,72,0.10);
+}
+
+
+/* =========================================
+   查詢按鈕
+   ========================================= */
+
+.tb-query-page .query-btn{
+  grid-column:1 / -1;
+
+  box-sizing:border-box;
+
+  width:100%;
+  min-height:48px;
+
+  padding:12px 18px;
+
+  background:var(--brand-orange);
+  color:#fff;
+
+  border:0;
+  border-radius:8px;
+
+  font-size:15px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:none;
+
+  transition:background 0.2s ease;
+}
+
+.tb-query-page .query-btn:hover:not(:disabled){
+  background:var(--brand-orange-dark);
+}
+
+.tb-query-page .query-btn:disabled{
+  background:#BBA79A;
+
+  opacity:0.8;
+
+  cursor:not-allowed;
+}
+
+
+/* =========================================
+   尚未查詢 / 查無資料 / 查詢錯誤
+   ========================================= */
+
+.tb-query-page .result-empty{
+  box-sizing:border-box;
+
+  background:transparent;
+
+  border:1px dashed var(--tb-line);
+  border-radius:10px;
+
+  padding:40px 24px;
+
+  text-align:center;
+}
+
+.tb-query-page .result-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:62px;
+  height:62px;
+
+  margin:0 auto 16px;
+
+  border-radius:50%;
+
+  background:var(--tb-oat);
+
+  font-size:28px;
+
+  box-shadow:none;
+}
+
+.tb-query-page .result-empty h3{
+  color:var(--tb-cocoa);
+
+  font-size:22px;
+  line-height:1.5;
+
+  margin:0 0 10px;
+}
+
+.tb-query-page .result-empty p{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   查詢結果共用樣式
+   ========================================= */
+
+.tb-query-page #queryResult{
+  min-width:0;
+
+  color:var(--brand-text);
+
+  overflow-wrap:anywhere;
+}
+
+.tb-query-page #queryResult div{
+  min-width:0;
+}
+
+
+/* =========================================
+   動態訂單卡片
+   原本樣式位於 order-query.js
+   以下只覆蓋畫面
+   ========================================= */
+
+.tb-query-page #queryResult > div:not(.result-empty){
+  background:var(--brand-card) !important;
+
+  border:1px solid var(--tb-line) !important;
+  border-radius:10px !important;
+
+  padding:22px !important;
+
+  margin-bottom:20px !important;
+
+  box-shadow:none !important;
+}
+
+.tb-query-page #queryResult > div:last-child{
+  margin-bottom:0 !important;
+}
+
+
+/* =========================================
+   動態卡片色彩統一
+   保留原本的功能性警示顏色
+   ========================================= */
+
+.tb-query-page #queryResult [style*="color:#3f352f"],
+.tb-query-page #queryResult [style*="color:#4f433c"]{
+  color:var(--tb-cocoa) !important;
+}
+
+.tb-query-page #queryResult [style*="color:#7a6558"],
+.tb-query-page #queryResult [style*="color:#8b776a"]{
+  color:var(--tb-muted) !important;
+}
+
+.tb-query-page #queryResult [style*="color:#d86b27"]{
+  color:var(--brand-orange-dark) !important;
+}
+
+
+/* 白色資訊區塊 */
+
+.tb-query-page #queryResult [style*="border:1px solid #f3e5da"]{
+  background:var(--brand-card) !important;
+
+  border-color:var(--brand-border) !important;
+  border-radius:8px !important;
+}
+
+
+/* 商品明細分隔線 */
+
+.tb-query-page #queryResult [style*="border-bottom:1px dashed #eee1d6"]{
+  border-bottom-color:var(--tb-line) !important;
+}
+
+
+/* =========================================
+   賣貨便下單及補款提醒
+   ========================================= */
+
+.tb-query-page #queryResult [style*="background:#fff7ed"]{
+  background:#F8EEE5 !important;
+
+  border-color:var(--tb-line) !important;
+  border-radius:8px !important;
+
+  color:#79503D !important;
+}
+
+
+/* 補款匯款資訊 */
+
+.tb-query-page #queryResult [style*="border:1px solid #f7c9a8"]{
+  background:var(--brand-card) !important;
+
+  border-color:var(--tb-line) !important;
+  border-radius:8px !important;
+}
+
+.tb-query-page #queryResult [style*="color:#9a3412"]{
+  color:var(--brand-orange-dark) !important;
+}
+
+.tb-query-page #queryResult [style*="color:#7c2d12"]{
+  color:#79503D !important;
+}
+
+
+/* =========================================
+   前往下單 / 我已完成補款
+   ========================================= */
+
+.tb-query-page #queryResult a[style*="linear-gradient"],
+.tb-query-page #queryResult .second-payment-btn{
+  box-sizing:border-box;
+
+  background:var(--brand-orange) !important;
+
+  color:#fff !important;
+
+  border-radius:7px !important;
+
+  min-height:42px;
+
+  font-weight:600 !important;
+
+  box-shadow:none !important;
+
+  text-decoration:none;
+}
+
+.tb-query-page #queryResult a[style*="linear-gradient"]:hover,
+.tb-query-page #queryResult .second-payment-btn:hover{
+  background:var(--brand-orange-dark) !important;
+}
+
+
+/* =========================================
+   補款資料填寫欄位
+   ========================================= */
+
+.tb-query-page #queryResult input,
+.tb-query-page #queryResult textarea{
+  box-sizing:border-box;
+
+  width:100% !important;
+  min-width:0;
+  max-width:100%;
+
+  min-height:44px;
+
+  background:var(--brand-card) !important;
+
+  color:var(--brand-text);
+
+  border:1px solid var(--tb-line) !important;
+  border-radius:8px !important;
+
+  font-family:inherit;
+
+  outline:none;
+}
+
+.tb-query-page #queryResult input:focus,
+.tb-query-page #queryResult textarea:focus{
+  border-color:var(--tb-terracotta) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(181,104,72,0.10);
+}
+
+.tb-query-page #queryResult textarea{
+  resize:vertical;
+}
+
+
+/* =========================================
+   補款及退款功能性提示
+   保留綠色及藍色的辨識效果
+   ========================================= */
+
+/* 補款完成 */
+
+.tb-query-page #queryResult [style*="background:#ecfdf5"]{
+  background:#E7EEE4 !important;
+
+  border-color:#C5D7C4 !important;
+  border-radius:8px !important;
+
+  color:#2F6B4F !important;
+}
+
+
+/* 等待補款確認 / 退款提醒 */
+
+.tb-query-page #queryResult [style*="background:#eff6ff"]{
+  background:#EDF2F7 !important;
+
+  border-color:#CCD9E5 !important;
+  border-radius:8px !important;
+
+  color:#365B7A !important;
+}
+
+
+/* =========================================
+   金額及訂單狀態文字
+   ========================================= */
+
+.tb-query-page #queryResult [style*="font-size:20px"],
+.tb-query-page #queryResult [style*="font-size:22px"]{
+  font-variant-numeric:tabular-nums;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   鍵盤操作
+   ========================================= */
+
+.tb-query-page .query-page :focus-visible{
+  outline:2px solid var(--tb-terracotta);
+  outline-offset:3px;
+}
+
+
+/* =========================================
+   平板版
+   ========================================= */
+
+@media(max-width:900px){
+
+  .tb-query-page .query-grid{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:20px;
+  }
+
+  .tb-query-page .query-guide{
+    padding-bottom:8px;
+  }
+
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media(max-width:640px){
+
+  .tb-query-page .query-page{
+    padding:24px 14px 24px;
+  }
+
+  .tb-query-page .query-hero{
+    padding-bottom:20px;
+    margin-bottom:22px;
+  }
+
+  .tb-query-page .query-hero h2{
+    font-size:26px;
+  }
+
+  .tb-query-page .query-hero p{
+    font-size:13px;
+  }
+
+
+  /* 查詢卡片 */
+
+  .tb-query-page .query-card{
+    padding:18px;
+
+    border-radius:10px;
+  }
+
+  .tb-query-page .query-guide{
+    padding:0 2px 10px;
+  }
+
+  .tb-query-page .section-title{
+    font-size:18px;
+  }
+
+  .tb-query-page .query-form{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:16px;
+  }
+
+
+  /* 避免 iPhone 輸入時自動放大 */
+
+  .tb-query-page .query-form input,
+  .tb-query-page #queryResult input,
+  .tb-query-page #queryResult textarea{
+    font-size:16px !important;
+  }
+
+
+  /* 查詢結果 */
+
+  .tb-query-page .query-result-card{
+    padding:16px 12px;
+  }
+
+  .tb-query-page .query-result-card > .section-title{
+    margin-left:4px;
+    margin-right:4px;
+  }
+
+  .tb-query-page .result-empty{
+    padding:28px 14px;
+  }
+
+  .tb-query-page .result-empty h3{
+    font-size:20px;
+  }
+
+  .tb-query-page .result-empty p{
+    font-size:13px;
+  }
+
+
+  /* 動態生成的訂單卡片 */
+
+  .tb-query-page #queryResult > div:not(.result-empty){
+    padding:14px !important;
+  }
+
+
+  /* 累積消費、商品金額等資訊區 */
+
+  .tb-query-page #queryResult [style*="minmax(180px"]{
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+
+    gap:8px !important;
+  }
+
+  .tb-query-page #queryResult [style*="minmax(180px"] > div{
+    padding:10px !important;
+  }
+
+
+  /* 訂單編號及金額 */
+
+  .tb-query-page #queryResult [style*="font-size:20px"],
+  .tb-query-page #queryResult [style*="font-size:22px"]{
+    font-size:18px !important;
+  }
+
+
+  /* 補款資訊及其他內層卡片 */
+
+  .tb-query-page #queryResult [style*="padding:14px 16px"]{
+    padding:12px !important;
+  }
+
+  .tb-query-page #queryResult .second-payment-btn{
+    width:100%;
+    min-height:46px;
+  }
+
+}
+
+
+/* =========================================
+   小尺寸手機
+   ========================================= */
+
+@media(max-width:360px){
+
+  .tb-query-page #queryResult [style*="minmax(180px"]{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+
+}
+
+
+/* =========================================
+   減少動畫設定
+   ========================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  .tb-query-page .query-form input,
+  .tb-query-page .query-btn,
+  .tb-query-page .contact-btn{
+    transition:none;
+  }
+
+}
+
+/* =========================================
+   上方查詢說明卡片
+   ========================================= */
+
+.tb-query-page .query-guide{
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:24px;
+
+  align-self:stretch;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+
+/* 右側查詢提醒 */
+
+.tb-query-page .query-guide:nth-child(2){
+  background:#F3E6DC;
+}
+
+
+/* 標題細節 */
+
+.tb-query-page .query-guide .section-title{
+  font-size:18px;
+  margin-bottom:16px;
+}
+
+
+/* 標題下方短裝飾線 */
+
+.tb-query-page .query-guide .section-title::after{
+  content:"";
+
+  display:block;
+
+  width:30px;
+  height:2px;
+
+  margin-top:12px;
+
+  background:var(--tb-caramel);
+}
+
+
+/* LINE 客服按鈕 */
+
+.tb-query-page .contact-btn.line{
+  background:var(--brand-card);
+  border-color:var(--tb-caramel);
+}
+
+.tb-query-page .contact-btn.line:hover{
+  background:var(--tb-oat);
+}
+
+
+/* 手機版 */
+
+@media(max-width:640px){
+
+  .tb-query-page .query-guide{
+    padding:20px 18px;
+    border-radius:10px;
+  }
+
+}
