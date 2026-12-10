@@ -239,8 +239,8 @@ const totalSpent = paidOrders.reduce((sum, order) => {
             <div style="margin-top:6px;font-size:14px;color:#7a6558;line-height:1.8;">
               下單時間：${formatDateTime(order.created_at)}<br>
               聯絡人：${escapeHtml(order.customer_name || "-")}<br>
-              Email：${maskEmail(order.email || "-")}<br>
-              電話：${maskPhone(order.phone || "-")}<br>
+              Email：${escapeHtml(order.email || "-")}<br>
+              電話：${escapeHtml(order.phone || "-")}<br>
             匯款末五碼：${escapeHtml(order.bank_last5 || "-")}
             </div>
           </div>
