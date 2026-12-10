@@ -1131,3 +1131,65 @@ body.thai-frontend:has(.shop-page){
   }
 
 }
+
+/* =====================================
+   手機版導覽列滑動提示
+   ===================================== */
+
+@media (max-width:768px){
+
+  .thai-frontend .tb-header-inner{
+    position:relative;
+  }
+
+  /* 右側漸隱效果 */
+  .thai-frontend .tb-header-inner::after{
+    content:"";
+
+    position:absolute;
+    right:14px;
+    bottom:0;
+
+    width:28px;
+    height:46px;
+
+    background:linear-gradient(
+      to right,
+      transparent,
+      var(--tb-paper)
+    );
+
+    pointer-events:none;
+    z-index:5;
+  }
+
+  /* 右側滑動箭頭 */
+  .thai-frontend .tb-header-inner::before{
+    content:"";
+
+    position:absolute;
+    right:16px;
+    bottom:19px;
+
+    width:6px;
+    height:6px;
+
+    border-right:1.5px solid var(--tb-terracotta);
+    border-top:1.5px solid var(--tb-terracotta);
+
+    transform:rotate(45deg);
+
+    pointer-events:none;
+    z-index:6;
+  }
+
+  .thai-frontend .tb-navigation{
+    padding-right:26px;
+    scrollbar-width:none;
+  }
+
+  .thai-frontend .tb-navigation::-webkit-scrollbar{
+    display:none;
+  }
+
+}
