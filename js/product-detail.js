@@ -1,6 +1,11 @@
 import { supabase } from "./supabase.js"
 import { addToCart, renderCart } from "./cart.js"
 
+
+// ======================================
+// HTML 安全處理
+// ======================================
+
 function escapeHtml(str){
   return String(str || "")
     .replaceAll("&", "&amp;")
@@ -11,9 +16,12 @@ function escapeHtml(str){
 }
 
 function safeImageUrl(url){
+
   const str = String(url || "").trim()
 
-  if(!str) return "https://via.placeholder.com/300"
+  if(!str){
+    return "https://via.placeholder.com/300"
+  }
 
   if(
     str.startsWith("http://") ||
@@ -34,7 +42,13 @@ function safeAttr(str){
     .replaceAll(">", "&gt;")
 }
 
+
+// ======================================
+// 倒數計時
+// ======================================
+
 function getCountdownText(deadline){
+
   if(!deadline) return ""
 
   const target = new Date(deadline).getTime()
@@ -48,8 +62,15 @@ function getCountdownText(deadline){
   const totalSeconds = Math.floor(diff / 1000)
 
   const days = Math.floor(totalSeconds / 86400)
-  const hours = Math.floor((totalSeconds % 86400) / 3600)
-  const minutes = Math.floor((totalSeconds % 3600) / 60)
+
+  const hours = Math.floor(
+    (totalSeconds % 86400) / 3600
+  )
+
+  const minutes = Math.floor(
+    (totalSeconds % 3600) / 60
+  )
+
   const seconds = totalSeconds % 60
 
   if(days > 0){
@@ -59,865 +80,1025 @@ function getCountdownText(deadline){
   return `剩餘 ${hours}時 ${minutes}分 ${seconds}秒`
 }
 
+
 function formatDeadline(deadline){
+
   if(!deadline) return ""
 
   return new Date(deadline).toLocaleString("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit",
+    hour:"2-digit",
+    minute:"2-digit",
+    hour12:false
   })
 }
 
-// ⭐ 取得 URL id
+
+// ======================================
+// 初始化
+// ======================================
+
 const params = new URLSearchParams(window.location.search)
+
 const id = params.get("id")
+
 let currentProduct = null
+let detailCountdownTimer = null
 
 loadProduct()
 renderCart()
 
+
+// ======================================
+// 載入商品
+// ======================================
+
 async function loadProduct(){
 
-  const { data: product } = await supabase
+  const { data:product } = await supabase
     .from("products")
     .select("*")
-    .eq("id", id)
-    .eq("is_active", true)
+    .eq("id",id)
+    .eq("is_active",true)
     .single()
 
   if(!product){
+
     const container = document.getElementById("productDetail")
+
     container.innerHTML = `
-      <div style="padding:30px; color:#666;">
+      <div style="padding:30px;color:#666;">
         此商品已下架或不存在
       </div>
     `
+
     return
   }
 
   currentProduct = product
 
-const { data: variants } = await supabase
-  .from("product_variants")
-  .select("*")
-  .eq("product_id", id)
-  .eq("is_active", true)
 
-  const { data: images } = await supabase
+  // 取得商品規格
+
+  const { data:variants } = await supabase
+    .from("product_variants")
+    .select("*")
+    .eq("product_id",id)
+    .eq("is_active",true)
+
+
+  // 取得商品圖片
+
+  const { data:images } = await supabase
     .from("product_images")
     .select("*")
-    .eq("product_id", id)
+    .eq("product_id",id)
     .order("sort_order")
 
-const sizeOrder = {
-  "XXS Size": 1,
-  "XS Size": 2,
-  "S Size": 3,
-  "M Size": 4,
-  "L Size": 5,
-  "XL Size": 6,
-  "XXL Size": 7,
-  "2XL Size": 7,
-  "3XL Size": 8
-}
 
-const safeVariants = (variants || [])
-  .filter(v => Number(v.stock || 0) > 0)
-  .sort((a, b) => {
+  // ======================================
+  // 尺寸排序
+  // ======================================
 
-    // ① 先照品名 / 款式排序
-    const aGroup = String(a.group_name || "").trim()
-    const bGroup = String(b.group_name || "").trim()
+  const sizeOrder = {
+    "XXS Size":1,
+    "XS Size":2,
+    "S Size":3,
+    "M Size":4,
+    "L Size":5,
+    "XL Size":6,
+    "XXL Size":7,
+    "2XL Size":7,
+    "3XL Size":8
+  }
 
-    const groupCompare = aGroup.localeCompare(
-      bGroup,
-      "zh-Hant",
-      {
-        numeric: true,
-        sensitivity: "base"
+
+  const safeVariants = (variants || [])
+
+    .filter(v => Number(v.stock || 0) > 0)
+
+    .sort((a,b)=>{
+
+      // 先照品名 / 款式排序
+
+      const aGroup = String(a.group_name || "").trim()
+      const bGroup = String(b.group_name || "").trim()
+
+      const groupCompare = aGroup.localeCompare(
+        bGroup,
+        "zh-Hant",
+        {
+          numeric:true,
+          sensitivity:"base"
+        }
+      )
+
+      if(groupCompare !== 0){
+        return groupCompare
       }
-    )
 
-    if(groupCompare !== 0){
-      return groupCompare
-    }
 
-    // ② 同一品名底下，再照尺寸排序
-    const aName = String(a.name || "").trim()
-    const bName = String(b.name || "").trim()
+      // 同品名底下照尺寸排序
 
-    const aOrder = sizeOrder[aName] ?? 999
-    const bOrder = sizeOrder[bName] ?? 999
+      const aName = String(a.name || "").trim()
+      const bName = String(b.name || "").trim()
 
-    if(aOrder !== bOrder){
-      return aOrder - bOrder
-    }
+      const aOrder = sizeOrder[aName] ?? 999
+      const bOrder = sizeOrder[bName] ?? 999
 
-    // ③ 非標準尺寸再照文字排序
-    return aName.localeCompare(
-      bName,
-      "zh-Hant",
-      {
-        numeric: true,
-        sensitivity: "base"
+      if(aOrder !== bOrder){
+        return aOrder - bOrder
       }
-    )
-  })
 
-// ⭐ 是否有使用新版「品名 / 款式群組」
-const hasVariantGroups = safeVariants.some(v =>
-  String(v.group_name || "").trim()
-)
 
-// ⭐ 取得所有群組名稱
-const variantGroups = [
-  ...new Set(
-    safeVariants
-      .map(v => String(v.group_name || "").trim())
-      .filter(Boolean)
+      // 非標準尺寸照文字排序
+
+      return aName.localeCompare(
+        bName,
+        "zh-Hant",
+        {
+          numeric:true,
+          sensitivity:"base"
+        }
+      )
+
+    })
+
+
+  // ======================================
+  // 新舊規格相容
+  // ======================================
+
+  const hasVariantGroups = safeVariants.some(v =>
+    String(v.group_name || "").trim()
   )
-]
-
-// ⭐ 如果同一商品同時存在新舊格式，舊規格仍然保留
-const hasLegacyVariants = safeVariants.some(v =>
-  !String(v.group_name || "").trim()
-)
-    
-const safeImages = (images || []).map((img, index) => ({
-  ...img,
-  safe_url: safeImageUrl(img.image_url),
-  safe_border: index === 0 ? "2px solid #d87a2f" : "1px solid #ddd",
- safe_label: escapeHtml(
-  (img.image_label && img.image_label.trim())
-    ? img.image_label
-    : `圖${index + 1}`
-)
-}))
-
-const safeProductName = escapeHtml(product.name)
-const safePreorderNote = escapeHtml(product.preorder_note)
-const safeShippingMethod = escapeHtml(product.shipping_method)
-const safePaymentMethod = escapeHtml(product.payment_method)
-const safeDescription = escapeHtml(product.description)
-
-const showCountdown =
-  product.display_status === "current" &&
-  product.preorder_deadline
-
-const countdownText = showCountdown
-  ? getCountdownText(product.preorder_deadline)
-  : ""
-
-const deadlineText = showCountdown
-  ? formatDeadline(product.preorder_deadline)
-  : ""
 
 
+  const variantGroups = [
+    ...new Set(
+      safeVariants
+        .map(v => String(v.group_name || "").trim())
+        .filter(Boolean)
+    )
+  ]
 
-const container = document.getElementById("productDetail")
+
+  const hasLegacyVariants = safeVariants.some(v =>
+    !String(v.group_name || "").trim()
+  )
+
+
+  // ======================================
+  // 商品圖片
+  // ======================================
+
+  const safeImages = (images || []).map((img,index)=>({
+
+    ...img,
+
+    safe_url:safeImageUrl(img.image_url),
+
+    safe_label:escapeHtml(
+      (img.image_label && img.image_label.trim())
+        ? img.image_label
+        : `圖${index + 1}`
+    )
+
+  }))
+
+
+  // ======================================
+  // 商品內容
+  // ======================================
+
+  const safeProductName = escapeHtml(product.name)
+
+  const safePreorderNote = escapeHtml(product.preorder_note)
+
+  const safeShippingMethod = escapeHtml(product.shipping_method)
+
+  const safePaymentMethod = escapeHtml(product.payment_method)
+
+  const safeDescription = escapeHtml(product.description)
+
+
+  const showCountdown =
+    product.display_status === "current" &&
+    product.preorder_deadline
+
+
+  const countdownText = showCountdown
+    ? getCountdownText(product.preorder_deadline)
+    : ""
+
+
+  const deadlineText = showCountdown
+    ? formatDeadline(product.preorder_deadline)
+    : ""
+
+
+  // ======================================
+  // 商品畫面
+  // ======================================
+
+  const container = document.getElementById("productDetail")
 
   container.innerHTML = `
-    <div style="
-      display:flex;
-      gap:36px;
-      flex-wrap:wrap;
-      align-items:flex-start;
-    ">
 
-      <!-- 左邊 -->
-      <div style="width:320px;flex-shrink:0;">
-
-        <div style="
-          background:#f4efe9;
-          border-radius:14px;
-          padding:12px;
-        ">
-  <img
-  id="mainImg"
-  src="${safeImages?.[0]?.safe_url || "https://via.placeholder.com/300"}"
-  alt="${safeProductName}"
-  decoding="async"
-  style="
-    width:100%;
-    border-radius:10px;
-    display:block;
-  "
->
-
-<div
-  id="mainImgLabel"
-  style="
-    margin-top:10px;
-    text-align:center;
-    font-size:14px;
-    color:#6b5b52;
-    font-weight:600;
-    line-height:1.4;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-    min-height:39px;
-  "
-  title="${safeImages?.[0]?.safe_label || "圖一"}"
->
-  ${safeImages?.[0]?.safe_label || "圖一"}
-</div>
-        </div>
-
-      ${
-  safeImages.length > 0 ? `
-    <div
-      id="thumbList"
-      style="
-        margin-top:10px;
-        display:flex;
-        gap:8px;
-        flex-wrap:wrap;
-      "
-    >
-   ${safeImages.map((img)=>`
-  <div style="
-    width:66px;
-    text-align:center;
-  ">
-   <img
-  src="${img.safe_url}"
-  data-image-url="${safeAttr(img.safe_url)}"
-  data-image-label="${safeAttr(img.safe_label)}"
-  alt="${safeProductName}"
-  loading="lazy"
-  decoding="async"
-  style="
-        width:58px;
-        height:58px;
-        object-fit:cover;
-        border-radius:8px;
-        cursor:pointer;
-        border:${img.safe_border};
-        background:#fff;
-        display:block;
-        margin:0 auto;
-      "
-    >
-    <div style="
-      margin-top:4px;
-      font-size:12px;
-      color:#6b5b52;
-      line-height:1.3;
-      display:-webkit-box;
-      -webkit-line-clamp:2;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
-      min-height:31px;
-      word-break:break-word;
-    " title="${img.safe_label}">
-      ${img.safe_label}
-    </div>
-  </div>
-`).join("")}
-    </div>
-  ` : ""
-}
-
-        <!-- 左邊說明區 -->
-        <div style="
-          display:flex;
-          flex-direction:column;
-          gap:12px;
-          margin-top:16px;
-        ">
-
-      <div style="
-  background:linear-gradient(135deg, rgba(255,248,242,0.96) 0%, rgba(255,236,220,0.96) 100%);
-  border-radius:14px;
-  padding:14px 16px;
-  border-left:4px solid #f2a66a;
-  box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
-">
-
-            <h4 style="
-              margin:0 0 8px 0;
-              color:#3a1d14;
-              font-size:16px;
-            ">預購說明</h4>
-            <div style="
-              line-height:1.9;
-              color:#333;
-              white-space:pre-line;
-            ">${safePreorderNote}</div>
-          </div>
-
-        <div style="
-  background:linear-gradient(135deg, rgba(255,246,238,0.96) 0%, rgba(255,230,210,0.96) 100%);
-  border-radius:14px;
-  padding:14px 16px;
-  border-left:4px solid #ee9a58;
-  box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
-">
-            <h4 style="
-              margin:0 0 8px 0;
-              color:#3a1d14;
-              font-size:16px;
-            ">運送方式</h4>
-            <div style="
-              line-height:1.9;
-              color:#333;
-              white-space:pre-line;
-            ">${safeShippingMethod}</div>
-          </div>
-
-         <div style="
-  background:linear-gradient(135deg, rgba(255,248,242,0.96) 0%, rgba(255,236,220,0.96) 100%);
-  border-radius:14px;
-  padding:14px 16px;
-  border-left:4px solid #f2a66a;
-  box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
-">
-            <h4 style="
-              margin:0 0 8px 0;
-              color:#3a1d14;
-              font-size:16px;
-            ">付款方式</h4>
-            <div style="
-              line-height:1.9;
-              color:#333;
-              white-space:pre-line;
-            ">${safePaymentMethod}</div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 右邊資訊 -->
-      <div style="flex:1;min-width:300px;">
-
- <div style="margin-bottom:14px;">
-  <h2 style="
-    margin:0 0 8px 0;
-    font-size:24px;
-    line-height:1.4;
-    color:#3a1d14;
-  ">
-    ${safeProductName}
-  </h2>
-
-  <div style="
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    align-items:center;
-  ">
-    <div style="
-      display:inline-block;
-      font-size:13px;
-      color:#b55b1f;
-      background:linear-gradient(135deg, rgba(255,248,242,0.95) 0%, rgba(255,233,214,0.95) 100%);
-      border:1px solid #f0c29a;
-      border-radius:999px;
-      padding:5px 12px;
-      font-weight:600;
-    ">
-      ${
-        product.preorder_type === "limited"
-          ? "限量預購"
-          : product.preorder_type === "instock"
-          ? "現貨"
-          : "一般預購"
-      }
-    </div>
-
-    <div style="
-      display:inline-block;
-      font-size:13px;
-      border-radius:999px;
-      padding:5px 12px;
-      font-weight:600;
-      ${
-        product.second_payment_rule === "required"
-          ? `
-            color:#b42318;
-            background:#ffe3e3;
-            border:1px solid #f5b5b5;
-          `
-          : product.second_payment_rule === "possible"
-          ? `
-            color:#b26b00;
-            background:#fff1db;
-            border:1px solid #f3cf8e;
-          `
-          : `
-            color:#2f6f3e;
-            background:#eaf7ee;
-            border:1px solid #b7dfc2;
-          `
-      }
-    ">
-      ${
-        product.second_payment_rule === "required"
-          ? "需二補"
-          : product.second_payment_rule === "possible"
-          ? "若運送過程中產生額外超出的費用需二補"
-          : "不用二補"
-      }
-    </div>
-  </div>
-</div>
-      
-${
-  showCountdown
-    ? `
-      <div
-        id="detailCountdownBox"
-        class="detail-countdown-box"
-        data-deadline="${safeAttr(product.preorder_deadline)}"
-      >
-        <span class="detail-countdown-label">
-          ⏰ 限時填單
-        </span>
-
-        <span
-          id="detailCountdownText"
-          class="detail-countdown-text"
-        >
-          ${countdownText}
-        </span>
-
-        <span class="detail-countdown-deadline">
-          結單：${deadlineText}
-        </span>
-      </div>
-    `
-    : ""
-}
+    <div class="tb-detail-grid">
 
 
+      <!-- =================================
+           左側商品圖片
+           ================================= -->
 
-      <!-- 規格區 -->
-<div style="
-  background:#f6f1eb;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:16px;
-">
+      <section class="tb-detail-gallery">
 
-  ${
-    safeVariants.length > 0
-      ? hasVariantGroups
-        ? `
-          <!-- ⭐ 新版：先選品名 / 款式 -->
-          <div style="
-            font-size:14px;
-            color:#6b5b52;
-            margin-bottom:8px;
-            font-weight:600;
-          ">
-            選擇品名 / 款式
-          </div>
+        <div class="tb-detail-main-image">
 
-          <select
-            id="variantGroupSelect"
-            style="
-              width:100%;
-              height:44px;
-              border:1px solid #d8d0c8;
-              border-radius:10px;
-              padding:0 12px;
-              font-size:15px;
-              background:#fff;
-              margin-bottom:14px;
-            "
+          <img
+            id="mainImg"
+            src="${safeAttr(
+              safeImages[0]?.safe_url ||
+              "https://via.placeholder.com/300"
+            )}"
+            alt="${safeProductName}"
+            decoding="async"
           >
-            ${variantGroups.map(group => `
-              <option value="${safeAttr(group)}">
-                ${escapeHtml(group)}
-              </option>
-            `).join("")}
+
+          <div id="mainImgLabel">
+
+            ${safeImages[0]?.safe_label || "圖一"}
+
+          </div>
+
+        </div>
+
+
+        ${
+          safeImages.length
+            ? `
+
+              <div id="thumbList"
+                   class="tb-detail-thumbs">
+
+                ${safeImages.map((img,index)=>`
+
+                  <button
+                    type="button"
+                    class="tb-detail-thumb${index === 0 ? " selected" : ""}"
+                    aria-pressed="${index === 0}"
+                    aria-label="${img.safe_label}"
+                  >
+
+                    <img
+                      src="${safeAttr(img.safe_url)}"
+
+                      data-image-url="${safeAttr(img.safe_url)}"
+
+                      data-image-label="${img.safe_label}"
+
+                      alt="${img.safe_label}"
+
+                      loading="lazy"
+                      decoding="async"
+                    >
+
+                    <span title="${img.safe_label}">
+
+                      ${img.safe_label}
+
+                    </span>
+
+                  </button>
+
+                `).join("")}
+
+              </div>
+
+            `
+            : ""
+        }
+
+      </section>
+
+
+      <!-- =================================
+           右側商品資訊
+           ================================= -->
+
+      <section class="tb-detail-info">
+
+
+        <!-- 商品名稱 -->
+
+        <h2>${safeProductName}</h2>
+
+
+        <!-- 商品狀態 -->
+
+        <div class="tb-detail-badges">
+
+          <span class="tb-detail-badge ${
+            product.preorder_type === "limited"
+              ? "limited"
+              : product.preorder_type === "instock"
+              ? "instock"
+              : "normal"
+          }">
 
             ${
-              hasLegacyVariants
-                ? `
-                  <option value="__legacy__">
-                    其他規格
-                  </option>
-                `
-                : ""
+              product.preorder_type === "limited"
+                ? "限量預購"
+                : product.preorder_type === "instock"
+                ? "現貨"
+                : "一般預購"
             }
-          </select>
 
-          <div style="
-            font-size:14px;
-            color:#6b5b52;
-            margin-bottom:8px;
-            font-weight:600;
-          ">
-            選擇規格
-          </div>
+          </span>
 
-          <select
-            id="variantSelect"
-            style="
-              width:100%;
-              height:44px;
-              border:1px solid #d8d0c8;
-              border-radius:10px;
-              padding:0 12px;
-              font-size:15px;
-              background:#fff;
-            "
-          >
-          </select>
-        `
-        : `
-          <!-- ⭐ 舊版資料：保持原本單一下拉 -->
-          <div style="
-            font-size:14px;
-            color:#6b5b52;
-            margin-bottom:8px;
-            font-weight:600;
-          ">
-            選擇規格
-          </div>
 
-          <select
-            id="variantSelect"
-            style="
-              width:100%;
-              height:44px;
-              border:1px solid #d8d0c8;
-              border-radius:10px;
-              padding:0 12px;
-              font-size:15px;
-              background:#fff;
-            "
-          >
-            ${safeVariants.map(v => `
-              <option
-                value="${Number(v.price || 0)}"
-                data-stock="${Number(v.stock || 0)}"
-                data-variant-name="${safeAttr(v.name)}"
-                data-variant-id="${safeAttr(v.id)}"
-              >
-                ${escapeHtml(v.name)}
-                - TWD $${Number(v.price || 0)}
-                （庫存：${Number(v.stock || 0)}）
-              </option>
-            `).join("")}
-          </select>
-        `
-      : `
-        <div style="
-          padding:12px 14px;
-          border-radius:10px;
-          background:#fff3f3;
-          color:#c62828;
-          border:1px solid #f2c7c7;
-          font-size:14px;
-        ">
-          此商品目前已售完
+          <!-- 二補設定 -->
+
+          <span class="tb-detail-payment ${
+            product.second_payment_rule === "required"
+              ? "required"
+              : product.second_payment_rule === "possible"
+              ? "possible"
+              : "none"
+          }">
+
+            ${
+              product.second_payment_rule === "required"
+                ? "需二補"
+                : product.second_payment_rule === "possible"
+                ? "若運送過程中產生額外超出的費用需二補"
+                : "不用二補"
+            }
+
+          </span>
+
         </div>
-      `
-  }
 
-  <div id="stockInfo" style="
-    margin-top:12px;
-    font-size:14px;
-    color:#666;
-  "></div>
 
-  <div id="price" style="
-    font-size:20px;
-    font-weight:bold;
-    margin:12px 0 0 0;
-    color:#2f170f;
-  "></div>
+        <!-- 結單倒數 -->
 
-</div>
         ${
-  safeVariants.length > 0
-    ? `
-     <button
-  id="addDetailBtn"
-  class="btn-primary"
-  type="button"
-  style="
-    width:100%;
-    margin-bottom:18px;
-  "
->
-  加入購物車
-</button>
-    `
-    : `
-      <button
-        class="btn-primary"
-        disabled
-        style="
-          width:100%;
-          margin-bottom:18px;
-          opacity:0.6;
-          cursor:not-allowed;
-        "
-      >
-        已售完
-      </button>
-    `
-}
+          showCountdown
+            ? `
 
-  <div style="
-          line-height:1.9;
-          color:#333;
-          white-space:pre-line;
-          margin-bottom:18px;
-        ">
-          ${safeDescription}
+              <div
+                id="detailCountdownBox"
+                class="detail-countdown-box"
+                data-deadline="${safeAttr(product.preorder_deadline)}"
+              >
+
+                <span class="detail-countdown-label">
+                  ⏰ 限時填單
+                </span>
+
+                <span
+                  id="detailCountdownText"
+                  class="detail-countdown-text"
+                >
+                  ${countdownText}
+                </span>
+
+                <span class="detail-countdown-deadline">
+                  結單：${deadlineText}
+                </span>
+
+              </div>
+
+            `
+            : ""
+        }
+
+
+        <!-- 商品規格 -->
+
+        <div class="tb-detail-selection">
+
+          ${
+            safeVariants.length > 0
+
+              ? hasVariantGroups
+
+                ? `
+
+                  <!-- 新版分組規格 -->
+
+                  <label for="variantGroupSelect">
+                    選擇品名 / 款式
+                  </label>
+
+                  <select id="variantGroupSelect">
+
+                    ${variantGroups.map(group=>`
+
+                      <option value="${safeAttr(group)}">
+
+                        ${escapeHtml(group)}
+
+                      </option>
+
+                    `).join("")}
+
+                    ${
+                      hasLegacyVariants
+                        ? `
+
+                          <option value="__legacy__">
+                            其他規格
+                          </option>
+
+                        `
+                        : ""
+                    }
+
+                  </select>
+
+
+                  <label for="variantSelect">
+                    選擇規格
+                  </label>
+
+                  <select id="variantSelect"></select>
+
+                `
+
+                : `
+
+                  <!-- 舊版規格 -->
+
+                  <label for="variantSelect">
+                    選擇規格
+                  </label>
+
+                  <select id="variantSelect">
+
+                    ${safeVariants.map(v=>`
+
+                      <option
+                        value="${Number(v.price || 0)}"
+
+                        data-stock="${Number(v.stock || 0)}"
+
+                        data-variant-name="${safeAttr(v.name)}"
+
+                        data-variant-id="${safeAttr(v.id)}"
+                      >
+
+                        ${escapeHtml(v.name)}
+                        - TWD $${Number(v.price || 0)}
+                        （庫存：${Number(v.stock || 0)}）
+
+                      </option>
+
+                    `).join("")}
+
+                  </select>
+
+                `
+
+              : `
+
+                <div class="tb-detail-soldout">
+                  此商品目前已售完
+                </div>
+
+              `
+          }
+
+
+          <!-- 庫存 -->
+
+          <div id="stockInfo"></div>
+
+
+          <!-- 商品價格 -->
+
+          <div id="price" aria-live="polite"></div>
+
         </div>
 
-      </div>
+
+        <!-- 加入購物車 -->
+
+        ${
+          safeVariants.length > 0
+
+            ? `
+
+              <button
+                id="addDetailBtn"
+                class="btn-primary tb-detail-add"
+                type="button"
+              >
+                加入購物車
+              </button>
+
+            `
+
+            : `
+
+              <button
+                class="btn-primary tb-detail-add"
+                type="button"
+                disabled
+              >
+                已售完
+              </button>
+
+            `
+        }
+
+
+        <!-- 商品描述 -->
+
+        <div class="tb-detail-description">${safeDescription}</div>
+
+      </section>
+
+
+      <!-- =================================
+           商品購買相關說明
+           ================================= -->
+
+      <section class="tb-detail-notes">
+
+        <div>
+
+          <h4>預購說明</h4>
+
+          <p>${safePreorderNote}</p>
+
+        </div>
+
+        <div>
+
+          <h4>運送方式</h4>
+
+          <p>${safeShippingMethod}</p>
+
+        </div>
+
+        <div>
+
+          <h4>付款方式</h4>
+
+          <p>${safePaymentMethod}</p>
+
+        </div>
+
+      </section>
 
     </div>
+
   `
 
-if(showCountdown){
-  startDetailCountdown(product.preorder_deadline)
-}
+
+  // ======================================
+  // 啟動倒數計時
+  // ======================================
+
+  if(showCountdown){
+    startDetailCountdown(product.preorder_deadline)
+  }
+
+
+  // ======================================
+  // 圖片點擊事件
+  // ======================================
 
   const thumbList = document.getElementById("thumbList")
-if(thumbList){
-  thumbList.querySelectorAll("img").forEach(img=>{
-    img.addEventListener("click", ()=>{
-changeImage(
-  img.dataset.imageUrl || "",
-  img.dataset.imageLabel || `圖${Array.from(img.parentElement.parentElement.children).indexOf(img.parentElement) + 1}`,
-  img
-)
+
+  if(thumbList){
+
+    thumbList.querySelectorAll("button").forEach(button=>{
+
+      button.addEventListener("click",()=>{
+
+        const img = button.querySelector("img")
+
+        changeImage(
+          img.dataset.imageUrl || "",
+          img.dataset.imageLabel || "",
+          img
+        )
+
+      })
+
     })
-  })
-}
 
-// ⭐ 根據品名 / 款式產生規格清單
-function renderVariantOptionsForGroup(){
-  const groupSelect = document.getElementById("variantGroupSelect")
-  const variantSelect = document.getElementById("variantSelect")
-
-  if(!groupSelect || !variantSelect) return
-
-  const selectedGroup = groupSelect.value
-
-  let filteredVariants = []
-
-  if(selectedGroup === "__legacy__"){
-    // 舊格式規格
-    filteredVariants = safeVariants.filter(v =>
-      !String(v.group_name || "").trim()
-    )
-  }else{
-    // 新格式規格
-    filteredVariants = safeVariants.filter(v =>
-      String(v.group_name || "").trim() === selectedGroup
-    )
   }
 
-  variantSelect.innerHTML = filteredVariants.map(v => `
-    <option
-      value="${Number(v.price || 0)}"
-      data-stock="${Number(v.stock || 0)}"
-      data-variant-name="${safeAttr(v.name)}"
-      data-variant-id="${safeAttr(v.id)}"
-    >
-      ${escapeHtml(v.name)}
-      - TWD $${Number(v.price || 0)}
-      （庫存：${Number(v.stock || 0)}）
-    </option>
-  `).join("")
 
-  updatePrice()
-}
+  // ======================================
+  // 根據品名 / 款式產生規格
+  // ======================================
 
-const addDetailBtn = document.getElementById("addDetailBtn")
-if(addDetailBtn){
-  addDetailBtn.addEventListener("click", addDetailToCart)
-}
+  function renderVariantOptionsForGroup(){
 
- const variantGroupSelect = document.getElementById("variantGroupSelect")
-const variantSelect = document.getElementById("variantSelect")
+    const groupSelect =
+      document.getElementById("variantGroupSelect")
 
-if(variantGroupSelect){
-  // ⭐ 新格式商品
-  renderVariantOptionsForGroup()
+    const variantSelect =
+      document.getElementById("variantSelect")
 
-  variantGroupSelect.addEventListener("change", ()=>{
+    if(!groupSelect || !variantSelect) return
+
+
+    const selectedGroup = groupSelect.value
+
+    let filteredVariants = []
+
+
+    if(selectedGroup === "__legacy__"){
+
+      // 舊格式規格
+
+      filteredVariants = safeVariants.filter(v =>
+        !String(v.group_name || "").trim()
+      )
+
+    }else{
+
+      // 新格式規格
+
+      filteredVariants = safeVariants.filter(v =>
+        String(v.group_name || "").trim() === selectedGroup
+      )
+
+    }
+
+
+    variantSelect.innerHTML = filteredVariants.map(v=>`
+
+      <option
+        value="${Number(v.price || 0)}"
+
+        data-stock="${Number(v.stock || 0)}"
+
+        data-variant-name="${safeAttr(v.name)}"
+
+        data-variant-id="${safeAttr(v.id)}"
+      >
+
+        ${escapeHtml(v.name)}
+        - TWD $${Number(v.price || 0)}
+        （庫存：${Number(v.stock || 0)}）
+
+      </option>
+
+    `).join("")
+
+
+    updatePrice()
+
+  }
+
+
+  // ======================================
+  // 加入購物車事件
+  // ======================================
+
+  const addDetailBtn =
+    document.getElementById("addDetailBtn")
+
+  if(addDetailBtn){
+
+    addDetailBtn.addEventListener(
+      "click",
+      addDetailToCart
+    )
+
+  }
+
+
+  // ======================================
+  // 規格選擇事件
+  // ======================================
+
+  const variantGroupSelect =
+    document.getElementById("variantGroupSelect")
+
+  const variantSelect =
+    document.getElementById("variantSelect")
+
+
+  if(variantGroupSelect){
+
+    // 新格式商品
+
     renderVariantOptionsForGroup()
-  })
-}else{
-  // ⭐ 舊格式商品
-  updatePrice()
+
+    variantGroupSelect.addEventListener("change",()=>{
+
+      renderVariantOptionsForGroup()
+
+    })
+
+  }else{
+
+    // 舊格式商品
+
+    updatePrice()
+
+  }
+
+
+  if(variantSelect){
+
+    variantSelect.addEventListener(
+      "change",
+      updatePrice
+    )
+
+  }
+
 }
 
-if(variantSelect){
-  variantSelect.addEventListener("change", updatePrice)
-}
-}
 
-// ⭐ 切換圖片
-window.changeImage = function(url, label, el){
-  const mainImg = document.getElementById("mainImg")
-  const mainImgLabel = document.getElementById("mainImgLabel")
+// ======================================
+// 切換商品圖片
+// ======================================
+
+window.changeImage = function(url,label,el){
+
+  const mainImg =
+    document.getElementById("mainImg")
+
+  const mainImgLabel =
+    document.getElementById("mainImgLabel")
+
 
   if(mainImg){
+
     mainImg.src = url
+
   }
+
 
   if(mainImgLabel){
+
     mainImgLabel.textContent = label || ""
+
   }
 
-  document.querySelectorAll("#thumbList img").forEach(img=>{
-    img.style.border = "1px solid #ddd"
-  })
 
-  if(el){
-    el.style.border = "2px solid #d87a2f"
-  }
+  document
+    .querySelectorAll("#thumbList button")
+    .forEach(button=>{
+
+      const selected =
+        button === el?.closest("button")
+
+      button.classList.toggle("selected",selected)
+
+      button.setAttribute(
+        "aria-pressed",
+        String(selected)
+      )
+
+    })
+
 }
 
 
+// ======================================
+// 更新商品價格及庫存
+// ======================================
 
-
-// ⭐ 價格更新
 function updatePrice(){
-  const select = document.getElementById("variantSelect")
+
+  const select =
+    document.getElementById("variantSelect")
+
   if(!select) return
+
 
   const option = select.options[select.selectedIndex]
 
-  if(!option){
-    const priceEl = document.getElementById("price")
-    const stockEl = document.getElementById("stockInfo")
 
-    if(priceEl) priceEl.innerText = ""
-    if(stockEl) stockEl.innerText = ""
+  const priceEl =
+    document.getElementById("price")
+
+  const stockEl =
+    document.getElementById("stockInfo")
+
+
+  if(!option){
+
+    if(priceEl){
+      priceEl.innerText = ""
+    }
+
+    if(stockEl){
+      stockEl.innerText = ""
+    }
 
     return
+
   }
+
 
   const price = Number(option.value)
+
   const stock = Number(option.dataset.stock || 0)
 
-  const priceEl = document.getElementById("price")
-  const stockEl = document.getElementById("stockInfo")
 
   if(priceEl){
+
     priceEl.innerText = `TWD $${price}`
+
   }
 
+
   if(stockEl){
+
     stockEl.innerText = `目前庫存：${stock}`
 
     if(stock <= 0){
+
       stockEl.style.color = "#c62828"
+
     }else{
+
       stockEl.style.color = "#666"
+
     }
+
   }
+
 }
 
-window.addDetailToCart = function(){
 
-  const select = document.getElementById("variantSelect")
+// ======================================
+// 加入購物車
+// ======================================
+
+window.addDetailToCart = async function(){
+
+  const select =
+    document.getElementById("variantSelect")
+
   if(!select){
+
     alert("請先選擇規格")
     return
+
   }
+
 
   const option = select.options[select.selectedIndex]
 
-if(!option){
-  alert("請先選擇規格")
-  return
-}
+
+  if(!option){
+
+    alert("請先選擇規格")
+    return
+
+  }
+
 
   const originalPrice = Number(select.value)
-  const groupSelect = document.getElementById("variantGroupSelect")
 
-const groupName =
-  groupSelect && groupSelect.value !== "__legacy__"
-    ? groupSelect.value
-    : ""
 
-const pureVariantName =
-  option.dataset.variantName || option.text
+  const groupSelect =
+    document.getElementById("variantGroupSelect")
 
-const variantName =
-  groupName
-    ? `${groupName} ${pureVariantName}`
-    : pureVariantName
+
+  const groupName =
+    groupSelect && groupSelect.value !== "__legacy__"
+      ? groupSelect.value
+      : ""
+
+
+  const pureVariantName =
+    option.dataset.variantName || option.text
+
+
+  const variantName =
+    groupName
+      ? `${groupName} ${pureVariantName}`
+      : pureVariantName
+
+
   const variantId = option.dataset.variantId
+
   const stock = Number(option.dataset.stock || 0)
 
+
   if(stock <= 0){
+
     alert("此規格目前無庫存")
     return
+
   }
 
-  const ok = addToCart({
-    product_id: id,
-    product_name: currentProduct?.name || "",
-variant_id: String(variantId || ""),
-variant: String(variantName || ""),
-    original_price: originalPrice,
-    checkout_price: originalPrice,
-    preorder_type: currentProduct?.preorder_type || "normal",
-    deposit_required: !!currentProduct?.deposit_required,
-    deposit_amount: Number(currentProduct?.deposit_amount || 0),
-    stock: stock
+
+  // 等待購物車實際執行結果
+
+  const ok = await addToCart({
+
+    product_id:id,
+
+    product_name:currentProduct?.name || "",
+
+    variant_id:String(variantId || ""),
+
+    variant:String(variantName || ""),
+
+    original_price:originalPrice,
+
+    checkout_price:originalPrice,
+
+    preorder_type:currentProduct?.preorder_type || "normal",
+
+    deposit_required:!!currentProduct?.deposit_required,
+
+    deposit_amount:Number(
+      currentProduct?.deposit_amount || 0
+    ),
+
+    stock:stock
+
   })
 
+
   if(ok){
+
     alert("已加入購物車")
+
   }
+
 }
 
 
-let detailCountdownTimer = null
+// ======================================
+// 啟動商品結單倒數
+// ======================================
 
 function startDetailCountdown(deadline){
 
   if(detailCountdownTimer){
+
     clearInterval(detailCountdownTimer)
+
   }
+
 
   function update(){
 
-    const textEl = document.getElementById("detailCountdownText")
-    const box = document.getElementById("detailCountdownBox")
+    const textEl =
+      document.getElementById("detailCountdownText")
+
+    const box =
+      document.getElementById("detailCountdownBox")
+
 
     if(!textEl || !box) return
+
 
     const text = getCountdownText(deadline)
 
     textEl.textContent = text
 
-    if(text === "已結單"){
-  box.style.background = "#f3f4f6"
-  box.style.borderColor = "#d1d5db"
-  textEl.style.color = "#6b7280"
 
-  clearInterval(detailCountdownTimer)
-  detailCountdownTimer = null
-}
+    if(text === "已結單"){
+
+      box.style.background = "#f3f4f6"
+
+      box.style.borderColor = "#d1d5db"
+
+      textEl.style.color = "#6b7280"
+
+
+      clearInterval(detailCountdownTimer)
+
+      detailCountdownTimer = null
+
+    }
+
   }
+
+
+  detailCountdownTimer = setInterval(update,1000)
 
   update()
 
-  detailCountdownTimer = setInterval(update, 1000)
 }
+
+
+// ======================================
+// 返回首頁
+// ======================================
 
 window.goBackHome = function(){
-  window.location.href = "./index.html"
-}
 
+  window.location.href = "./index.html"
+
+}

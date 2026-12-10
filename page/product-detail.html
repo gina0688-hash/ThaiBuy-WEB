@@ -1,89 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
-<meta charset="UTF-8">
-<title>商品詳細</title>
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/product-detail.css">
-<link rel="stylesheet" href="../css/checkout.css">
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>商品詳細｜ThaiBuy</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/checkout.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/product-detail-v2.css">
+
 </head>
 
-<body>
-<!-- 🛒 購物車 -->
-<div id="cartIcon" onclick="toggleCart()">
-  🛒 <span id="cartCount">0</span>
-</div>
+<body class="thai-frontend tb-detail-page">
 
-<div id="cartPanel">
-  <h3>購物車</h3>
-  <div id="cartItems"></div>
-
-  <div class="cart-footer">
-    <div id="cartTotal"></div>
-    <button class="btn-primary" onclick="goCheckout()">前往結帳</button>
-    <button onclick="toggleCart()">關閉</button>
+  <!-- 購物車 -->
+  <div id="cartIcon" onclick="toggleCart()">
+    🛒 <span id="cartCount">0</span>
   </div>
-</div>
 
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">泰國代購</div>
+  <div id="cartPanel">
+
+    <h3>購物車</h3>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+
+      <div id="cartTotal"></div>
+
+      <button class="btn-primary"
+              onclick="goCheckout()">
+        前往結帳
+      </button>
+
+      <button onclick="toggleCart()">
+        關閉
+      </button>
+
     </div>
+
   </div>
 
-  <div class="topbar-nav">
-    <a href="./index.html" class="topbar-link active">商品頁</a>
-    <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-    <a href="./notice.html" class="topbar-link">購物須知</a>
-    <a href="./tracking.html" class="topbar-link">貨態狀況</a>
-    <a href="./shipping.html" class="topbar-link">運送須知</a>
-    <a href="./contact.html" class="topbar-link">聯繫方式</a>
-     <a href="./shipping-711.html" class="topbar-link">賣貨便</a>
-    <a href="./news.html" class="topbar-link">最新活動</a>
-  </div>
-</div>
+  <!-- 共用新版頁首 -->
+  <div id="site-header"></div>
 
-<div class="container">
+  <!-- 商品詳細內容 -->
+  <main class="tb-detail-container">
 
-  <button class="back-btn" onclick="goBackHome()">← 回到主頁</button>
-  <div id="productDetail"></div>
-<footer class="site-footer">
+    <button class="back-btn"
+            onclick="goBackHome()">
+      ← 回到主頁
+    </button>
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
+    <div id="productDetail"></div>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
+  </main>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+  <!-- 共用新版頁尾 -->
+  <div id="site-footer"></div>
 
-  <div class="footer-divider"></div>
+  <script src="../js/frontend-layout.js"></script>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
-
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
-
-</footer>
-</div>
-
-<script type="module" src="../js/product-detail.js"></script>
+  <script type="module"
+          src="../js/product-detail-v2.js">
+  </script>
 
 </body>
+
 </html>

@@ -26,7 +26,8 @@ const shopPages = [
   "",
   "index.html",
   "index-v2.html",
-  "product-detail.html"
+  "product-detail.html",
+  "product-detail-v2.html"
 ];
 
   function isActive(page) {

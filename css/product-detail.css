@@ -1,71 +1,556 @@
-.product-detail{
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px solid #eee;
+/* =========================================
+   ThaiBuy 商品詳細頁 V2
+   ========================================= */
+
+body.thai-frontend.tb-detail-page{
+  background:var(--tb-cream);
+  color:var(--brand-text);
 }
 
-.product-images{
-  display:flex;
-  gap:10px;
-  margin-bottom:10px;
+
+/* =========================================
+   商品內容區
+   ========================================= */
+
+.tb-detail-page .tb-detail-container{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:32px 32px 44px;
 }
 
-.product-images img{
-  width:100px;
-  border-radius:8px;
-  border:1px solid #ddd;
-}
 
-.price{
-  font-size:22px;
-  font-weight:bold;
-  margin:10px 0;
-  color:#111;
-}
+/* 返回首頁 */
 
-.back-btn{
-  margin-bottom:20px;
-  padding:10px 16px;
-  border:none;
-  border-radius:10px;
-  background:#f3f4f6;
-  color:#333;
+.tb-detail-page .back-btn{
+  background:transparent;
+  color:var(--tb-muted);
+
+  border:0;
+  border-radius:6px;
+
+  padding:10px 0;
+  margin:0 0 24px;
+
   font-size:14px;
   cursor:pointer;
 }
 
-.back-btn:hover{
-  background:#e5e7eb;
+.tb-detail-page .back-btn:hover{
+  color:var(--brand-orange-dark);
 }
 
-.detail-countdown-box{
+
+/* =========================================
+   商品雙欄排版
+   ========================================= */
+
+.tb-detail-page .tb-detail-grid{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1.12fr);
+
+  gap:44px 56px;
+  align-items:start;
+}
+
+.tb-detail-page .tb-detail-gallery,
+.tb-detail-page .tb-detail-info{
+  min-width:0;
+}
+
+
+/* =========================================
+   商品主圖片
+   ========================================= */
+
+.tb-detail-page .tb-detail-main-image{
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:12px;
+}
+
+.tb-detail-page #mainImg{
+  display:block;
+
+  width:100%;
+  height:auto;
+
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+
+  border-radius:7px;
+}
+
+.tb-detail-page #mainImgLabel{
+  text-align:center;
+
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.6;
+
+  padding:12px 4px 4px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   商品縮圖
+   ========================================= */
+
+.tb-detail-page .tb-detail-thumbs{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fill,minmax(68px,1fr));
+
+  gap:12px;
+  margin-top:14px;
+}
+
+.tb-detail-page .tb-detail-thumb{
   display:flex;
-  align-items:center;
+  flex-direction:column;
+  align-items:stretch;
+
+  min-width:0;
+
+  padding:0;
+  margin:0;
+
+  background:transparent;
+
+  border:0;
+  border-radius:0;
+
+  color:var(--tb-muted);
+
+  box-shadow:none;
+
+  cursor:pointer;
+  text-align:center;
+
+  font:inherit;
+}
+
+.tb-detail-page .tb-detail-thumb img{
+  display:block;
+
+  width:100%;
+  height:auto;
+
+  aspect-ratio:1;
+  object-fit:cover;
+
+  box-sizing:border-box;
+
+  border:2px solid transparent;
+  border-radius:7px;
+
+  background:var(--brand-card);
+}
+
+.tb-detail-page .tb-detail-thumb.selected img{
+  border-color:var(--brand-orange);
+}
+
+.tb-detail-page .tb-detail-thumb span{
+  font-size:11px;
+  line-height:1.45;
+
+  margin-top:5px;
+
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  -webkit-box-orient:vertical;
+
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   商品名稱
+   ========================================= */
+
+.tb-detail-page .tb-detail-info h2{
+  font-size:clamp(24px,2.4vw,32px);
+  line-height:1.4;
+
+  color:var(--tb-cocoa);
+
+  margin:0 0 14px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   商品狀態及二補標籤
+   ========================================= */
+
+.tb-detail-page .tb-detail-badges{
+  display:flex;
   flex-wrap:wrap;
+  align-items:center;
+
   gap:8px;
 
-  margin-bottom:14px;
-  padding:8px 12px;
+  margin-bottom:20px;
+}
 
-  border-radius:10px;
-  border:1px solid #f3c899;
-  background:#fff8f1;
+.tb-detail-page .tb-detail-badge,
+.tb-detail-page .tb-detail-payment{
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding:5px 10px;
+
+  border-radius:6px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-detail-page .tb-detail-badge{
+  color:#fff;
+}
+
+
+/* 一般預購 */
+
+.tb-detail-page .tb-detail-badge.normal{
+  background:#B85A22;
+}
+
+
+/* 限量預購 */
+
+.tb-detail-page .tb-detail-badge.limited{
+  background:#8E2F45;
+}
+
+
+/* 現貨 */
+
+.tb-detail-page .tb-detail-badge.instock{
+  background:#2F6B4F;
+}
+
+
+/* 不用二補 */
+
+.tb-detail-page .tb-detail-payment.none{
+  color:#2F6B4F;
+  background:#E5EEE5;
+}
+
+
+/* 需要二補 */
+
+.tb-detail-page .tb-detail-payment.required{
+  color:#A12424;
+  background:#F9E1E1;
+}
+
+
+/* 可能需要二補 */
+
+.tb-detail-page .tb-detail-payment.possible{
+  color:#82501C;
+  background:#F7E8CF;
+}
+
+
+/* =========================================
+   結單倒數計時
+   ========================================= */
+
+.tb-detail-page .detail-countdown-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+
+  gap:6px 12px;
+
+  padding:12px 14px;
+  margin:0 0 22px;
+
+  background:var(--tb-countdown-bg);
+
+  border:1px solid var(--tb-line);
+  border-radius:8px;
+
+  color:var(--tb-countdown-text);
 
   font-size:13px;
 }
 
-.detail-countdown-label{
+.tb-detail-page .detail-countdown-label{
   font-weight:700;
-  color:#b45309;
 }
 
-.detail-countdown-text{
-  font-weight:800;
-  color:#9a3412;
+.tb-detail-page .detail-countdown-text{
   font-size:15px;
+  font-weight:800;
 }
 
-.detail-countdown-deadline{
-  color:#8a6b59;
+.tb-detail-page .detail-countdown-deadline{
+  flex-basis:100%;
+
+  color:var(--tb-muted);
+
   font-size:12px;
+}
+
+
+/* =========================================
+   商品規格選擇
+   ========================================= */
+
+.tb-detail-page .tb-detail-selection{
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+  border-top:1px solid var(--tb-line);
+
+  padding-top:22px;
+}
+
+.tb-detail-page .tb-detail-selection label{
+  color:var(--brand-text);
+
+  font-size:14px;
+  font-weight:600;
+}
+
+.tb-detail-page .tb-detail-selection select{
+  box-sizing:border-box;
+
+  width:100%;
+  min-width:0;
+  min-height:46px;
+
+  margin:0 0 8px;
+  padding:10px 12px;
+
+  border:1px solid var(--tb-line);
+  border-radius:8px;
+
+  background:var(--brand-card);
+  color:var(--brand-text);
+
+  font-size:16px;
+}
+
+.tb-detail-page .tb-detail-selection select:focus{
+  border-color:var(--tb-terracotta);
+}
+
+
+/* =========================================
+   庫存及商品價格
+   ========================================= */
+
+.tb-detail-page #stockInfo{
+  font-size:14px;
+  color:var(--tb-muted);
+}
+
+.tb-detail-page #price{
+  color:var(--tb-cocoa);
+
+  font-size:30px;
+  font-weight:800;
+  line-height:1.3;
+
+  margin:4px 0 10px;
+}
+
+
+/* =========================================
+   加入購物車
+   ========================================= */
+
+.tb-detail-page .tb-detail-add{
+  box-sizing:border-box;
+
+  width:100%;
+  min-height:48px;
+
+  margin:8px 0 0;
+  padding:13px 18px;
+
+  border:0;
+  border-radius:8px;
+
+  background:var(--brand-orange);
+  color:#fff;
+
+  font-size:16px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:none;
+}
+
+.tb-detail-page .tb-detail-add:hover:not(:disabled){
+  background:var(--brand-orange-dark);
+}
+
+.tb-detail-page .tb-detail-add:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+
+/* 售完提示 */
+
+.tb-detail-page .tb-detail-soldout{
+  color:#A12424;
+  background:#F9E1E1;
+
+  padding:12px;
+
+  border-radius:7px;
+}
+
+
+/* =========================================
+   商品描述
+   ========================================= */
+
+.tb-detail-page .tb-detail-description{
+  margin-top:28px;
+
+  line-height:1.85;
+  font-size:15px;
+
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+
+.tb-detail-page .tb-detail-description:empty{
+  display:none;
+}
+
+
+/* =========================================
+   預購說明 / 運送方式 / 付款方式
+   ========================================= */
+
+.tb-detail-page .tb-detail-notes{
+  grid-column:1 / -1;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap:28px;
+
+  border-top:1px solid var(--tb-line);
+
+  padding-top:26px;
+}
+
+.tb-detail-page .tb-detail-notes h4{
+  font-size:16px;
+
+  color:var(--tb-cocoa);
+
+  margin:0 0 10px;
+}
+
+.tb-detail-page .tb-detail-notes p{
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.85;
+
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+
+  margin:0;
+}
+
+
+/* 鍵盤操作 */
+
+.tb-detail-page .tb-detail-container :focus-visible{
+  outline:2px solid var(--brand-orange);
+  outline-offset:3px;
+}
+
+
+/* =========================================
+   手機版 RWD
+   ========================================= */
+
+@media(max-width:768px){
+
+  .tb-detail-page .tb-detail-container{
+    padding:18px 16px 24px;
+  }
+
+  .tb-detail-page .back-btn{
+    margin-bottom:12px;
+  }
+
+  /* 手機改為單欄 */
+
+  .tb-detail-page .tb-detail-grid{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:24px;
+  }
+
+  .tb-detail-page .tb-detail-main-image{
+    padding:8px;
+  }
+
+  .tb-detail-page .tb-detail-thumbs{
+    grid-template-columns:
+      repeat(auto-fill,minmax(60px,1fr));
+
+    gap:8px;
+  }
+
+  .tb-detail-page .tb-detail-info h2{
+    font-size:24px;
+  }
+
+  .tb-detail-page #price{
+    font-size:28px;
+  }
+
+  /* 說明區改成上下排列 */
+
+  .tb-detail-page .tb-detail-notes{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:18px;
+    padding-top:20px;
+  }
+
+  .tb-detail-page .tb-detail-notes > div + div{
+    border-top:1px solid var(--tb-line);
+
+    padding-top:18px;
+  }
+
 }
