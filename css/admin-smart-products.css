@@ -1153,3 +1153,465 @@
   }
 
 }
+
+/* ========================================
+   ThaiBuy 智能上架 - 奶茶品牌色系
+   ======================================== */
+
+.smart-page{
+
+  --brand-orange: #a96e4d;
+  --brand-orange-dark: #90593c;
+
+  --brand-bg: #f4ede5;
+  --brand-border: #e4d7cc;
+  --brand-text: #493630;
+
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-size: 13px;
+
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.smart-page .smart-page-header h2{
+
+  font-size: 24px;
+  color: #4a0d12;
+
+}
+
+.smart-page .smart-page-header h2::before{
+
+  content: "THAIBUY / SMART LISTING";
+
+  display: block;
+  margin-bottom: 5px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #a36e52;
+
+}
+
+.smart-page .smart-muted{
+
+  color: #796b63;
+
+}
+
+
+/* ========================================
+   設定卡片
+   ======================================== */
+
+.smart-page .smart-card{
+
+  background: #fffcf8;
+
+  border: 1px solid #e4d7cc;
+  border-radius: 10px;
+
+  box-shadow: none;
+
+}
+
+.smart-page .smart-section-header h3{
+
+  color: #79543e;
+  font-size: 16px;
+
+}
+
+.smart-page .smart-card > summary{
+
+  color: #79543e;
+  font-size: 15px;
+
+}
+
+.smart-page .smart-field label{
+
+  color: #79543e;
+
+}
+
+
+/* ========================================
+   輸入欄位
+   ======================================== */
+
+.smart-page .smart-container input,
+.smart-page .smart-container select,
+.smart-page .smart-container textarea{
+
+  background: #ffffff;
+  border-color: #e4d7cc;
+
+}
+
+.smart-page .smart-container input:focus,
+.smart-page .smart-container select:focus,
+.smart-page .smart-container textarea:focus{
+
+  border-color: #a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.smart-page .smart-btn.primary{
+
+  background: #a96e4d;
+  color: #ffffff;
+
+}
+
+.smart-page .smart-btn.primary:hover{
+
+  background: #90593c;
+
+}
+
+.smart-page .smart-btn.secondary{
+
+  background: #f3e7dc;
+  border: 1px solid #e5d5c7;
+
+  color: #80563e;
+
+}
+
+.smart-page .smart-btn.secondary:hover{
+
+  background: #ead9c9;
+
+}
+
+.smart-page .smart-btn.danger{
+
+  background: #fff7f6;
+  border: 1px solid #ecd1ce;
+
+  color: #a54f49;
+
+}
+
+
+/* ========================================
+   批次狀態切換
+   ======================================== */
+
+.smart-page .tab-btn{
+
+  background: #f3e7dc;
+
+  color: #80563e;
+
+}
+
+.smart-page .tab-btn.active{
+
+  background: #a96e4d;
+
+  color: #ffffff;
+
+}
+
+.smart-page .tab-btn:hover:not(.active){
+
+  background: #ead9c9;
+
+}
+
+
+/* ========================================
+   商品資料匯入
+   ======================================== */
+
+.smart-page .import-btn{
+
+  background: #f8eee4;
+
+  color: #79543e;
+
+  border: 1px dashed #d9bda7;
+
+  border-radius: 8px;
+
+}
+
+.smart-page .import-btn:hover{
+
+  background: #efdfcf;
+
+}
+
+
+/* ========================================
+   商品統計卡片
+   ======================================== */
+
+.smart-page .stat-card{
+
+  padding: 12px 16px;
+
+  background: var(--stat-bg);
+
+  border: 1px solid #e4d7cc;
+  border-top: 2px solid var(--stat-tone);
+
+  border-radius: 8px;
+
+}
+
+/* 商品總數 */
+
+.smart-page .stat-card:nth-child(1){
+
+  --stat-bg: #f8eadd;
+  --stat-tone: #895e46;
+
+}
+
+/* 待確認 */
+
+.smart-page .stat-card:nth-child(2){
+
+  --stat-bg: #faf0d9;
+  --stat-tone: #8f6b21;
+
+}
+
+/* 可上架 */
+
+.smart-page .stat-card:nth-child(3){
+
+  --stat-bg: #e8f1e9;
+  --stat-tone: #3f775c;
+
+}
+
+/* 已上架 */
+
+.smart-page .stat-card:nth-child(4){
+
+  --stat-bg: #e7eff6;
+  --stat-tone: #466e94;
+
+}
+
+/* 缺少圖片 */
+
+.smart-page .stat-card:nth-child(5){
+
+  --stat-bg: #f7e9e6;
+  --stat-tone: #a54f49;
+
+}
+
+.smart-page .stat-card span{
+
+  color: var(--stat-tone);
+  font-weight: 600;
+
+}
+
+.smart-page .stat-card strong{
+
+  color: var(--stat-tone);
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ========================================
+   Excel 式商品表格
+   ======================================== */
+
+.smart-page .smart-table th{
+
+  background: #dbc4af;
+
+  color: #684632;
+
+  border-color: #d9c5b4;
+
+}
+
+.smart-page .smart-table td{
+
+  border-color: #e9e1da;
+
+}
+
+.smart-page .smart-table tbody tr:nth-child(even) td{
+
+  background: #faf7f3;
+
+}
+
+.smart-page .smart-table tbody tr:hover td{
+
+  background: #f3e8dc;
+
+}
+
+.smart-page .calculated-cell{
+
+  background: #f3ede6 !important;
+
+  color: #79543e;
+
+}
+
+.smart-page .selling-price{
+
+  color: #a96e4d !important;
+
+}
+
+
+/* ========================================
+   表格內操作按鈕
+   ======================================== */
+
+.smart-page .row-btn{
+
+  background: #f3e7dc;
+
+  color: #80563e;
+
+  border: 1px solid #dfcbb9;
+
+}
+
+.smart-page .row-btn.danger{
+
+  background: #fff7f6;
+
+  color: #a54f49;
+
+  border-color: #ecd1ce;
+
+}
+
+
+/* ========================================
+   圖片管理
+   ======================================== */
+
+.smart-page .smart-image-btn{
+
+  background: #f8eee4;
+  color: #a96e4d;
+  border-color: #d9bda7;
+
+}
+
+.smart-page .smart-image-btn:hover{
+
+  background: #efdfcf;
+  border-color: #a96e4d;
+
+}
+
+.smart-page .smart-image-label,
+.smart-page .smart-image-drop strong{
+
+  color: #a96e4d;
+
+}
+
+.smart-page .smart-image-drop.dragover{
+
+  border-color: #a96e4d;
+
+  background: #efdfcf;
+
+}
+
+.smart-page .smart-image-actions button:hover{
+
+  background: #f3e7dc;
+
+}
+
+
+/* ========================================
+   正式上架確認視窗
+   ======================================== */
+
+.smart-page .smart-publish-table th{
+
+  background: #dbc4af;
+
+  color: #684632;
+
+}
+
+.smart-page .smart-publish-summary > div{
+
+  background: #f8eee4;
+
+  border-color: #e4d7cc;
+
+}
+
+
+/* ========================================
+   底部固定操作列
+   ======================================== */
+
+.smart-page .smart-bottom-bar{
+
+  background: #fffcf8;
+
+  border: 1px solid #e4d7cc;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 -4px 16px rgba(121,84,62,.08);
+
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width: 640px){
+
+  .smart-page .smart-page-header h2{
+
+    font-size: 22px;
+
+  }
+
+  .smart-page .stat-card{
+
+    padding: 10px;
+
+  }
+
+  .smart-page .stat-card strong{
+
+    font-size: 22px;
+
+  }
+
+}

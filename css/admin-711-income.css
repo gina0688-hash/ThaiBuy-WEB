@@ -153,3 +153,399 @@
     width: 100%;
   }
 }
+
+/* ========================================
+   ThaiBuy 7-11 收支 - 奶茶品牌色系
+   ======================================== */
+
+.income-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.income-page .container{
+  max-width:1100px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.income-page-heading{
+  margin-bottom:18px;
+}
+
+.income-kicker{
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.income-page-heading h1{
+  margin:0 0 6px;
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.income-page-heading p{
+  margin:0;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.income-page .card{
+  box-sizing:border-box;
+  min-width:0;
+
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.income-page .card h2{
+  margin:0 0 14px;
+  padding-bottom:10px;
+
+  border-bottom:1px solid #e4d7cc;
+
+  color:#79543e;
+  font-size:17px;
+}
+
+
+/* ========================================
+   收支表單
+   ======================================== */
+
+.income-page .card label{
+  margin:10px 0 6px;
+
+  color:#79543e;
+  font-size:13px;
+  font-weight:600;
+}
+
+.income-page .card input,
+.income-page .card select,
+.income-page .card textarea{
+  margin:0;
+  padding:9px 11px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.income-page .card input:focus,
+.income-page .card select:focus,
+.income-page .card textarea:focus{
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+}
+
+.income-page .card input::placeholder,
+.income-page .card textarea::placeholder{
+  color:#a58e7d;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.income-page .form-actions{
+  justify-content:flex-end;
+  margin-top:14px;
+  gap:8px;
+}
+
+.income-page .btn-primary,
+.income-page .btn-secondary,
+.income-page .btn-danger,
+.income-page .btn-cancel,
+.income-page .btn-sm{
+  width:auto;
+  margin:0;
+  padding:8px 13px;
+
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+  white-space:nowrap;
+}
+
+.income-page .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.income-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.income-page .btn-secondary,
+.income-page .btn-cancel{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.income-page .btn-secondary:hover,
+.income-page .btn-cancel:hover{
+  background:#ead9c9;
+}
+
+.income-page .btn-danger{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.income-page .btn-danger:hover{
+  background:#f7e5e2;
+}
+
+.income-page .btn-sm{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+
+/* ========================================
+   搜尋及收支篩選
+   ======================================== */
+
+.income-page .income-toolbar{
+  gap:8px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.income-page .income-toolbar > input{
+  flex:1;
+  min-width:180px;
+  width:auto;
+}
+
+.income-page .income-toolbar > select{
+  width:180px;
+}
+
+
+/* ========================================
+   日期區間
+   ======================================== */
+
+.income-page .income-toolbar-bottom{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+  margin-bottom:16px;
+}
+
+.income-page .date-range-group{
+  gap:5px;
+}
+
+.income-page .date-range-label{
+  color:#927969;
+  font-size:12px;
+}
+
+.income-page .date-range-inputs{
+  gap:8px;
+}
+
+.income-page .date-range-inputs input{
+  width:180px;
+}
+
+
+/* ========================================
+   收支統計
+   ======================================== */
+
+.income-page .income-overview{
+  margin-bottom:16px;
+}
+
+.income-page .overview-card{
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.income-page .overview-item{
+  flex:1;
+  min-width:180px;
+  box-sizing:border-box;
+
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+
+  border-radius:8px;
+  padding:12px 16px;
+}
+
+.income-page .overview-label{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.income-page .overview-value{
+  color:#493630;
+  font-size:24px;
+  font-weight:700;
+
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   Excel 式收支表格
+   ======================================== */
+
+.income-page #income_list{
+  max-width:100%;
+  overflow-x:auto;
+}
+
+.income-page .income-table{
+  background:#ffffff;
+  font-size:13px;
+}
+
+.income-page .income-table th,
+.income-page .income-table td{
+  padding:9px 10px;
+
+  border-bottom:1px solid #ede5dd;
+  vertical-align:middle;
+}
+
+.income-page .income-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.income-page .income-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.income-page .income-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* ========================================
+   收支金額辨識
+   ======================================== */
+
+.income-page .text-danger,
+.income-page .overview-value.text-danger{
+  color:#a54f49;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.income-page .text-profit,
+.income-page .text-success,
+.income-page .overview-value.text-profit,
+.income-page .overview-value.text-success{
+  color:#3f775c;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .income-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .income-page .card{
+    padding:12px;
+  }
+
+  .income-page-heading h1{
+    font-size:22px;
+  }
+
+  .income-page .income-toolbar > input,
+  .income-page .income-toolbar > select{
+    width:100%;
+    min-width:0;
+  }
+
+  .income-page .date-range-group{
+    width:100%;
+  }
+
+  .income-page .date-range-inputs input{
+    width:100%;
+  }
+
+  .income-page .overview-item{
+    width:100%;
+    min-width:0;
+    flex:1 1 100%;
+  }
+
+  .income-page .overview-value{
+    font-size:22px;
+  }
+
+  .income-page .form-actions button{
+    width:100%;
+  }
+
+}

@@ -226,3 +226,487 @@
   align-items:center;
   justify-content:center;
 }
+
+/* ========================================
+   ThaiBuy 儲值金管理 - 奶茶品牌色系
+   ======================================== */
+
+.wallet-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.wallet-page .container{
+  max-width:1100px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.wallet-page-heading{
+  margin-bottom:18px;
+}
+
+.wallet-kicker{
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.wallet-page-heading h1{
+  margin:0 0 6px;
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.wallet-page-heading p{
+  margin:0;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.wallet-page .card{
+  box-sizing:border-box;
+  min-width:0;
+
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.wallet-page .card h2{
+  color:#79543e;
+  font-size:17px;
+  margin:0 0 14px;
+}
+
+.wallet-page .card-header-row{
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.wallet-page .card-header-row h2{
+  margin:0;
+}
+
+
+/* ========================================
+   表單欄位
+   ======================================== */
+
+.wallet-page .card label{
+  margin:10px 0 6px;
+
+  color:#79543e;
+  font-size:13px;
+  font-weight:600;
+}
+
+.wallet-page .card input,
+.wallet-page .card select,
+.wallet-page .card textarea{
+  margin:0;
+  padding:9px 11px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.wallet-page .card input:focus,
+.wallet-page .card select:focus,
+.wallet-page .card textarea:focus{
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+}
+
+.wallet-page .card input::placeholder,
+.wallet-page .card textarea::placeholder{
+  color:#a58e7d;
+}
+
+.wallet-page .small-muted{
+  color:#927969;
+  font-size:12px;
+  line-height:1.6;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.wallet-page .btn-primary,
+.wallet-page .btn-secondary,
+.wallet-page .btn-cancel,
+.wallet-page .btn-danger,
+.wallet-page .btn-sm{
+  width:auto;
+  margin:0;
+  padding:8px 13px;
+
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+  white-space:nowrap;
+}
+
+.wallet-page .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.wallet-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.wallet-page .btn-secondary,
+.wallet-page .btn-cancel{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.wallet-page .btn-secondary:hover,
+.wallet-page .btn-cancel:hover{
+  background:#ead9c9;
+}
+
+.wallet-page .btn-danger{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.wallet-page .btn-danger:hover{
+  background:#f7e5e2;
+}
+
+.wallet-page .btn-sm{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+.wallet-page #toggleWalletFormBtn,
+.wallet-page #toggleWalletLogFormBtn{
+  min-width:150px;
+  padding:8px 14px;
+
+  font-size:13px;
+  box-shadow:none;
+}
+
+.wallet-page .form-actions{
+  justify-content:flex-end;
+  margin-top:14px;
+  gap:8px;
+}
+
+
+/* ========================================
+   客戶搜尋
+   ======================================== */
+
+.wallet-page .wallet-toolbar{
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.wallet-page #wallet_search{
+  width:100%;
+}
+
+
+/* ========================================
+   儲值金統計
+   ======================================== */
+
+.wallet-page .wallet-overview{
+  margin-bottom:16px;
+}
+
+.wallet-page .overview-card{
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.wallet-page .overview-item{
+  flex:1;
+  min-width:180px;
+  box-sizing:border-box;
+
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+
+  border-radius:8px;
+  padding:12px 16px;
+}
+
+.wallet-page .overview-label{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.wallet-page .overview-value{
+  color:#493630;
+  font-size:24px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   個別客戶儲值帳戶
+   ======================================== */
+
+.wallet-page .wallet-card{
+  min-width:0;
+  box-sizing:border-box;
+
+  background:#ffffff;
+
+  border:1px solid #d9c5b4;
+  border-radius:8px;
+
+  padding:14px;
+  margin-bottom:14px;
+
+  box-shadow:0 2px 5px rgba(107,72,42,.04);
+}
+
+.wallet-page .wallet-header{
+  gap:14px;
+  margin-bottom:12px;
+  align-items:flex-start;
+}
+
+.wallet-page .wallet-title-wrap{
+  min-width:0;
+}
+
+.wallet-page .wallet-title-wrap h3{
+  color:#493630;
+  font-size:17px;
+  margin-bottom:6px;
+}
+
+.wallet-page .wallet-subinfo{
+  color:#927969;
+  font-size:12px;
+  line-height:1.8;
+
+  overflow-wrap:anywhere;
+}
+
+.wallet-page .wallet-meta{
+  color:#796b63;
+  font-size:13px;
+  margin-bottom:12px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   客戶儲值金餘額
+   ======================================== */
+
+.wallet-page .wallet-balance{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px 16px;
+
+  color:#79543e;
+  font-size:24px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 保留正負金額辨識 */
+
+.wallet-page .wallet-balance.text-profit{
+  color:#3f775c;
+}
+
+.wallet-page .wallet-balance.text-danger{
+  background:#fff7f6;
+  border-color:#ecd1ce;
+  color:#a54f49;
+}
+
+
+/* ========================================
+   客戶帳戶操作
+   ======================================== */
+
+.wallet-page .wallet-actions{
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.wallet-page .wallet-log-title{
+  color:#79543e;
+  font-size:14px;
+  font-weight:700;
+
+  padding-top:12px;
+  margin-bottom:10px;
+
+  border-top:1px solid #e4d7cc;
+}
+
+
+/* ========================================
+   Excel 式儲值金異動紀錄
+   ======================================== */
+
+.wallet-page .wallet-table{
+  background:#ffffff;
+  font-size:13px;
+}
+
+.wallet-page .wallet-table th,
+.wallet-page .wallet-table td{
+  padding:9px 10px;
+
+  border-bottom:1px solid #ede5dd;
+  vertical-align:middle;
+}
+
+.wallet-page .wallet-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.wallet-page .wallet-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.wallet-page .wallet-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* ========================================
+   金額正負值
+   ======================================== */
+
+.wallet-page .text-danger{
+  color:#a54f49;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.wallet-page .text-profit,
+.wallet-page .text-success{
+  color:#3f775c;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.wallet-page .empty-logs{
+  color:#927969;
+  font-size:13px;
+  padding:14px 0;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .wallet-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .wallet-page .card{
+    padding:12px;
+  }
+
+  .wallet-page-heading h1{
+    font-size:22px;
+  }
+
+  .wallet-page .wallet-card{
+    padding:12px;
+  }
+
+  .wallet-page .wallet-header{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .wallet-page .wallet-balance{
+    width:100%;
+    box-sizing:border-box;
+    font-size:22px;
+  }
+
+  .wallet-page .overview-item{
+    width:100%;
+    min-width:0;
+    flex:1 1 100%;
+  }
+
+  .wallet-page .overview-value{
+    font-size:22px;
+  }
+
+  .wallet-page .form-actions{
+    flex-wrap:wrap;
+  }
+
+  .wallet-page .form-actions button{
+    width:100%;
+  }
+
+}

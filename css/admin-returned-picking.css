@@ -128,3 +128,335 @@
     min-width:0;
   }
 }
+
+/* ========================================
+   ThaiBuy 回台點貨 - 奶茶品牌色系
+   共用 purchase-page 樣式
+   ======================================== */
+
+.picking-page .page-header-card h2::before{
+  content:"THAIBUY / RETURNED PICKING";
+}
+
+
+/* ========================================
+   月份查詢
+   ======================================== */
+
+.picking-page .picking-filter-grid{
+  grid-template-columns:220px auto;
+  justify-content:start;
+  gap:12px;
+}
+
+.picking-page .picking-filter-grid button{
+  min-width:100px;
+}
+
+
+/* ========================================
+   回台統計
+   ======================================== */
+
+.picking-page .picking-summary-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.picking-page .picking-summary-grid .summary-box{
+  background:var(--summary-bg);
+  border-top:2px solid var(--summary-tone);
+}
+
+/* 回台單數 */
+
+.picking-page .picking-summary-grid .summary-box:nth-child(1){
+  --summary-bg:#f8eadd;
+  --summary-tone:#895e46;
+}
+
+/* 商品種類 */
+
+.picking-page .picking-summary-grid .summary-box:nth-child(2){
+  --summary-bg:#e7eff6;
+  --summary-tone:#466e94;
+}
+
+/* 總件數 */
+
+.picking-page .picking-summary-grid .summary-box:nth-child(3){
+  --summary-bg:#e8f1e9;
+  --summary-tone:#3f775c;
+}
+
+.picking-page .picking-summary-grid .summary-box span,
+.picking-page .picking-summary-grid .summary-box b{
+  color:var(--summary-tone);
+}
+
+
+/* ========================================
+   點貨表格
+   ======================================== */
+
+.picking-page .picking-table{
+  width:100%;
+  min-width:1200px;
+}
+
+.picking-page .returned-batch-table{
+  width:100%;
+  min-width:1000px;
+}
+
+.picking-page .picking-table th:nth-child(1),
+.picking-page .picking-table td:nth-child(1){
+  width:56px;
+  min-width:56px;
+  text-align:center;
+}
+
+.picking-page .picking-table th:nth-child(4),
+.picking-page .picking-table td:nth-child(4){
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.picking-page .picking-table td:nth-child(4){
+  color:#79543e;
+  font-size:15px;
+  font-weight:800;
+}
+
+.picking-page .picking-table input.picking-checkbox{
+  width:18px;
+  height:18px;
+  accent-color:#a96e4d;
+}
+
+.picking-page .source-list{
+  color:#796b63;
+  font-size:12px;
+  line-height:1.7;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .picking-page .picking-filter-grid{
+    grid-template-columns:1fr;
+  }
+
+  .picking-page .picking-summary-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+
+  .picking-page .picking-summary-grid .summary-box{
+    padding:10px 8px;
+  }
+
+  .picking-page .picking-summary-grid .summary-box b{
+    font-size:20px;
+  }
+
+}
+
+
+/* ========================================
+   列印專屬樣式
+   ======================================== */
+
+@media print{
+
+  @page{
+    size:A4 landscape;
+    margin:10mm;
+  }
+
+  body.picking-page{
+    background:#ffffff !important;
+    color:#000000 !important;
+  }
+
+  .picking-page #admin-header,
+  .picking-page #admin-footer,
+  .picking-page .no-print{
+    display:none !important;
+  }
+
+  .picking-page .container{
+    width:100%;
+    max-width:none;
+
+    margin:0;
+    padding:0;
+  }
+
+  .picking-page .card{
+    background:#ffffff !important;
+
+    border:none;
+    border-radius:0;
+    box-shadow:none;
+
+    padding:0;
+    margin-bottom:14px;
+  }
+
+  .picking-page .print-title{
+    display:block;
+    margin-bottom:14px;
+  }
+
+  .picking-page .print-title h2{
+    color:#000000;
+    font-size:20px;
+  }
+
+  .picking-page .print-title div{
+    color:#444444;
+    font-size:12px;
+  }
+
+
+  /* 列印統計卡片 */
+
+  .picking-page .picking-summary-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .picking-page .picking-summary-grid .summary-box{
+    background:#ffffff !important;
+
+    border:1px solid #999999;
+    border-radius:0;
+
+    padding:8px;
+    box-shadow:none;
+  }
+
+  .picking-page .picking-summary-grid .summary-box span,
+  .picking-page .picking-summary-grid .summary-box b{
+    color:#000000;
+  }
+
+  .picking-page .summary-box b{
+    font-size:18px;
+  }
+
+
+  /* 列印表格 */
+
+  .picking-page .table-scroll{
+    overflow:visible;
+    border:none;
+    border-radius:0;
+  }
+
+  .picking-page .picking-table{
+    width:100%;
+    min-width:0;
+
+    table-layout:fixed;
+    border-collapse:collapse;
+    background:#ffffff;
+  }
+
+  .picking-page .picking-table th,
+  .picking-page .picking-table td{
+    width:auto;
+    min-width:0;
+    max-width:none;
+
+    padding:6px;
+
+    font-size:11px;
+    color:#000000;
+
+    border:1px solid #999999;
+
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+  .picking-page .picking-table th{
+    position:static;
+    background:#eeeeee !important;
+    font-weight:700;
+  }
+
+  .picking-page .picking-table tbody tr{
+    background:#ffffff !important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .picking-page .picking-table thead{
+    display:table-header-group;
+  }
+
+
+  /* 列印時的七個欄位比例 */
+
+  .picking-page .picking-table th:nth-child(1),
+  .picking-page .picking-table td:nth-child(1){
+    width:6%;
+    min-width:0;
+    text-align:center;
+  }
+
+  .picking-page .picking-table th:nth-child(2),
+  .picking-page .picking-table td:nth-child(2){
+    width:24%;
+    min-width:0;
+  }
+
+  .picking-page .picking-table th:nth-child(3),
+  .picking-page .picking-table td:nth-child(3){
+    width:15%;
+    min-width:0;
+  }
+
+  .picking-page .picking-table th:nth-child(4),
+  .picking-page .picking-table td:nth-child(4){
+    width:8%;
+    min-width:0;
+    text-align:center;
+    color:#000000;
+    font-size:13px;
+  }
+
+  .picking-page .picking-table th:nth-child(5),
+  .picking-page .picking-table td:nth-child(5){
+    width:22%;
+    min-width:0;
+  }
+
+  .picking-page .picking-table th:nth-child(6),
+  .picking-page .picking-table td:nth-child(6){
+    width:12%;
+    min-width:0;
+  }
+
+  .picking-page .picking-table th:nth-child(7),
+  .picking-page .picking-table td:nth-child(7){
+    width:13%;
+    min-width:0;
+  }
+
+  .picking-page .source-list{
+    color:#000000;
+    font-size:10px;
+  }
+
+  .picking-page .picking-checkbox{
+    accent-color:#000000;
+  }
+
+}

@@ -143,3 +143,388 @@
     width: 100%;
   }
 }
+/* ========================================
+   ThaiBuy 內帳支出 - 奶茶品牌色系
+   ======================================== */
+
+.expense-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.expense-page .container{
+  max-width:1100px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.expense-page-heading{
+  margin-bottom:18px;
+}
+
+.expense-kicker{
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.expense-page-heading h1{
+  margin:0 0 6px;
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.expense-page-heading p{
+  margin:0;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.expense-page .card{
+  box-sizing:border-box;
+  min-width:0;
+
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.expense-page .card h2{
+  margin:0 0 14px;
+  padding-bottom:10px;
+
+  border-bottom:1px solid #e4d7cc;
+
+  color:#79543e;
+  font-size:17px;
+}
+
+
+/* ========================================
+   表單欄位
+   ======================================== */
+
+.expense-page .card label{
+  margin:10px 0 6px;
+
+  color:#79543e;
+  font-size:13px;
+  font-weight:600;
+}
+
+.expense-page .card input,
+.expense-page .card select,
+.expense-page .card textarea{
+  margin:0;
+  padding:9px 11px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.expense-page .card input:focus,
+.expense-page .card select:focus,
+.expense-page .card textarea:focus{
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+}
+
+.expense-page .card input::placeholder,
+.expense-page .card textarea::placeholder{
+  color:#a58e7d;
+}
+
+.expense-page .card textarea{
+  min-height:90px;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.expense-page .form-actions{
+  justify-content:flex-end;
+  margin-top:14px;
+  gap:8px;
+}
+
+.expense-page .btn-primary,
+.expense-page .btn-secondary,
+.expense-page .btn-danger,
+.expense-page .btn-sm{
+  width:auto;
+  margin:0;
+  padding:8px 13px;
+
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+  white-space:nowrap;
+}
+
+.expense-page .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.expense-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.expense-page .btn-secondary{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.expense-page .btn-secondary:hover{
+  background:#ead9c9;
+}
+
+.expense-page .btn-danger{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.expense-page .btn-danger:hover{
+  background:#f7e5e2;
+}
+
+.expense-page .btn-sm{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+
+/* ========================================
+   搜尋及日期篩選
+   ======================================== */
+
+.expense-page .expense-toolbar{
+  gap:8px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.expense-page .expense-toolbar > input{
+  flex:1;
+  min-width:180px;
+  width:auto;
+}
+
+.expense-page .expense-toolbar > select{
+  width:180px;
+}
+
+.expense-page .expense-toolbar-bottom{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+  margin-bottom:16px;
+}
+
+.expense-page .date-range-group{
+  gap:5px;
+}
+
+.expense-page .date-range-label{
+  color:#927969;
+  font-size:12px;
+}
+
+.expense-page .date-range-inputs{
+  gap:8px;
+}
+
+.expense-page .date-range-inputs input{
+  width:180px;
+}
+
+
+/* ========================================
+   支出統計
+   ======================================== */
+
+.expense-page .expense-overview{
+  margin-bottom:16px;
+}
+
+.expense-page .overview-card{
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.expense-page .overview-item{
+  flex:1;
+  min-width:180px;
+  box-sizing:border-box;
+
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+
+  border-radius:8px;
+  padding:12px 16px;
+}
+
+.expense-page .overview-label{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.expense-page .overview-value{
+  color:#493630;
+  font-size:24px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   支出列表
+   ======================================== */
+
+.expense-page #expense_list{
+  max-width:100%;
+  overflow-x:auto;
+}
+
+.expense-page .expense-table{
+  background:#ffffff;
+  font-size:13px;
+}
+
+.expense-page .expense-table th,
+.expense-page .expense-table td{
+  padding:9px 10px;
+
+  border-bottom:1px solid #ede5dd;
+  vertical-align:middle;
+}
+
+.expense-page .expense-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.expense-page .expense-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.expense-page .expense-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* ========================================
+   金額及狀態提示
+   ======================================== */
+
+.expense-page .text-danger{
+  color:#a54f49;
+  font-weight:700;
+}
+
+.expense-page .text-success,
+.expense-page .text-profit{
+  color:#3f775c;
+  font-weight:700;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .expense-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .expense-page .card{
+    padding:12px;
+  }
+
+  .expense-page-heading h1{
+    font-size:22px;
+  }
+
+  .expense-page .expense-toolbar > input,
+  .expense-page .expense-toolbar > select{
+    width:100%;
+    min-width:0;
+  }
+
+  .expense-page .date-range-group{
+    width:100%;
+  }
+
+  .expense-page .date-range-inputs input{
+    width:100%;
+  }
+
+  .expense-page .overview-item{
+    width:100%;
+    min-width:0;
+    flex:1 1 100%;
+  }
+
+  .expense-page .overview-value{
+    font-size:22px;
+  }
+
+  .expense-page .form-actions button{
+    width:100%;
+  }
+
+}

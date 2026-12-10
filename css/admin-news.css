@@ -479,3 +479,413 @@ body.news-admin-body{
   }
 
 }
+
+/* ========================================
+   ThaiBuy 活動管理 - 奶茶品牌色系
+   ======================================== */
+
+body.news-admin-body{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.news-admin-body .news-admin{
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.news-admin .page-heading h2{
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.news-admin .page-heading h2::before{
+  content:"THAIBUY / EVENT MANAGEMENT";
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.news-admin .page-heading p{
+  margin-bottom:18px;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   管理員權限確認提示
+   ======================================== */
+
+.news-admin-body .auth-message{
+  background:#fffcf8;
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+  color:#927969;
+}
+
+
+/* ========================================
+   統計卡片
+   ======================================== */
+
+.news-admin .news-summary{
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.news-admin .summary-item{
+  background:var(--summary-bg);
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid var(--summary-tone);
+  border-radius:8px;
+
+  padding:12px 16px;
+}
+
+/* 全部活動 */
+
+.news-admin .summary-item:nth-child(1){
+  --summary-bg:#f8eadd;
+  --summary-tone:#895e46;
+}
+
+/* 公開中 */
+
+.news-admin .summary-item:nth-child(2){
+  --summary-bg:#e8f1e9;
+  --summary-tone:#3f775c;
+}
+
+/* 即將開始 */
+
+.news-admin .summary-item:nth-child(3){
+  --summary-bg:#faf0d9;
+  --summary-tone:#8f6b21;
+}
+
+/* 已結束 */
+
+.news-admin .summary-item:nth-child(4){
+  --summary-bg:#efedf0;
+  --summary-tone:#77717d;
+}
+
+.news-admin .summary-item span{
+  color:var(--summary-tone);
+  font-size:12px;
+  font-weight:600;
+}
+
+.news-admin .summary-item strong{
+  color:var(--summary-tone);
+  margin-top:5px;
+  font-size:25px;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   新增活動及列表卡片
+   ======================================== */
+
+.news-admin-body .news-admin .card{
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.news-admin .card h3{
+  color:#79543e;
+  font-size:16px;
+  margin-bottom:14px;
+}
+
+
+/* ========================================
+   活動表單
+   ======================================== */
+
+.news-admin .form-grid{
+  gap:12px 14px;
+}
+
+.news-admin .form-group > label{
+  color:#79543e;
+  font-size:12px;
+}
+
+.news-admin .form-group small{
+  color:#927969;
+}
+
+.news-admin input,
+.news-admin select,
+.news-admin textarea{
+  border-color:#e4d7cc;
+  background:#ffffff;
+  color:#493630;
+}
+
+.news-admin input:focus,
+.news-admin select:focus,
+.news-admin textarea:focus{
+  border-color:#a96e4d;
+  box-shadow:0 0 0 2px rgba(169,110,77,.12);
+}
+
+.news-admin input::placeholder,
+.news-admin textarea::placeholder{
+  color:#a58e7d;
+}
+
+
+/* ========================================
+   圖片上傳及預覽
+   ======================================== */
+
+.news-admin .image-upload-box{
+  background:#f8eee4;
+  border:1px dashed #d9bda7;
+  border-radius:8px;
+  padding:16px;
+}
+
+.news-admin input[type="file"]{
+  background:transparent;
+  border:none;
+  padding:0;
+}
+
+.news-admin input[type="file"]::file-selector-button{
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #d9bda7;
+  border-radius:6px;
+
+  padding:7px 12px;
+  margin-right:10px;
+
+  cursor:pointer;
+}
+
+.news-admin input[type="file"]::file-selector-button:hover{
+  background:#ead9c9;
+}
+
+.news-admin #imagePreview{
+  border-color:#e4d7cc;
+  border-radius:7px;
+}
+
+
+/* ========================================
+   勾選欄位
+   ======================================== */
+
+.news-admin .checkbox-label{
+  color:#79543e;
+  font-size:13px;
+}
+
+.news-admin input[type="checkbox"]{
+  accent-color:#a96e4d;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.news-admin button{
+  padding:8px 13px;
+  font-size:13px;
+  border-radius:6px;
+}
+
+.news-admin .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.news-admin .btn-primary:hover{
+  background:#90593c;
+}
+
+.news-admin .btn-secondary{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #e5d5c7;
+}
+
+.news-admin .btn-secondary:hover{
+  background:#ead9c9;
+}
+
+.news-admin .edit-btn{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.news-admin .edit-btn:hover{
+  background:#ead9c9;
+}
+
+.news-admin .delete-btn{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.news-admin .delete-btn:hover{
+  background:#f7e5e2;
+}
+
+
+/* ========================================
+   搜尋及篩選
+   ======================================== */
+
+.news-admin #recordCount{
+  color:#927969;
+  font-size:12px;
+}
+
+.news-admin .filter-row{
+  gap:8px;
+  margin-bottom:12px;
+}
+
+
+/* ========================================
+   Excel 式活動表格
+   ======================================== */
+
+.news-admin .news-table-wrap{
+  border-color:#e4d7cc;
+  border-radius:7px;
+  background:#ffffff;
+}
+
+.news-admin .news-table th{
+  background:#dbc4af;
+  color:#684632;
+  border-color:#d9c5b4;
+
+  padding:9px 10px;
+  font-weight:700;
+}
+
+.news-admin .news-table td{
+  border-color:#ede5dd;
+  padding:8px 10px;
+}
+
+.news-admin .news-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.news-admin .news-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+.news-admin .news-table .date-cell{
+  color:#927969;
+}
+
+.news-admin .table-cover{
+  background:#f4ede5;
+  border:1px solid #e4d7cc;
+  box-sizing:border-box;
+}
+
+
+/* ========================================
+   活動狀態
+   ======================================== */
+
+.news-admin .status-active{
+  background:#e8f1e9;
+  color:#3f775c;
+}
+
+.news-admin .status-upcoming{
+  background:#faf0d9;
+  color:#8f6b21;
+}
+
+.news-admin .status-ended{
+  background:#efedf0;
+  color:#77717d;
+}
+
+.news-admin .status-hidden{
+  background:#f1eeee;
+  color:#857970;
+}
+
+.news-admin .pin-label{
+  color:#a96e4d;
+}
+
+.news-admin .table-bottom,
+.news-admin .empty-text{
+  color:#927969;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .news-admin-body .news-admin{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .news-admin .news-summary{
+    gap:8px;
+  }
+
+  .news-admin .summary-item{
+    padding:10px 12px;
+  }
+
+  .news-admin .summary-item strong{
+    font-size:22px;
+  }
+
+  .news-admin-body .news-admin .card{
+    padding:12px;
+  }
+
+}

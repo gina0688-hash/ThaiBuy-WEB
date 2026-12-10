@@ -695,3 +695,494 @@ textarea{
     gap:4px;
   }
 }
+
+/* ========================================
+   ThaiBuy 刷卡採購 - 奶茶品牌色系
+   主頁及詳細資料頁共用
+   ======================================== */
+
+.purchase-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面主要區域
+   ======================================== */
+
+.purchase-page .container{
+  max-width:1500px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.purchase-page .card{
+  min-width:0;
+  box-sizing:border-box;
+
+  background:#fffcf8;
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.purchase-page .page-header-card{
+  align-items:center;
+}
+
+.purchase-page .page-header-card h2{
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.purchase-page .page-header-card h2::before{
+  content:"THAIBUY / CARD PURCHASES";
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.purchase-page .helper-text{
+  color:#796b63;
+  font-size:12px;
+}
+
+.purchase-page .card h3{
+  color:#79543e;
+  font-size:16px;
+}
+
+
+/* ========================================
+   表單及搜尋欄位
+   ======================================== */
+
+.purchase-page .field{
+  min-width:0;
+}
+
+.purchase-page .container label,
+.purchase-page .modal-panel label{
+  color:#79543e;
+  font-size:12px;
+}
+
+.purchase-page .container input,
+.purchase-page .container select,
+.purchase-page .container textarea,
+.purchase-page .modal-panel input,
+.purchase-page .modal-panel select,
+.purchase-page .modal-panel textarea{
+
+  margin:0;
+  padding:8px 10px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.purchase-page .container input:focus,
+.purchase-page .container select:focus,
+.purchase-page .container textarea:focus,
+.purchase-page .modal-panel input:focus,
+.purchase-page .modal-panel select:focus,
+.purchase-page .modal-panel textarea:focus{
+
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:0 0 0 2px rgba(169,110,77,.12);
+}
+
+.purchase-page input::placeholder,
+.purchase-page textarea::placeholder{
+  color:#a58e7d;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.purchase-page .btn-primary,
+.purchase-page .btn-secondary,
+.purchase-page .btn-cancel,
+.purchase-page .btn-danger,
+.purchase-page .small-btn{
+
+  box-sizing:border-box;
+
+  width:auto;
+  margin:0;
+
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+}
+
+.purchase-page .btn-primary{
+  padding:9px 14px;
+
+  background:#a96e4d;
+  color:#ffffff;
+
+  border:1px solid #a96e4d;
+}
+
+.purchase-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.purchase-page .btn-secondary,
+.purchase-page .small-btn{
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #dfcbb9;
+}
+
+.purchase-page .btn-secondary:hover,
+.purchase-page .small-btn:hover{
+  background:#ead9c9;
+}
+
+.purchase-page .btn-cancel,
+.purchase-page .btn-danger{
+  background:#fff7f6;
+  color:#a54f49;
+
+  border:1px solid #ecd1ce;
+}
+
+.purchase-page .btn-cancel:hover,
+.purchase-page .btn-danger:hover{
+  background:#f7e5e2;
+}
+
+.purchase-page .small-btn,
+.purchase-page .btn-danger{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+
+/* ========================================
+   統計卡片
+   ======================================== */
+
+.purchase-page .summary-grid{
+  gap:16px;
+}
+
+.purchase-page .summary-number-grid{
+  gap:8px;
+}
+
+.purchase-page .summary-box{
+  min-width:0;
+
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+  border-radius:7px;
+
+  padding:12px;
+
+  box-shadow:none;
+}
+
+.purchase-page .summary-box span{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+}
+
+.purchase-page .summary-box b{
+  color:#493630;
+  font-size:21px;
+
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   銀行刷卡統計
+   ======================================== */
+
+.purchase-page .bank-summary-list{
+  gap:6px;
+}
+
+.purchase-page .bank-summary-item{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  padding:9px 12px;
+}
+
+.purchase-page .bank-summary-item .bank-name{
+  color:#79543e;
+}
+
+.purchase-page .bank-summary-item span{
+  color:#927969;
+}
+
+.purchase-page .bank-summary-item b{
+  color:#493630;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   Excel 式刷卡明細表格
+   ======================================== */
+
+.purchase-page .table-scroll{
+  background:#ffffff;
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+}
+
+.purchase-page .purchase-table th,
+.purchase-page .purchase-table td{
+
+  padding:8px 9px;
+  border-color:#ede5dd;
+
+  font-size:13px;
+}
+
+.purchase-page .purchase-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  border-color:#d9c5b4;
+
+  font-size:12px;
+  font-weight:700;
+}
+
+.purchase-page .purchase-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.purchase-page .purchase-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+.purchase-page .money-cell{
+  color:#493630;
+  font-variant-numeric:tabular-nums;
+}
+
+.purchase-page .empty-cell,
+.purchase-page .empty-text{
+  color:#927969;
+}
+
+
+/* ========================================
+   勾選框
+   ======================================== */
+
+.purchase-page .container input[type="checkbox"],
+.purchase-page .modal-panel input[type="checkbox"]{
+  width:16px;
+  height:16px;
+
+  margin:0;
+  padding:0;
+
+  accent-color:#a96e4d;
+  cursor:pointer;
+}
+
+
+/* ========================================
+   狀態標籤
+   ======================================== */
+
+.purchase-page .status-badge{
+  padding:5px 10px;
+  border-radius:5px;
+
+  background:#f3e7dc;
+  color:#80563e;
+
+  font-size:12px;
+  font-weight:700;
+}
+
+.purchase-page .status-badge.pending{
+  background:#efebe7;
+  color:#796b63;
+}
+
+.purchase-page .status-badge.shipped{
+  background:#faf0d9;
+  color:#8f6b21;
+}
+
+.purchase-page .status-badge.warehouse{
+  background:#e8f1e9;
+  color:#3f775c;
+}
+
+.purchase-page .status-badge.completed{
+  background:#e7eff6;
+  color:#466e94;
+}
+
+
+/* ========================================
+   新增 / 編輯刷卡紀錄 Modal
+   ======================================== */
+
+.purchase-page .modal-panel{
+  box-sizing:border-box;
+
+  background:#fffcf8;
+  border:1px solid #e4d7cc;
+  border-radius:12px;
+
+  padding:18px;
+
+  box-shadow:0 15px 45px rgba(55,35,22,.2);
+}
+
+.purchase-page .modal-header h2{
+  color:#79543e;
+  font-size:20px;
+}
+
+.purchase-page .modal-close-btn{
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #dfcbb9;
+  border-radius:6px;
+
+  width:32px;
+  height:32px;
+  padding:0;
+
+  font-size:22px;
+}
+
+.purchase-page .modal-close-btn:hover{
+  background:#ead9c9;
+}
+
+
+/* ========================================
+   Modal 內表單區塊
+   ======================================== */
+
+.purchase-page .form-section{
+  background:#ffffff;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.purchase-page .form-section-title{
+  background:#f3e7dc;
+  color:#895e46;
+
+  padding:7px 10px;
+  border-radius:4px;
+
+  font-size:14px;
+  font-weight:700;
+}
+
+.purchase-page .form-grid-1,
+.purchase-page .form-grid-4{
+  gap:12px 14px;
+}
+
+.purchase-page .check-row label{
+  color:#79543e;
+  font-size:13px;
+}
+
+
+/* ========================================
+   保留 Modal 隱藏功能
+   ======================================== */
+
+.purchase-page .hidden{
+  display:none !important;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .purchase-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .purchase-page .card{
+    padding:12px;
+  }
+
+  .purchase-page .page-header-card h2{
+    font-size:22px;
+  }
+
+  .purchase-page .page-header-card{
+    align-items:stretch;
+  }
+
+  .purchase-page .btn-primary,
+  .purchase-page .btn-secondary,
+  .purchase-page .btn-cancel{
+    width:100%;
+  }
+
+  .purchase-page .summary-box b{
+    font-size:20px;
+  }
+
+  .purchase-page .modal-panel{
+    padding:12px;
+  }
+
+}

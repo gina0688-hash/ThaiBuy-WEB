@@ -401,3 +401,612 @@
     grid-template-columns:1fr;
   }
 }
+
+/* ========================================
+   ThaiBuy 自用紀錄 - 奶茶品牌色系
+   ======================================== */
+
+.self-usage-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.self-usage-page .container{
+  max-width:1400px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.self-usage-page .page-header{
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.self-usage-page .page-header h1{
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.self-usage-page .page-header h1::before{
+  content:"THAIBUY / PERSONAL USAGE";
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.self-usage-page .page-desc{
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   統計卡片
+   ======================================== */
+
+.self-usage-page .stats-grid{
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.self-usage-page .stat-card{
+  min-width:0;
+  box-sizing:border-box;
+
+  background:var(--stat-bg);
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid var(--stat-tone);
+
+  border-radius:8px;
+  padding:12px 16px;
+
+  box-shadow:none;
+}
+
+/* 筆數 */
+
+.self-usage-page .stat-card:nth-child(1){
+  --stat-bg:#f8eadd;
+  --stat-tone:#895e46;
+}
+
+/* 自用成本總額 */
+
+.self-usage-page .stat-card:nth-child(2){
+  --stat-bg:#e7eff6;
+  --stat-tone:#466e94;
+}
+
+/* 自用售價總額 */
+
+.self-usage-page .stat-card:nth-child(3){
+  --stat-bg:#e8f1e9;
+  --stat-tone:#3f775c;
+}
+
+/* 重疊利潤總額 */
+
+.self-usage-page .stat-card:nth-child(4){
+  --stat-bg:#faf0d9;
+  --stat-tone:#8f6b21;
+}
+
+.self-usage-page .stat-label{
+  color:var(--stat-tone);
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.self-usage-page .stat-value{
+  color:var(--stat-tone);
+  font-size:25px;
+  font-weight:700;
+
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.self-usage-page .filter-card,
+.self-usage-page .form-card,
+.self-usage-page .table-card,
+.self-usage-page .holder-summary-card{
+  min-width:0;
+  box-sizing:border-box;
+
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  margin-bottom:16px;
+
+  box-shadow:none;
+}
+
+.self-usage-page .form-head,
+.self-usage-page .table-head{
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.self-usage-page .form-head h2,
+.self-usage-page .table-head h2{
+  color:#79543e;
+  font-size:16px;
+}
+
+.self-usage-page .table-subtext{
+  color:#927969;
+  font-size:12px;
+}
+
+
+/* ========================================
+   誰花了多少
+   ======================================== */
+
+.self-usage-page .holder-summary-list{
+  gap:12px;
+}
+
+.self-usage-page .holder-card{
+  min-width:0;
+
+  background:#ffffff;
+
+  border:1px solid #d9c5b4;
+  border-radius:8px;
+
+  padding:12px;
+}
+
+.self-usage-page .holder-name{
+  background:#efdfcf;
+  color:#79543e;
+
+  border:1px solid #dfcbb9;
+  border-radius:5px;
+
+  padding:8px 10px;
+  margin-bottom:8px;
+
+  font-size:16px;
+  font-weight:700;
+}
+
+.self-usage-page .holder-stat{
+  gap:10px;
+  padding:8px 0;
+
+  border-bottom:1px dashed #e4d7cc;
+
+  font-size:13px;
+}
+
+.self-usage-page .holder-stat:last-child{
+  border-bottom:none;
+}
+
+.self-usage-page .holder-stat span{
+  color:#796b63;
+}
+
+.self-usage-page .holder-stat strong{
+  color:#493630;
+
+  font-variant-numeric:tabular-nums;
+}
+
+.self-usage-page .holder-profit-positive{
+  color:#3f775c !important;
+}
+
+.self-usage-page .holder-profit-negative{
+  color:#a54f49 !important;
+}
+
+.self-usage-page .empty-holder-row{
+  color:#927969;
+  font-size:13px;
+}
+
+
+/* ========================================
+   搜尋及新增表單
+   ======================================== */
+
+.self-usage-page .filter-grid,
+.self-usage-page .form-grid{
+  gap:12px 14px;
+}
+
+.self-usage-page .field{
+  min-width:0;
+  gap:6px;
+}
+
+.self-usage-page .field label{
+  color:#79543e;
+  font-size:12px;
+  font-weight:600;
+}
+
+.self-usage-page .field input,
+.self-usage-page .field textarea,
+.self-usage-page .field select{
+  margin:0;
+  padding:9px 11px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.self-usage-page .field input:focus,
+.self-usage-page .field textarea:focus,
+.self-usage-page .field select:focus{
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+}
+
+.self-usage-page .field input::placeholder,
+.self-usage-page .field textarea::placeholder{
+  color:#a58e7d;
+}
+
+
+/* ========================================
+   即時金額預覽
+   ======================================== */
+
+.self-usage-page .preview-box{
+  gap:10px;
+  margin-top:14px;
+}
+
+.self-usage-page .preview-item{
+  min-width:0;
+
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+}
+
+.self-usage-page .preview-item span{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+}
+
+.self-usage-page .preview-item strong{
+  color:#493630;
+  font-size:20px;
+
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+
+.self-usage-page .preview-item.highlight{
+  background:#faf0d9;
+  border-color:#e5d5ad;
+  border-top:2px solid #b49a58;
+}
+
+.self-usage-page .preview-item.highlight span,
+.self-usage-page .preview-item.highlight strong{
+  color:#8f6b21;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.self-usage-page .primary-btn,
+.self-usage-page .secondary-btn,
+.self-usage-page .ghost-btn,
+.self-usage-page .table-btn,
+.self-usage-page .icon-btn{
+  width:auto;
+  margin:0;
+
+  border-radius:6px;
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+  white-space:nowrap;
+}
+
+.self-usage-page .primary-btn{
+  padding:9px 14px;
+
+  background:#a96e4d;
+  color:#ffffff;
+
+  border:1px solid #a96e4d;
+}
+
+.self-usage-page .primary-btn:hover{
+  background:#90593c;
+
+  transform:none;
+  box-shadow:none;
+}
+
+.self-usage-page .secondary-btn{
+  padding:8px 13px;
+
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #dfcbb9;
+}
+
+.self-usage-page .secondary-btn:hover{
+  background:#ead9c9;
+}
+
+.self-usage-page .ghost-btn{
+  padding:8px 13px;
+
+  background:#efebe7;
+  color:#796b63;
+
+  border:1px solid #e4d7cc;
+}
+
+.self-usage-page .ghost-btn:hover{
+  background:#e7dfd7;
+}
+
+
+/* 關閉表單 */
+
+.self-usage-page .icon-btn{
+  width:32px;
+  height:32px;
+
+  padding:0;
+
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #dfcbb9;
+}
+
+.self-usage-page .icon-btn:hover{
+  background:#ead9c9;
+}
+
+
+/* 表單操作列 */
+
+.self-usage-page .filter-actions,
+.self-usage-page .form-actions{
+  gap:8px;
+  margin-top:14px;
+}
+
+.self-usage-page .form-actions{
+  justify-content:flex-end;
+}
+
+
+/* ========================================
+   Excel 式紀錄列表
+   ======================================== */
+
+.self-usage-page .table-wrap{
+  background:#ffffff;
+
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+}
+
+.self-usage-page .usage-table{
+  background:#ffffff;
+  font-size:13px;
+}
+
+.self-usage-page .usage-table th,
+.self-usage-page .usage-table td{
+  padding:9px 10px;
+
+  border-bottom:1px solid #ede5dd;
+
+  font-size:13px;
+  vertical-align:middle;
+}
+
+.self-usage-page .usage-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.self-usage-page .usage-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.self-usage-page .usage-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* 數量及金額欄位 */
+
+.self-usage-page .usage-table th:nth-child(n+6):nth-child(-n+10),
+.self-usage-page .usage-table td:nth-child(n+6):nth-child(-n+10){
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+.self-usage-page .note-cell{
+  color:#796b63;
+  font-size:12px;
+}
+
+.self-usage-page .empty-row{
+  color:#927969;
+}
+
+
+/* ========================================
+   表格內操作按鈕
+   ======================================== */
+
+.self-usage-page .action-group{
+  gap:5px;
+}
+
+.self-usage-page .table-btn{
+  padding:6px 10px;
+  font-size:12px;
+}
+
+.self-usage-page .table-btn.edit{
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #dfcbb9;
+}
+
+.self-usage-page .table-btn.edit:hover{
+  background:#ead9c9;
+}
+
+.self-usage-page .table-btn.delete{
+  background:#fff7f6;
+  color:#a54f49;
+
+  border:1px solid #ecd1ce;
+}
+
+.self-usage-page .table-btn.delete:hover{
+  background:#f7e5e2;
+}
+
+
+/* ========================================
+   正負金額辨識
+   ======================================== */
+
+.self-usage-page .positive,
+.self-usage-page .stat-value.positive,
+.self-usage-page .preview-item strong.positive{
+  color:#3f775c;
+  font-weight:700;
+}
+
+.self-usage-page .negative,
+.self-usage-page .stat-value.negative,
+.self-usage-page .preview-item strong.negative{
+  color:#a54f49;
+  font-weight:700;
+}
+
+
+/* ========================================
+   保留表單隱藏功能
+   ======================================== */
+
+.self-usage-page .hidden{
+  display:none !important;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .self-usage-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .self-usage-page .page-header{
+    align-items:stretch;
+  }
+
+  .self-usage-page .page-header h1{
+    font-size:22px;
+  }
+
+  .self-usage-page .stats-grid,
+  .self-usage-page .preview-box{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .self-usage-page .stat-card,
+  .self-usage-page .preview-item{
+    padding:10px;
+  }
+
+  .self-usage-page .stat-value{
+    font-size:22px;
+  }
+
+  .self-usage-page .preview-item strong{
+    font-size:18px;
+  }
+
+  .self-usage-page .filter-card,
+  .self-usage-page .form-card,
+  .self-usage-page .table-card,
+  .self-usage-page .holder-summary-card{
+    padding:12px;
+  }
+
+  .self-usage-page .holder-summary-list{
+    grid-template-columns:1fr;
+  }
+
+  .self-usage-page .page-header .primary-btn,
+  .self-usage-page .form-actions button{
+    width:100%;
+  }
+
+}

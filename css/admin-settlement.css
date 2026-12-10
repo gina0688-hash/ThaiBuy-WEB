@@ -620,3 +620,532 @@ textarea{
 .product-option:hover{
   background: #f7f7f7;
 }
+
+/* ========================================
+   ThaiBuy 帳務管理 - 奶茶品牌色系
+   ======================================== */
+
+.settlement-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.settlement-page .container{
+  max-width:1500px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.settlement-page-heading{
+  margin-bottom:18px;
+}
+
+.settlement-kicker{
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.settlement-page-heading h1{
+  margin:0 0 6px;
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.settlement-page-heading p{
+  margin:0;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.settlement-page .card{
+  background:#fffcf8;
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:none;
+  box-sizing:border-box;
+}
+
+.settlement-page .card h2{
+  color:#79543e;
+  font-size:17px;
+  margin:0 0 14px;
+}
+
+.settlement-page .card-header-row{
+  margin-bottom:10px;
+}
+
+.settlement-page .card-header-row h2{
+  margin:0;
+}
+
+
+/* ========================================
+   表單區塊
+   ======================================== */
+
+.settlement-page .form-section{
+  background:#ffffff;
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.settlement-page .form-section-title{
+  background:#f3e7dc;
+  color:#895e46;
+
+  padding:7px 10px;
+  border-radius:4px;
+
+  font-size:14px;
+  font-weight:700;
+
+  margin-bottom:12px;
+}
+
+.settlement-page .form-grid,
+.settlement-page .form-grid-3,
+.settlement-page .form-grid-4{
+  gap:12px 14px;
+}
+
+.settlement-page .field{
+  min-width:0;
+}
+
+.settlement-page .field label{
+  color:#79543e;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.settlement-page .field-hint{
+  color:#927969;
+}
+
+
+/* ========================================
+   輸入欄位
+   ======================================== */
+
+.settlement-page .container input,
+.settlement-page .container select,
+.settlement-page .container textarea{
+  margin:0;
+  padding:8px 10px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.settlement-page .container input:focus,
+.settlement-page .container select:focus,
+.settlement-page .container textarea:focus{
+  outline:none;
+  border-color:#a96e4d;
+  box-shadow:0 0 0 2px rgba(169,110,77,.12);
+}
+
+.settlement-page .container input::placeholder,
+.settlement-page .container textarea::placeholder{
+  color:#a58e7d;
+}
+
+
+/* 自動計算、唯讀欄位 */
+
+.settlement-page .container input[readonly]{
+  background:#f3ede6;
+  color:#79543e;
+  font-weight:600;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.settlement-page .btn-primary,
+.settlement-page .btn-secondary{
+  width:auto;
+  margin:0;
+
+  padding:8px 13px;
+  border-radius:6px;
+
+  font-size:13px;
+  font-weight:600;
+
+  box-shadow:none;
+}
+
+.settlement-page .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.settlement-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.settlement-page .btn-secondary{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.settlement-page .btn-secondary:hover{
+  background:#ead9c9;
+}
+
+.settlement-page .btn-danger{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+  box-shadow:none;
+}
+
+.settlement-page .btn-danger:hover{
+  background:#f7e5e2;
+}
+
+.settlement-page .btn-sm{
+  width:auto;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.settlement-page #toggleBatchFormBtn,
+.settlement-page #toggleItemFormBtn{
+  min-width:150px;
+  padding:8px 14px;
+  box-shadow:none;
+}
+
+.settlement-page .form-actions{
+  margin-top:14px;
+  gap:8px;
+}
+
+
+/* ========================================
+   批次搜尋及篩選
+   ======================================== */
+
+.settlement-page .settlement-toolbar{
+  background:#f8eee4;
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+  gap:12px;
+}
+
+.settlement-page .settlement-toolbar-row{
+  gap:8px;
+}
+
+.settlement-page .date-range-label,
+.settlement-page .small-muted,
+.settlement-page .batch-count-text{
+  color:#927969;
+  font-size:12px;
+}
+
+.settlement-page .batch-count-text{
+  margin-bottom:12px;
+}
+
+
+/* ========================================
+   搜尋下拉選單
+   ======================================== */
+
+.settlement-page .batch-dropdown,
+.settlement-page .batch-search-dropdown,
+.settlement-page .product-dropdown{
+  background:#ffffff;
+  border:1px solid #d9c5b4;
+  border-radius:7px;
+  box-shadow:0 5px 16px rgba(121,84,62,.1);
+}
+
+.settlement-page .batch-option,
+.settlement-page .batch-search-option,
+.settlement-page .product-option{
+  padding:9px 12px;
+  color:#493630;
+  font-size:13px;
+}
+
+.settlement-page .batch-option:hover,
+.settlement-page .batch-search-option:hover,
+.settlement-page .product-option:hover{
+  background:#f3e7dc;
+}
+
+
+/* ========================================
+   帳務統計
+   ======================================== */
+
+.settlement-page .overview-card{
+  gap:10px;
+}
+
+.settlement-page .overview-item{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+
+  border-radius:8px;
+  padding:12px 16px;
+}
+
+.settlement-page .overview-label{
+  color:#895e46;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.settlement-page .overview-value{
+  font-size:24px;
+  color:#493630;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   批次日期分組
+   ======================================== */
+
+.settlement-page .batch-date-group{
+  margin:22px 0 12px;
+  border-bottom:2px solid #d9c5b4;
+}
+
+.settlement-page .batch-date-group h3{
+  color:#895e46;
+  font-size:16px;
+}
+
+
+/* ========================================
+   個別帳務批次卡片
+   ======================================== */
+
+.settlement-page .batch-card{
+  background:#ffffff;
+  border:1px solid #d9c5b4;
+  border-radius:8px;
+
+  padding:14px;
+  margin-bottom:14px;
+
+  box-shadow:0 2px 5px rgba(107,72,42,.04);
+}
+
+.settlement-page .batch-header{
+  margin-bottom:12px;
+}
+
+.settlement-page .batch-header-top{
+  background:#efdfcf;
+  border:1px solid #dfcbb9;
+  border-radius:5px;
+  padding:10px 12px;
+}
+
+.settlement-page .batch-summary{
+  background:#faf7f3;
+  border:1px solid #ede5dd;
+  border-radius:6px;
+  padding:10px 12px;
+  gap:12px;
+  font-variant-numeric:tabular-nums;
+}
+
+.settlement-page .batch-detail-block,
+.settlement-page .batch-items-block{
+  border-top-color:#e4d7cc;
+}
+
+
+/* ========================================
+   虧損及異常批次提示
+   ======================================== */
+
+.settlement-page .batch-card-danger{
+  background:#fff7f6;
+  border:1px solid #dca9a4;
+}
+
+.settlement-page .batch-card-danger .batch-header-top{
+  background:#f7e5e2;
+  border-color:#ecd1ce;
+}
+
+.settlement-page .danger-badge{
+  background:#a54f49;
+  color:#ffffff;
+  border-radius:5px;
+}
+
+.settlement-page .text-danger,
+.settlement-page .overview-value.text-danger{
+  color:#a54f49;
+  font-weight:700;
+}
+
+.settlement-page .text-profit,
+.settlement-page .overview-value.text-profit{
+  color:#3f775c;
+  font-weight:700;
+}
+
+
+/* ========================================
+   入庫及打包狀態
+   ======================================== */
+
+.settlement-page .status-tag{
+  border-radius:5px;
+  padding:5px 9px;
+}
+
+.settlement-page .stock-pending{
+  background:#efebe7;
+  color:#796b63;
+}
+
+.settlement-page .stock-in_transit{
+  background:#e7eff6;
+  color:#466e94;
+}
+
+.settlement-page .stock-arrived{
+  background:#faf0d9;
+  color:#8f6b21;
+}
+
+.settlement-page .stock-stocked,
+.settlement-page .packed-yes{
+  background:#e8f1e9;
+  color:#3f775c;
+}
+
+.settlement-page .packed-no{
+  background:#f7e9e6;
+  color:#a54f49;
+}
+
+
+/* ========================================
+   Excel 式商品明細表格
+   ======================================== */
+
+.settlement-page .settlement-table{
+  background:#ffffff;
+  font-size:13px;
+}
+
+.settlement-page .settlement-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.settlement-page .settlement-table th,
+.settlement-page .settlement-table td{
+  padding:8px 10px;
+  border-bottom:1px solid #ede5dd;
+}
+
+.settlement-page .settlement-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.settlement-page .settlement-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .settlement-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .settlement-page .card{
+    padding:12px;
+  }
+
+  .settlement-page .batch-card{
+    padding:10px;
+  }
+
+  .settlement-page .overview-value{
+    font-size:22px;
+  }
+
+  .settlement-page .batch-list-search-wrap{
+    width:100%;
+    flex:1 1 auto;
+  }
+
+  .settlement-page #batch_search{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .settlement-page .form-actions button{
+    width:100%;
+  }
+
+  .settlement-page .settlement-toolbar{
+    padding:10px;
+  }
+
+}

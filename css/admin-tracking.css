@@ -429,3 +429,316 @@ body{
     max-height:60vh;
   }
 }
+
+/* ========================================
+   ThaiBuy 貨態管理 - 奶茶品牌色系
+   ======================================== */
+
+.tracking-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.tracking-page .tracking-admin{
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.tracking-page .page-heading h2{
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.tracking-page .page-heading h2::before{
+  content:"THAIBUY / TRACKING MANAGEMENT";
+  display:block;
+  margin-bottom:5px;
+  color:#a36e52;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.tracking-page .page-heading p{
+  margin-bottom:18px;
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   統計卡片
+   ======================================== */
+
+.tracking-page .tracking-summary{
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.tracking-page .summary-item{
+  background:var(--summary-bg);
+  border:1px solid #e4d7cc;
+  border-top:2px solid var(--summary-tone);
+  border-radius:8px;
+  padding:12px 16px;
+}
+
+/* 全部批次 */
+
+.tracking-page .summary-item:nth-child(1){
+  --summary-bg:#f8eadd;
+  --summary-tone:#895e46;
+}
+
+/* 開單中 */
+
+.tracking-page .summary-item:nth-child(2){
+  --summary-bg:#e8f1e9;
+  --summary-tone:#3f775c;
+}
+
+/* 處理中 */
+
+.tracking-page .summary-item:nth-child(3){
+  --summary-bg:#faf0d9;
+  --summary-tone:#8f6b21;
+}
+
+/* 已完成 */
+
+.tracking-page .summary-item:nth-child(4){
+  --summary-bg:#efedf0;
+  --summary-tone:#77717d;
+}
+
+.tracking-page .summary-item span{
+  color:var(--summary-tone);
+  font-size:12px;
+  font-weight:600;
+}
+
+.tracking-page .summary-item strong{
+  color:var(--summary-tone);
+  margin-top:5px;
+  font-size:25px;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   表單及卡片
+   ======================================== */
+
+.tracking-page .tracking-admin .card{
+  background:#fffcf8;
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:none;
+}
+
+.tracking-page .tracking-admin .card h3{
+  color:#79543e;
+  font-size:16px;
+  margin-bottom:14px;
+}
+
+.tracking-page .form-group label{
+  color:#79543e;
+  font-size:12px;
+}
+
+.tracking-page .form-group small{
+  color:#927969;
+}
+
+
+/* ========================================
+   輸入欄位
+   ======================================== */
+
+.tracking-page .tracking-admin input,
+.tracking-page .tracking-admin select{
+  border-color:#e4d7cc;
+  background:#ffffff;
+  color:#493630;
+}
+
+.tracking-page .tracking-admin input:focus,
+.tracking-page .tracking-admin select:focus{
+  border-color:#a96e4d;
+  box-shadow:0 0 0 2px rgba(169,110,77,.12);
+}
+
+.tracking-page input[type="checkbox"]{
+  accent-color:#a96e4d;
+}
+
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.tracking-page .tracking-admin button{
+  padding:8px 13px;
+  font-size:13px;
+}
+
+.tracking-page .btn-primary{
+  background:#a96e4d;
+  color:#ffffff;
+  border:1px solid #a96e4d;
+}
+
+.tracking-page .btn-primary:hover{
+  background:#90593c;
+}
+
+.tracking-page .btn-secondary{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #e5d5c7;
+}
+
+.tracking-page .btn-secondary:hover{
+  background:#ead9c9;
+}
+
+
+/* ========================================
+   搜尋及批次操作
+   ======================================== */
+
+.tracking-page .batch-toolbar{
+  background:#f3e7dc;
+  border-color:#e4d7cc;
+  padding:10px;
+  border-radius:7px;
+}
+
+.tracking-page #recordCount,
+.tracking-page #selectedCount{
+  color:#927969;
+  font-size:12px;
+}
+
+.tracking-page .checkbox-label{
+  color:#79543e;
+}
+
+
+/* ========================================
+   Excel 式貨態表格
+   ======================================== */
+
+.tracking-page .tracking-table-wrap{
+  border-color:#e4d7cc;
+  border-radius:7px;
+  background:#ffffff;
+}
+
+.tracking-page .tracking-table th{
+  background:#dbc4af;
+  color:#684632;
+  border-color:#d9c5b4;
+  padding:9px 10px;
+  font-weight:700;
+}
+
+.tracking-page .tracking-table td{
+  border-color:#ede5dd;
+  padding:7px;
+}
+
+.tracking-page .tracking-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.tracking-page .tracking-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+
+/* ========================================
+   未儲存變更：保留淡黃色提示
+   ======================================== */
+
+.tracking-page .tracking-table tbody tr.is-dirty,
+.tracking-page .tracking-table tbody tr.is-dirty:hover{
+  background:#fff0cf;
+}
+
+.tracking-page .tracking-table tbody tr.is-hidden{
+  color:#9a8e85;
+}
+
+
+/* ========================================
+   表格內操作
+   ======================================== */
+
+.tracking-page .tracking-table .delete-btn{
+  padding:6px 9px;
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.tracking-page .tracking-table .delete-btn:hover{
+  background:#f7e5e2;
+}
+
+.tracking-page .tracking-table .date-cell{
+  color:#927969;
+}
+
+.tracking-page .table-bottom{
+  color:#927969;
+}
+
+.tracking-page .empty-text{
+  color:#a58e7d;
+}
+
+
+/* ========================================
+   手機版
+   ======================================== */
+
+@media(max-width:768px){
+
+  .tracking-page .tracking-admin{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .tracking-page .tracking-summary{
+    gap:8px;
+  }
+
+  .tracking-page .summary-item{
+    padding:10px 12px;
+  }
+
+  .tracking-page .summary-item strong{
+    font-size:22px;
+  }
+
+  .tracking-page .tracking-admin .card{
+    padding:12px;
+  }
+
+}

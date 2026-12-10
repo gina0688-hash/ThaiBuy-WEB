@@ -355,3 +355,429 @@
   color:#f59e0b;
   font-weight:800;
 }
+
+/* ========================================
+   ThaiBuy 商品統計 - 奶茶品牌色系
+   ======================================== */
+
+.stats-page {
+  --stats-bg: #f4ede5;
+  --stats-ink: #493630;
+  --stats-muted: #796b63;
+  --stats-line: #e4d7cc;
+  --stats-accent: #a96e4d;
+
+  background: var(--stats-bg);
+  color: var(--stats-ink);
+  font-size: 13px;
+}
+
+
+/* ========================================
+   頁面主要區域
+   ======================================== */
+
+.stats-page .container {
+  max-width: 1440px;
+  margin: 24px auto 40px;
+  padding: 0 22px;
+}
+
+.stats-page .page-header {
+  margin-bottom: 16px;
+}
+
+.stats-page .page-header h1 {
+  font-size: 24px;
+  color: #4a0d12;
+}
+
+.stats-page .page-header h1::before {
+  content: "THAIBUY / PRODUCT STATISTICS";
+  display: block;
+  margin-bottom: 5px;
+
+  color: #a36e52;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.stats-page .page-header p {
+  color: var(--stats-muted);
+  font-size: 13px;
+}
+
+
+/* ========================================
+   查詢及表格卡片
+   ======================================== */
+
+.stats-page .filter-card,
+.stats-page .table-card {
+  background: #fffcf8;
+  border: 1px solid var(--stats-line);
+  border-radius: 10px;
+
+  padding: 16px;
+  margin-bottom: 16px;
+
+  box-shadow: none;
+}
+
+.stats-page .field {
+  gap: 5px;
+  min-width: 0;
+}
+
+.stats-page .field label {
+  color: #79543e;
+  font-size: 12px;
+}
+
+.stats-page .field input,
+.stats-page .field select {
+  height: 36px;
+  margin: 0;
+
+  background: #ffffff;
+  border: 1px solid var(--stats-line);
+  border-radius: 6px;
+
+  font-size: 13px;
+  color: var(--stats-ink);
+}
+
+.stats-page .keyword-field input {
+  min-width: 0;
+}
+
+.stats-page .field input:focus,
+.stats-page .field select:focus,
+.stats-page .inline-input:focus {
+  outline: 2px solid #d9b69c;
+  outline-offset: 1px;
+}
+
+.stats-page .hint-text,
+.stats-page .small-note {
+  color: var(--stats-muted);
+}
+
+
+/* ========================================
+   查詢按鈕
+   ======================================== */
+
+.stats-page .filter-actions {
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.stats-page .btn-primary,
+.stats-page .btn-secondary {
+  width: auto;
+  margin: 0;
+
+  padding: 8px 14px;
+
+  border: 1px solid var(--stats-line);
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stats-page .btn-primary {
+  background: #a96e4d;
+  color: #ffffff;
+  border-color: #a96e4d;
+}
+
+.stats-page .btn-primary:hover {
+  background: #90593c;
+}
+
+.stats-page .btn-secondary {
+  background: #f3e7dc;
+  color: #80563e;
+}
+
+.stats-page .btn-secondary:hover {
+  background: #ead9c9;
+}
+
+
+/* ========================================
+   上方四個統計卡片
+   ======================================== */
+
+.stats-page .summary-grid {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stats-page .summary-card {
+  padding: 12px 16px;
+
+  border: 1px solid var(--stats-line);
+  border-top: 2px solid var(--summary-tone);
+  border-radius: 8px;
+
+  background: var(--summary-bg);
+  box-shadow: none;
+}
+
+/* 總需求 */
+
+.stats-page .summary-card:nth-child(1) {
+  --summary-bg: #f8eadd;
+  --summary-tone: #895e46;
+}
+
+/* 已購 */
+
+.stats-page .summary-card:nth-child(2) {
+  --summary-bg: #e8f1e9;
+  --summary-tone: #3f775c;
+}
+
+/* 尚差 */
+
+.stats-page .summary-card:nth-child(3) {
+  --summary-bg: #f7e9e6;
+  --summary-tone: #9b605c;
+}
+
+/* 成功率 */
+
+.stats-page .summary-card:nth-child(4) {
+  --summary-bg: #e7eff6;
+  --summary-tone: #466e94;
+}
+
+.stats-page .summary-label {
+  color: var(--summary-tone);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.stats-page .summary-card .summary-value {
+  font-size: 25px;
+  color: var(--summary-tone);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   統計表格
+   ======================================== */
+
+.stats-page .table-head {
+  margin-bottom: 12px;
+}
+
+.stats-page .table-head h2 {
+  color: #79543e;
+  font-size: 17px;
+}
+
+.stats-page .stats-table {
+  background: #ffffff;
+}
+
+.stats-page .stats-table th {
+  background: #dbc4af;
+  color: #684632;
+
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stats-page .stats-table th,
+.stats-page .stats-table td {
+  padding: 8px 10px;
+
+  border-bottom: 1px solid #ede5dd;
+  font-size: 13px;
+}
+
+.stats-page .stats-table tbody tr:nth-child(even) {
+  background: #faf7f3;
+}
+
+.stats-page .stats-table tbody tr:hover {
+  background: #f3e8dc;
+}
+
+/* 數字欄位靠右對齊 */
+
+.stats-page .stats-table th:nth-child(n+3):nth-child(-n+6),
+.stats-page .stats-table td:nth-child(n+3):nth-child(-n+6) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   表格內輸入欄位
+   ======================================== */
+
+.stats-page .inline-input {
+  height: 32px;
+  margin: 0;
+
+  border: 1px solid var(--stats-line);
+  border-radius: 5px;
+
+  background: #ffffff;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   購入及操作按鈕
+   ======================================== */
+
+.stats-page .btn-small,
+.stats-page .btn-danger-small {
+  padding: 6px 10px;
+
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.stats-page .btn-small {
+  background: #f3e7dc;
+  color: #80563e;
+  border: 1px solid #dfcbb9;
+}
+
+.stats-page .btn-small:hover {
+  background: #ead9c9;
+}
+
+.stats-page .btn-danger-small {
+  background: #fff7f6;
+  color: #a54f49;
+  border: 1px solid #ecd1ce;
+}
+
+.stats-page .btn-danger-small:hover {
+  background: #f7e5e2;
+}
+
+
+/* ========================================
+   成功率及狀態顏色
+   ======================================== */
+
+.stats-page .rate-badge {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.stats-page .rate-badge.success {
+  background: #e8f1e9;
+  color: #3f775c;
+}
+
+.stats-page .rate-badge.warning {
+  background: #faf0d9;
+  color: #8f6b21;
+}
+
+.stats-page .rate-badge.danger {
+  background: #f7e9e6;
+  color: #a54f49;
+}
+
+.stats-page .text-success {
+  color: #3f775c;
+}
+
+.stats-page .text-danger {
+  color: #a54f49;
+}
+
+.stats-page .text-warning {
+  color: #a96530;
+}
+
+
+/* ========================================
+   近期購入紀錄
+   ======================================== */
+
+.stats-page .purchase-log-list {
+  gap: 8px;
+}
+
+.stats-page .purchase-log-card {
+  background: #ffffff;
+
+  border: 1px solid var(--stats-line);
+  border-radius: 7px;
+
+  padding: 10px 14px;
+}
+
+.stats-page .purchase-title {
+  color: #493630;
+  font-size: 14px;
+}
+
+.stats-page .purchase-variant {
+  color: #a96e4d;
+}
+
+.stats-page .purchase-meta {
+  color: var(--stats-muted);
+  font-size: 12px;
+}
+
+.stats-page .empty-cell,
+.stats-page .empty-log {
+  color: #a58e7d;
+}
+
+
+/* ========================================
+   手機版微調
+   ======================================== */
+
+@media (max-width: 640px) {
+
+  .stats-page .container {
+    margin: 16px auto 24px;
+    padding: 0 12px;
+  }
+
+  .stats-page .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stats-page .summary-card {
+    padding: 10px;
+  }
+
+  .stats-page .summary-card .summary-value {
+    font-size: 22px;
+  }
+
+  .stats-page .filter-card,
+  .stats-page .table-card {
+    padding: 12px;
+  }
+
+  .stats-page .table-head {
+    flex-wrap: wrap;
+  }
+
+}

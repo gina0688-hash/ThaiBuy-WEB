@@ -194,3 +194,256 @@
     width:100%;
   }
 }
+
+/* ========================================
+   ThaiBuy 刷卡採購詳細資料
+   奶茶品牌色系
+   ======================================== */
+
+.purchase-detail-page .page-header-card h2::before{
+  content:"THAIBUY / PURCHASE DETAILS";
+}
+
+.purchase-detail-page .header-actions{
+  flex-shrink:0;
+}
+
+.purchase-detail-page .link-btn{
+  padding:8px 14px;
+  text-decoration:none;
+}
+
+
+/* ========================================
+   主資料三欄配置
+   ======================================== */
+
+.purchase-detail-page .detail-info-layout{
+  gap:18px;
+}
+
+.purchase-detail-page .detail-main-block{
+  min-width:0;
+
+  background:#ffffff;
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+}
+
+.purchase-detail-page .detail-section-title{
+  background:#efdfcf;
+  color:#79543e;
+
+  border-bottom:none;
+  border-radius:4px;
+
+  padding:8px 10px;
+  margin-bottom:8px;
+
+  font-size:14px;
+  font-weight:700;
+}
+
+
+/* ========================================
+   基本資訊及物流資訊
+   ======================================== */
+
+.purchase-detail-page .info-row,
+.purchase-detail-page .amount-row{
+  gap:10px;
+  padding:8px 0;
+
+  border-bottom:1px dashed #e4d7cc;
+}
+
+.purchase-detail-page .info-row span,
+.purchase-detail-page .amount-row span{
+  color:#927969;
+  font-size:12px;
+}
+
+.purchase-detail-page .info-row b,
+.purchase-detail-page .amount-row b{
+  color:#493630;
+  font-size:14px;
+}
+
+.purchase-detail-page .info-row:last-child,
+.purchase-detail-page .amount-row:last-child{
+  border-bottom:none;
+}
+
+.purchase-detail-page .amount-row b{
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ========================================
+   刷卡總額重點顯示
+   ======================================== */
+
+.purchase-detail-page .amount-row.total{
+  background:#f8eee4;
+
+  border-top:1px solid #d9c5b4;
+  border-bottom:1px solid #d9c5b4;
+  border-radius:4px;
+
+  padding:10px 8px;
+}
+
+.purchase-detail-page .amount-row.total span{
+  color:#895e46;
+  font-weight:700;
+}
+
+.purchase-detail-page .amount-row.total b{
+  color:#a96e4d;
+  font-size:20px;
+  font-weight:800;
+}
+
+
+/* ========================================
+   官方出貨說明及內部備註
+   ======================================== */
+
+.purchase-detail-page .detail-note-layout{
+  gap:14px;
+  margin-top:18px;
+  padding-top:14px;
+
+  border-top-color:#e4d7cc;
+}
+
+.purchase-detail-page .detail-note-block{
+  min-width:0;
+
+  background:#ffffff;
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+
+  padding:12px;
+}
+
+.purchase-detail-page .detail-note-block p{
+  color:#493630;
+  font-size:13px;
+  line-height:1.8;
+}
+
+
+/* ========================================
+   商品明細統計
+   ======================================== */
+
+.purchase-detail-page .detail-summary-grid{
+  grid-template-columns:1fr;
+}
+
+.purchase-detail-page .detail-summary-number-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.purchase-detail-page .detail-summary-number-grid .summary-box{
+  background:#f8eee4;
+
+  border:1px solid #e4d7cc;
+  border-top:2px solid #a96e4d;
+
+  box-shadow:none;
+}
+
+
+/* ========================================
+   商品明細表格
+   ======================================== */
+
+/* 主頁有20欄，詳細頁只有8欄 */
+
+.purchase-detail-page .item-table{
+  width:100%;
+  min-width:1000px;
+}
+
+
+/* 重新設定詳細頁自己的欄寬 */
+
+.purchase-detail-page .item-table th:nth-child(1),
+.purchase-detail-page .item-table td:nth-child(1){
+  min-width:220px;
+  white-space:normal;
+}
+
+.purchase-detail-page .item-table th:nth-child(2),
+.purchase-detail-page .item-table td:nth-child(2){
+  min-width:140px;
+}
+
+.purchase-detail-page .item-table th:nth-child(n+3):nth-child(-n+6),
+.purchase-detail-page .item-table td:nth-child(n+3):nth-child(-n+6){
+  min-width:80px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.purchase-detail-page .item-table td:nth-child(7){
+  min-width:160px;
+  max-width:260px;
+  white-space:normal;
+}
+
+.purchase-detail-page .item-table th:nth-child(8),
+.purchase-detail-page .item-table td:nth-child(8){
+  min-width:100px;
+  text-align:center;
+}
+
+
+/* ========================================
+   手機及平板
+   ======================================== */
+
+@media(max-width:1100px){
+
+  .purchase-detail-page .detail-info-layout{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .purchase-detail-page .detail-note-layout{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .purchase-detail-page .detail-summary-number-grid{
+    grid-template-columns:1fr;
+  }
+
+  .purchase-detail-page .detail-main-block{
+    padding:10px;
+  }
+
+  .purchase-detail-page .info-row,
+  .purchase-detail-page .amount-row{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+
+  .purchase-detail-page .header-actions{
+    width:100%;
+  }
+
+  .purchase-detail-page .link-btn{
+    width:100%;
+  }
+
+}

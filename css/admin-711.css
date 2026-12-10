@@ -193,3 +193,380 @@
     grid-template-columns:1fr;
   }
 }
+
+/* ========================================
+   ThaiBuy 賣貨便管理 - 奶茶品牌色系
+   ======================================== */
+
+.market-page{
+  --brand-bg:#f4ede5;
+  --brand-text:#493630;
+  --brand-border:#e4d7cc;
+  --brand-orange:#a96e4d;
+  --brand-orange-dark:#90593c;
+
+  background:var(--brand-bg);
+  color:var(--brand-text);
+  font-size:13px;
+}
+
+
+/* ========================================
+   主要頁面
+   ======================================== */
+
+.market-page .container{
+  max-width:1440px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+
+.market-page .admin-page-header{
+  margin-bottom:18px;
+}
+
+.market-page .admin-page-header h1{
+  font-size:24px;
+  color:#4a0d12;
+}
+
+.market-page .admin-page-header h1::before{
+  content:"THAIBUY / MARKET MANAGEMENT";
+  display:block;
+  margin-bottom:5px;
+
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+
+  color:#a36e52;
+}
+
+.market-page .admin-page-header p{
+  color:#796b63;
+  font-size:13px;
+}
+
+
+/* ========================================
+   左右雙欄版面
+   ======================================== */
+
+.market-page .admin-grid{
+  grid-template-columns:340px minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+
+.market-page .admin-card{
+  min-width:0;
+  background:#fffcf8;
+
+  border:1px solid #e4d7cc;
+  border-radius:10px;
+
+  padding:16px;
+  box-shadow:none;
+}
+
+.market-page .admin-card h2{
+  margin:0 0 14px;
+  padding-bottom:10px;
+
+  border-bottom:1px solid #e4d7cc;
+
+  font-size:16px;
+  color:#79543e;
+}
+
+
+/* ========================================
+   新增及編輯表單
+   ======================================== */
+
+.market-page .admin-form{
+  gap:8px;
+}
+
+.market-page .admin-form label{
+  font-size:13px;
+  color:#79543e;
+}
+
+.market-page .admin-form input[type="text"],
+.market-page .admin-form input[type="url"],
+.market-page .admin-form input[type="number"],
+.market-page .admin-form textarea{
+  margin:0 0 5px;
+  padding:9px 11px;
+
+  background:#ffffff;
+  color:#493630;
+
+  border:1px solid #e4d7cc;
+  border-radius:6px;
+
+  font-size:13px;
+}
+
+.market-page .admin-form input:focus,
+.market-page .admin-form textarea:focus{
+  outline:none;
+  border-color:#a96e4d;
+
+  box-shadow:
+    0 0 0 2px rgba(169,110,77,.12);
+}
+
+.market-page .admin-form input::placeholder,
+.market-page .admin-form textarea::placeholder{
+  color:#a58e7d;
+}
+
+.market-page .admin-form textarea{
+  min-height:90px;
+}
+
+
+/* ========================================
+   前台顯示勾選框
+   ======================================== */
+
+.market-page .checkbox-row{
+  gap:7px;
+  color:#79543e;
+}
+
+.market-page .checkbox-row input{
+  width:16px;
+  height:16px;
+
+  margin:0;
+  padding:0;
+
+  accent-color:#a96e4d;
+  cursor:pointer;
+}
+
+
+/* ========================================
+   表單操作按鈕
+   ======================================== */
+
+.market-page .form-actions{
+  gap:8px;
+  margin-top:12px;
+}
+
+.market-page .btn-primary,
+.market-page .btn-secondary{
+  width:auto;
+  margin:0;
+  padding:9px 14px;
+
+  font-size:13px;
+  font-weight:600;
+
+  border-radius:7px;
+}
+
+.market-page .btn-primary{
+  flex:1;
+
+  background:#a96e4d;
+  color:#ffffff;
+
+  border:1px solid #a96e4d;
+}
+
+.market-page .btn-primary:hover{
+  background:#90593c;
+  opacity:1;
+}
+
+.market-page .btn-secondary{
+  background:#f3e7dc;
+  color:#80563e;
+
+  border:1px solid #e5d5c7;
+}
+
+.market-page .btn-secondary:hover{
+  background:#ead9c9;
+}
+
+
+/* ========================================
+   Excel 式賣場表格
+   ======================================== */
+
+.market-page .table-wrap{
+  border:1px solid #e4d7cc;
+  border-radius:7px;
+  background:#ffffff;
+}
+
+.market-page .market-table{
+  background:#ffffff;
+}
+
+.market-page .market-table th,
+.market-page .market-table td{
+  padding:9px 10px;
+
+  border-bottom:1px solid #ede5dd;
+
+  font-size:13px;
+  vertical-align:middle;
+}
+
+.market-page .market-table th{
+  background:#dbc4af;
+  color:#684632;
+
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.market-page .market-table tbody tr:nth-child(even){
+  background:#faf7f3;
+}
+
+.market-page .market-table tbody tr:hover{
+  background:#f3e8dc;
+}
+
+.market-page .market-table tbody tr:last-child td{
+  border-bottom:none;
+}
+
+.market-page .url-text{
+  color:#796b63;
+  font-size:12px;
+  line-height:1.7;
+}
+
+
+/* ========================================
+   賣場狀態
+   ======================================== */
+
+.market-page .status-badge{
+  padding:5px 9px;
+  border-radius:5px;
+
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.market-page .status-on{
+  background:#e8f1e9;
+  color:#3f775c;
+}
+
+.market-page .status-off{
+  background:#efebe7;
+  color:#796b63;
+}
+
+
+/* ========================================
+   表格內操作按鈕
+   ======================================== */
+
+.market-page .action-group{
+  gap:5px;
+}
+
+.market-page .btn-edit,
+.market-page .btn-delete,
+.market-page .btn-toggle{
+  width:auto;
+  margin:0;
+  padding:6px 10px;
+
+  border-radius:6px;
+  font-size:12px;
+  font-weight:600;
+
+  white-space:nowrap;
+}
+
+/* 編輯 */
+
+.market-page .btn-edit{
+  background:#f3e7dc;
+  color:#80563e;
+  border:1px solid #dfcbb9;
+}
+
+.market-page .btn-edit:hover{
+  background:#ead9c9;
+}
+
+/* 刪除 */
+
+.market-page .btn-delete{
+  background:#fff7f6;
+  color:#a54f49;
+  border:1px solid #ecd1ce;
+}
+
+.market-page .btn-delete:hover{
+  background:#f7e5e2;
+}
+
+/* 切換顯示狀態 */
+
+.market-page .btn-toggle{
+  background:#e7eff6;
+  color:#466e94;
+  border:1px solid #d1dfe9;
+}
+
+.market-page .btn-toggle:hover{
+  background:#d9e6f0;
+}
+
+
+/* ========================================
+   載入及空白提示
+   ======================================== */
+
+.market-page .loading-box,
+.market-page .empty-box{
+  padding:26px 16px;
+  color:#a58e7d;
+  font-size:13px;
+}
+
+
+/* ========================================
+   手機及平板版
+   ======================================== */
+
+@media(max-width:900px){
+
+  .market-page .admin-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+}
+
+@media(max-width:640px){
+
+  .market-page .container{
+    margin:16px auto 24px;
+    padding:0 12px;
+  }
+
+  .market-page .admin-card{
+    padding:12px;
+  }
+
+  .market-page .admin-page-header h1{
+    font-size:22px;
+  }
+
+}
