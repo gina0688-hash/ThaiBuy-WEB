@@ -1,0 +1,414 @@
+/* ========================================
+   ThaiBuy 後台登入
+======================================== */
+
+.login-page {
+  --login-primary: #a9795e;
+  --login-primary-hover: #906149;
+  --login-text: #79543e;
+  --login-muted: #ad9483;
+  --login-border: #eadcd0;
+  --login-bg: #fcf6ef;
+
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      #f5e4d7 0,
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      #f3dfd8 0,
+      transparent 30%
+    ),
+    var(--login-bg);
+
+  color: var(--login-text);
+
+  font-family:
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    sans-serif;
+}
+
+.login-page * {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   品牌列
+======================================== */
+
+.login-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 36px;
+
+  background: rgba(255,255,255,.65);
+  border-bottom: 1px solid var(--login-border);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.login-brand-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.login-brand-subtitle {
+  font-size: 11px;
+  color: var(--login-muted);
+  margin-top: 3px;
+}
+
+.login-header-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--login-muted);
+}
+
+
+/* ========================================
+   登入主區域
+======================================== */
+
+.login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 410px;
+}
+
+.login-box {
+  position: relative;
+
+  width: 100%;
+  padding: 36px;
+
+  background: rgba(255,255,255,.96);
+  border: 1px solid var(--login-border);
+  border-radius: 26px;
+
+  box-shadow:
+    0 15px 45px rgba(133,92,64,.09),
+    0 3px 10px rgba(133,92,64,.04);
+}
+
+
+/* ========================================
+   Logo 及登入標題
+======================================== */
+
+.login-logo {
+  width: 95px;
+  height: 95px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #faf0e7;
+  border-radius: 50%;
+}
+
+.login-logo img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.login-eyebrow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: var(--login-muted);
+}
+
+.login-box h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+
+  color: var(--login-text);
+
+  margin: 10px 0;
+}
+
+.login-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--login-muted);
+
+  margin: 0 0 30px;
+}
+
+
+/* ========================================
+   登入欄位
+======================================== */
+
+.login-field {
+  margin-bottom: 20px;
+}
+
+.login-field label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--login-text);
+}
+
+.login-field input {
+  width: 100%;
+  height: 48px;
+
+  padding: 12px 14px;
+  margin: 0;
+
+  background: #fdfbf8;
+
+  border: 1px solid var(--login-border);
+  border-radius: 11px;
+
+  font-size: 14px;
+  color: var(--login-text);
+
+  outline: none;
+
+  transition: .2s ease;
+}
+
+.login-field input::placeholder {
+  color: #c2afa0;
+}
+
+.login-field input:focus {
+  border-color: var(--login-primary);
+  background: white;
+
+  box-shadow:
+    0 0 0 4px rgba(169,121,94,.10);
+}
+
+
+/* ========================================
+   密碼顯示
+======================================== */
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  background: transparent;
+  border: none;
+
+  color: var(--login-primary);
+  font-size: 12px;
+
+  padding: 5px;
+
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--login-primary-hover);
+}
+
+
+/* ========================================
+   登入按鈕
+======================================== */
+
+.login-submit {
+  display: block;
+
+  width: 100%;
+  height: 49px;
+
+  margin-top: 28px;
+
+  background: var(--login-primary);
+  color: white;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 12px rgba(169,121,94,.18);
+
+  transition: .2s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--login-primary-hover);
+  transform: translateY(-1px);
+}
+
+.login-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ========================================
+   安全提示及返回首頁
+======================================== */
+
+.login-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 11px;
+  color: var(--login-muted);
+
+  margin-top: 22px;
+}
+
+.login-back {
+  display: block;
+
+  text-align: center;
+  margin-top: 24px;
+
+  font-size: 12px;
+  color: var(--login-muted);
+  text-decoration: none;
+}
+
+.login-back:hover {
+  color: var(--login-primary-hover);
+}
+
+
+/* ========================================
+   Footer
+======================================== */
+
+.login-footer {
+  padding: 24px 20px;
+
+  text-align: center;
+
+  border-top: 1px solid var(--login-border);
+
+  color: var(--login-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.login-footer-brand {
+  color: var(--login-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.login-footer-links a,
+.login-footer-email a {
+  color: var(--login-muted);
+  text-decoration: none;
+}
+
+.login-footer-links a:hover,
+.login-footer-email a:hover {
+  color: var(--login-primary-hover);
+}
+
+.login-footer-company {
+  margin-top: 9px;
+}
+
+.login-footer-copyright {
+  font-size: 10px;
+}
+
+
+/* ========================================
+   手機版
+======================================== */
+
+@media (max-width: 480px) {
+
+  .login-header {
+    padding: 12px 18px;
+  }
+
+  .login-header-label {
+    display: none;
+  }
+
+  .login-main {
+    padding: 36px 18px;
+  }
+
+  .login-box {
+    padding: 30px 24px;
+    border-radius: 22px;
+  }
+
+  .login-logo {
+    width: 85px;
+    height: 85px;
+  }
+
+  .login-logo img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .login-field input {
+    font-size: 16px;
+  }
+
+}

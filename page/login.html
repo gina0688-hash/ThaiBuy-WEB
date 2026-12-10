@@ -1,106 +1,173 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
-<meta charset="UTF-8">
-<title>登入</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="../css/style.css">
+  <title>後台登入｜ThaiBuy</title>
 
-<style>
-.login-box{
-  max-width:400px;
-  margin:100px auto;
-  padding:30px;
-  background:white;
-  border-radius:12px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.1);
-}
-
-.login-box h2{
-  text-align:center;
-  margin-bottom:20px;
-}
-
-.login-box input{
-  width:100%;
-  padding:10px;
-  margin-bottom:15px;
-  border:1px solid #ddd;
-  border-radius:6px;
-}
-
-.login-box button{
-  width:100%;
-  padding:10px;
-  background:#2563eb;
-  color:white;
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
-}
-
-.login-box button:hover{
-  background:#1d4ed8;
-}
-</style>
-
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
 </head>
 
-<body>
+<body class="login-page">
 
-<div class="brand-bar">
-  <div class="brand-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">可愛又安心的泰國代購</div>
+  <!-- 品牌列 -->
+  <header class="login-header">
+
+    <div class="login-brand">
+      <img src="../LOGO.png" alt="ThaiBuy Logo">
+
+      <div>
+        <div class="login-brand-title">THAI BUY</div>
+        <div class="login-brand-subtitle">
+          可愛又安心的泰國代購
+        </div>
+      </div>
     </div>
-  </div>
-</div>
+
+    <div class="login-header-label">
+      ADMIN SYSTEM
+    </div>
+
+  </header>
 
 
-<div class="login-box">
+  <!-- 登入區域 -->
+  <main class="login-main">
 
-  <h2>🔐 後台登入</h2>
+    <div class="login-container">
 
-  <input id="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Password">
+      <div class="login-box">
 
-  <button id="loginBtn" onclick="login()">登入</button>
-<footer class="site-footer">
+        <div class="login-logo">
+          <img src="../LOGO.png" alt="ThaiBuy">
+        </div>
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
+        <div class="login-eyebrow">
+          THAIBUY ADMIN
+        </div>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
+        <h1>歡迎回來 ♡</h1>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+        <p class="login-subtitle">
+          登入 ThaiBuy 後台管理系統
+        </p>
 
-  <div class="footer-divider"></div>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
+        <form id="loginForm">
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
+          <div class="login-field">
 
-</footer>
-</div>
+            <label for="email">Email 帳號</label>
 
-<script type="module" src="../js/login.js"></script>
+            <input
+              id="email"
+              type="email"
+              placeholder="請輸入 Email"
+              autocomplete="username"
+              required
+            >
+
+          </div>
+
+
+          <div class="login-field">
+
+            <label for="password">登入密碼</label>
+
+            <div class="password-wrap">
+
+              <input
+                id="password"
+                type="password"
+                placeholder="請輸入密碼"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                id="togglePassword"
+                class="password-toggle"
+                aria-label="顯示密碼"
+              >
+                顯示
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <button
+            id="loginBtn"
+            class="login-submit"
+            type="submit"
+          >
+            登入管理後台 →
+          </button>
+
+        </form>
+
+
+        <div class="login-security">
+          <span>🔒</span>
+          僅限授權管理人員使用
+        </div>
+
+      </div>
+
+
+      <a href="./index.html" class="login-back">
+        ← 返回 ThaiBuy 商品首頁
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="login-footer">
+
+    <div class="login-footer-brand">
+      THAI BUY ♡
+    </div>
+
+    <div class="login-footer-links">
+
+      <a href="./notice.html">購物須知</a>
+
+      <span>｜</span>
+
+      <a href="./shipping.html">運送須知</a>
+
+      <span>｜</span>
+
+      <a href="./contact.html">聯繫方式</a>
+
+    </div>
+
+    <div class="login-footer-email">
+      <a href="mailto:thaibuyyy@gmail.com">
+        thaibuyyy@gmail.com
+      </a>
+    </div>
+
+    <div class="login-footer-company">
+      泰百企業社｜統一編號：61423049
+    </div>
+
+    <div class="login-footer-copyright">
+      © ThaiBuy 版權所有
+    </div>
+
+  </footer>
+
+  <script type="module" src="../js/login.js"></script>
 
 </body>
+
 </html>
