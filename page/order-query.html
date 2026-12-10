@@ -232,6 +232,102 @@
 
 <div id="site-footer"></div>
 
+<!-- 補款身分驗證視窗 -->
+
+<dialog id="paymentVerifyModal"
+        class="tb-verify-modal"
+        aria-labelledby="paymentVerifyTitle">
+
+  <form id="paymentVerifyForm">
+
+    <button type="button"
+            id="paymentVerifyClose"
+            class="tb-verify-close"
+            aria-label="關閉">
+      ×
+    </button>
+
+    <div class="tb-verify-icon">♡</div>
+
+    <div class="tb-verify-brand">
+      THAI BUY · ORDER SERVICE
+    </div>
+
+    <h3 id="paymentVerifyTitle">
+      訂單身分驗證
+    </h3>
+
+    <p class="tb-verify-desc">
+      為保障您的訂單安全，請填寫下單時的聯絡資訊，
+      即可繼續提交補款資料。
+    </p>
+
+    <div class="tb-verify-field">
+
+      <label for="paymentVerifyEmail">
+        電子郵件 Email
+      </label>
+
+      <input
+        id="paymentVerifyEmail"
+        type="email"
+        placeholder="請輸入下單時的 Email"
+        autocomplete="email"
+        required
+      >
+
+    </div>
+
+    <div class="tb-verify-field">
+
+      <label for="paymentVerifyPhone">
+        電話號碼
+      </label>
+
+      <input
+        id="paymentVerifyPhone"
+        type="tel"
+        inputmode="tel"
+        placeholder="請輸入下單時的電話"
+        autocomplete="tel"
+        required
+      >
+
+    </div>
+
+    <div id="paymentVerifyError"
+         class="tb-verify-error"
+         role="alert"
+         hidden>
+    </div>
+
+    <div class="tb-verify-tip">
+      🔒 此資訊僅供本次訂單身分核對使用。
+    </div>
+
+    <div class="tb-verify-actions">
+
+      <button type="button"
+              id="paymentVerifyCancel"
+              class="tb-verify-cancel">
+        取消
+      </button>
+
+      <button type="submit"
+              id="paymentVerifySubmit"
+              class="tb-verify-confirm">
+        確認並提交補款
+      </button>
+
+    </div>
+
+    <div class="tb-verify-footer">
+      可愛又安心的泰國代購 ♡
+    </div>
+
+  </form>
+
+</dialog>
 
 <!-- 共用品牌版型 -->
 

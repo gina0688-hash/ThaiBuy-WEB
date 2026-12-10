@@ -753,63 +753,422 @@ function formatSecondPaymentStatus(status){
     paid: "補款完成"
   }[status] || "尚未補款"
 }
+// ========================================
+// 補款身分驗證視窗
+// ========================================
 
-window.submitSecondPayment = async function(orderId){
-  const last5 = document.getElementById(`secondLast5-${orderId}`)?.value.trim() || ""
-  const remitRaw = document.getElementById(`secondTime-${orderId}`)?.value || ""
-  const remitTime = remitRaw ? remitRaw.replace("T", " ") : ""
-  const note = document.getElementById(`secondNote-${orderId}`)?.value.trim() || ""
+const verifyModal =
+  document.getElementById("paymentVerifyModal")
 
-const orderNumber = queryOrderNumber.value.trim().toUpperCase()
-let email = queryEmail.value.trim().toLowerCase()
-let phone = normalizePhone(queryPhone.value)
+const verifyForm =
+  document.getElementById("paymentVerifyForm")
 
-if(orderNumber){
+const verifyEmail =
+  document.getElementById("paymentVerifyEmail")
 
-  email = (prompt("為保障訂單安全，請輸入下單時的 Email") || "")
-    .trim().toLowerCase()
+const verifyPhone =
+  document.getElementById("paymentVerifyPhone")
 
-  if(!email) return
+const verifyError =
+  document.getElementById("paymentVerifyError")
 
-  phone = normalizePhone(
-    prompt("請輸入下單時的電話號碼") || ""
-  )
+const verifySubmit =
+  document.getElementById("paymentVerifySubmit")
 
-  if(!phone) return
+const verifyCancel =
+  document.getElementById("paymentVerifyCancel")
+
+const verifyClose =
+  document.getElementById("paymentVerifyClose")
+
+
+let pendingPayment = null
+let paymentSubmitting = false
+
+
+// ========================================
+// 顯示驗證錯誤
+// ========================================
+
+function showVerifyError(message){
+
+  verifyError.textContent = message
+  verifyError.hidden = !message
 
 }
 
-if(!/^\d{5}$/.test(last5)){
-    alert("請輸入正確的五位數匯款帳號末五碼")
-    return
+
+// ========================================
+// 開啟驗證視窗
+// ========================================
+
+function openPaymentVerify(payment){
+
+  pendingPayment = payment
+
+  verifyForm.reset()
+
+  showVerifyError("")
+
+  verifyModal.showModal()
+
+  verifyEmail.focus()
+
 }
 
-  if(!remitTime){
-    alert("請選擇補款日期時間")
-    return
+
+// ========================================
+// 關閉驗證視窗
+// ========================================
+
+function closePaymentVerify(){
+
+  if(paymentSubmitting) return
+
+  verifyModal.close()
+
+}
+
+
+verifyCancel.addEventListener(
+  "click",
+  closePaymentVerify
+)
+
+verifyClose.addEventListener(
+  "click",
+  closePaymentVerify
+)
+
+
+// 防止送出過程按 ESC 關閉
+
+verifyModal.addEventListener("cancel", (event)=>{
+
+  if(paymentSubmitting){
+
+    event.preventDefault()
+
   }
 
-  const { data, error } = await supabase.rpc("submit_second_payment", {
-    p_order_id: orderId,
-    p_order_number: orderNumber || null,
-    p_email: email || null,
-    p_phone: phone || null,
-    p_second_payment_last5: last5,
-    p_second_payment_time: remitTime,
-    p_second_payment_note: note || null
-  })
+})
+
+
+// 關閉後清除驗證資訊
+
+verifyModal.addEventListener("close", ()=>{
+
+  pendingPayment = null
+
+  verifyForm.reset()
+
+  showVerifyError("")
+
+})
+
+
+// ========================================
+// 補款 RPC 共用送出功能
+// ========================================
+
+async function sendSecondPayment(
+  payment,
+  email,
+  phone
+){
+
+  const { data, error } = await supabase.rpc(
+    "submit_second_payment",
+    {
+      p_order_id: payment.orderId,
+
+      p_order_number:
+        payment.orderNumber || null,
+
+      p_email: email || null,
+
+      p_phone: phone || null,
+
+      p_second_payment_last5:
+        payment.last5,
+
+      p_second_payment_time:
+        payment.remitTime,
+
+      p_second_payment_note:
+        payment.note || null
+    }
+  )
 
   if(error){
-    console.error("submit second payment rpc error:", error)
-    alert("補款資料送出失敗，請稍後再試")
-    return
+
+    console.error(
+      "submit second payment rpc error:",
+      error
+    )
+
+    throw new Error(
+      "補款資料送出失敗，請稍後再試"
+    )
+
   }
 
   if(!data?.success){
-    alert(data?.message || "補款資料送出失敗，請稍後再試")
-    return
+
+    throw new Error(
+      data?.message || "補款資料送出失敗"
+    )
+
   }
 
-  alert("已送出補款資訊，請等待對帳確認")
-  handleQuery()
+  return data
+
+}
+
+
+// ========================================
+// 彈窗確認並提交補款
+// ========================================
+
+verifyForm.addEventListener(
+  "submit",
+  async (event)=>{
+
+    event.preventDefault()
+
+    if(paymentSubmitting || !pendingPayment){
+
+      return
+
+    }
+
+    const email =
+      verifyEmail.value.trim().toLowerCase()
+
+    const phone =
+      normalizePhone(verifyPhone.value)
+
+    if(!email || !phone){
+
+      showVerifyError(
+        "請輸入下單時的 Email 及電話"
+      )
+
+      return
+
+    }
+
+    showVerifyError("")
+
+    paymentSubmitting = true
+
+    verifySubmit.disabled = true
+    verifyCancel.disabled = true
+    verifyClose.disabled = true
+    verifyEmail.disabled = true
+    verifyPhone.disabled = true
+
+    verifySubmit.textContent = "驗證及送出中..."
+
+    let success = false
+
+    try{
+
+      await sendSecondPayment(
+        pendingPayment,
+        email,
+        phone
+      )
+
+      success = true
+
+    }catch(error){
+
+      showVerifyError(
+        error.message ||
+        "補款資料送出失敗，請稍後再試"
+      )
+
+    }finally{
+
+      paymentSubmitting = false
+
+      verifySubmit.disabled = false
+      verifyCancel.disabled = false
+      verifyClose.disabled = false
+      verifyEmail.disabled = false
+      verifyPhone.disabled = false
+
+      verifySubmit.textContent =
+        "確認並提交補款"
+
+    }
+
+    if(success){
+
+      verifyModal.close()
+
+      alert(
+        "已送出補款資訊，請等待對帳確認"
+      )
+
+      handleQuery()
+
+    }
+
+  }
+)
+
+
+// ========================================
+// 客人點擊「我已完成補款」
+// ========================================
+
+window.submitSecondPayment =
+async function(orderId){
+
+  if(paymentSubmitting || verifyModal.open){
+
+    return
+
+  }
+
+  const last5 =
+    document.getElementById(
+      `secondLast5-${orderId}`
+    )?.value.trim() || ""
+
+  const remitRaw =
+    document.getElementById(
+      `secondTime-${orderId}`
+    )?.value || ""
+
+  const remitTime =
+    remitRaw ? remitRaw.replace("T", " ") : ""
+
+  const note =
+    document.getElementById(
+      `secondNote-${orderId}`
+    )?.value.trim() || ""
+
+
+  // 先檢查補款資料
+
+  if(!/^\d{5}$/.test(last5)){
+
+    alert(
+      "請輸入正確的五位數匯款帳號末五碼"
+    )
+
+    return
+
+  }
+
+  if(!remitTime){
+
+    alert("請選擇補款日期時間")
+
+    return
+
+  }
+
+
+  const orderNumber =
+    queryOrderNumber.value.trim().toUpperCase()
+
+  const email =
+    queryEmail.value.trim().toLowerCase()
+
+  const phone =
+    normalizePhone(queryPhone.value)
+
+
+  // 整理本次補款資料
+
+  const payment = {
+
+    orderId,
+    orderNumber,
+    last5,
+    remitTime,
+    note
+
+  }
+
+
+  // 訂單編號查詢：
+  // 開啟身分驗證彈窗
+
+  if(orderNumber || !email || !phone){
+
+    openPaymentVerify(payment)
+
+    return
+
+  }
+
+
+  // Email + 電話查詢：
+  // 直接提交補款資料
+
+  const btn = Array.from(
+    queryResult.querySelectorAll(
+      ".second-payment-btn"
+    )
+  ).find(
+    el => el.dataset.orderId === orderId
+  )
+
+
+  paymentSubmitting = true
+
+  if(btn){
+
+    btn.disabled = true
+    btn.textContent = "補款資料送出中..."
+
+  }
+
+  let success = false
+
+  try{
+
+    await sendSecondPayment(
+      payment,
+      email,
+      phone
+    )
+
+    success = true
+
+  }catch(error){
+
+    alert(
+      error.message ||
+      "補款資料送出失敗，請稍後再試"
+    )
+
+  }finally{
+
+    paymentSubmitting = false
+
+    if(btn){
+
+      btn.disabled = false
+      btn.textContent = "我已完成補款"
+
+    }
+
+  }
+
+  if(success){
+
+    alert(
+      "已送出補款資訊，請等待對帳確認"
+    )
+
+    handleQuery()
+
+  }
+
 }

@@ -876,3 +876,229 @@ body.thai-frontend.tb-query-page{
   }
 
 }
+
+/* =========================================
+   ThaiBuy 補款身分驗證彈窗
+   ========================================= */
+
+.tb-verify-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  background: #fffdf9;
+  border: 1px solid #ead9cc;
+  border-radius: 26px;
+  padding: 30px;
+
+  color: #594237;
+
+  box-shadow: 0 20px 80px rgba(70, 40, 20, .2);
+}
+
+.tb-verify-modal[open] {
+  animation: tbVerifyShow .22s ease-out;
+}
+
+.tb-verify-modal::backdrop {
+  background: rgba(58, 42, 33, .42);
+  backdrop-filter: blur(4px);
+}
+
+.tb-verify-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #9b8576;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.tb-verify-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #f4e5d9;
+
+  color: #a65b3c;
+  font-size: 36px;
+}
+
+.tb-verify-brand {
+  text-align: center;
+  color: #b58d75;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.tb-verify-modal h3 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 800;
+  color: #594237;
+}
+
+.tb-verify-desc {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #927b6c;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.tb-verify-field {
+  margin-bottom: 16px;
+}
+
+.tb-verify-field label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #6d5143;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tb-verify-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+
+  background: #fffaf6;
+  border: 1px solid #e8d5c5;
+  border-radius: 12px;
+
+  color: #594237;
+  font-size: 16px;
+  outline: none;
+  transition: .2s;
+}
+
+.tb-verify-field input:focus {
+  background: #ffffff;
+  border-color: #bb896c;
+  box-shadow: 0 0 0 3px rgba(187, 137, 108, .12);
+}
+
+.tb-verify-field input::placeholder {
+  color: #b6a398;
+  font-size: 13px;
+}
+
+.tb-verify-tip {
+  background: #f7eee6;
+  border-radius: 10px;
+  padding: 12px;
+  color: #927563;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.tb-verify-error {
+  background: #fff1ed;
+  border: 1px solid #efc5b8;
+  border-radius: 10px;
+  color: #b45336;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tb-verify-error[hidden] {
+  display: none;
+}
+
+.tb-verify-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.tb-verify-actions button {
+  padding: 13px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tb-verify-cancel {
+  background: transparent;
+  border: 1px solid #e1cdbd;
+  color: #927563;
+}
+
+.tb-verify-cancel:hover {
+  background: #f8eee6;
+}
+
+.tb-verify-confirm {
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #bc805e,
+    #a65b3c
+  );
+}
+
+.tb-verify-confirm:hover {
+  filter: brightness(1.06);
+}
+
+.tb-verify-modal button:disabled,
+.second-payment-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.tb-verify-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b59c8b;
+}
+
+@keyframes tbVerifyShow {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+
+  .tb-verify-modal {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .tb-verify-modal h3 {
+    font-size: 21px;
+  }
+
+}
