@@ -760,14 +760,29 @@ window.submitSecondPayment = async function(orderId){
   const remitTime = remitRaw ? remitRaw.replace("T", " ") : ""
   const note = document.getElementById(`secondNote-${orderId}`)?.value.trim() || ""
 
-  const orderNumber = queryOrderNumber.value.trim().toUpperCase()
-  const email = queryEmail.value.trim().toLowerCase()
-  const phone = normalizePhone(queryPhone.value)
+const orderNumber = queryOrderNumber.value.trim().toUpperCase()
+let email = queryEmail.value.trim().toLowerCase()
+let phone = normalizePhone(queryPhone.value)
 
-  if(!last5){
-    alert("請填寫補款帳號末五碼")
+if(orderNumber){
+
+  email = (prompt("為保障訂單安全，請輸入下單時的 Email") || "")
+    .trim().toLowerCase()
+
+  if(!email) return
+
+  phone = normalizePhone(
+    prompt("請輸入下單時的電話號碼") || ""
+  )
+
+  if(!phone) return
+
+}
+
+if(!/^\d{5}$/.test(last5)){
+    alert("請輸入正確的五位數匯款帳號末五碼")
     return
-  }
+}
 
   if(!remitTime){
     alert("請選擇補款日期時間")
