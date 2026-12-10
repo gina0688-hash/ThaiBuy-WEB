@@ -1,0 +1,1121 @@
+/* =========================================
+   ThaiBuy Frontend Design System V2
+   Warm Editorial Commerce
+   ========================================= */
+
+.thai-frontend {
+
+  /* 原有品牌識別 */
+  --brand-red-brown: #4A0D12;
+
+  /* 柔霧品牌色 */
+  --brand-orange: #A65B3C;
+  --brand-orange-dark: #914B30;
+
+  /* 前台共用色彩 */
+  --brand-bg: #FAF1E9;
+  --brand-cream: #FAF1E9;
+
+  --brand-card: #FFFCF8;
+  --brand-text: #3A1B1F;
+  --brand-subtext: #80675E;
+  --brand-border: #EAD9CD;
+
+  /* 新版品牌設計 */
+  --tb-paper: #FAF1E9;
+  --tb-cream: #FAF1E9;
+  --tb-cocoa: #4A0D12;
+  --tb-terracotta: #B56848;
+  --tb-caramel: #D6A18A;
+  --tb-muted: #80675E;
+  --tb-line: #E6D1C3;
+  --tb-oat: #EAD9CD;
+  --tb-footer-bg: #F0E3D8;
+
+  /* 商品專用色彩 */
+  --tb-stock: #60775B;
+  --tb-limited: #984B52;
+  --tb-detail: #AD624B;
+  --tb-detail-hover: #93503C;
+  --tb-countdown-bg: #F0E1D6;
+  --tb-countdown-text: #905038;
+
+  --tb-serif: Georgia, "Times New Roman", serif;
+
+  margin: 0;
+  background: var(--tb-cream);
+} 
+
+
+/* =========================================
+   Header
+   ========================================= */
+
+.thai-frontend .tb-header {
+  background: var(--tb-paper);
+  color: var(--tb-cocoa);
+  border-bottom: 1px solid var(--tb-line);
+}
+
+
+/* 頂部品牌標語 */
+
+.thai-frontend .tb-announcement {
+  background: var(--tb-terracotta);
+  color: #fff5e4;
+
+  padding: 9px 16px;
+  text-align: center;
+
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.thai-frontend .tb-announcement span {
+  margin-left: 12px;
+}
+
+
+/* Header 內容寬度 */
+
+.thai-frontend .tb-header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+
+/* 品牌主區塊 */
+
+.thai-frontend .tb-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  gap: 24px;
+  padding: 20px 0 18px;
+}
+
+
+/* 左側 Logo */
+
+.thai-frontend .tb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.thai-frontend .tb-brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+
+  border: none;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}
+
+.thai-frontend .tb-edition {
+  color: var(--tb-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.7;
+}
+
+.thai-frontend .tb-edition svg {
+  display: block;
+  width: 65px;
+  height: 15px;
+  color: var(--tb-caramel);
+}
+
+
+/* 中央品牌字標 */
+
+.thai-frontend .tb-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: var(--tb-cocoa);
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.thai-frontend .tb-wordmark:hover {
+  opacity: 0.8;
+}
+
+.thai-frontend .tb-wordmark-top {
+  color: var(--tb-terracotta);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.thai-frontend .tb-wordmark-title {
+  font-family: var(--tb-serif);
+
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: -3px;
+
+  line-height: 1.08;
+}
+
+.thai-frontend .tb-brand-line {
+  width: 175px;
+  height: 10px;
+  color: var(--tb-caramel);
+}
+
+.thai-frontend .tb-wordmark-subtitle {
+  color: var(--tb-muted);
+
+  font-size: 12px;
+  letter-spacing: 3px;
+
+  margin-top: 4px;
+}
+
+
+/* =========================================
+   購物袋
+   ========================================= */
+
+.thai-frontend .tb-header-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.thai-frontend .tb-header-tools #cartIcon {
+  position: static;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: transparent;
+  color: var(--tb-cocoa);
+
+  padding: 10px 0;
+  border-radius: 0;
+
+  box-shadow: none;
+  z-index: auto;
+
+  font-size: 13px;
+
+  transition: color 0.2s ease;
+}
+
+.thai-frontend .tb-header-tools #cartIcon:hover {
+  color: var(--tb-terracotta);
+}
+
+.thai-frontend #cartCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 20px;
+  height: 20px;
+
+  padding: 0 3px;
+  box-sizing: border-box;
+
+  background: var(--tb-terracotta);
+  color: white;
+
+  border-radius: 50%;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.thai-frontend #cartPanel {
+  top: 160px;
+}
+
+
+/* =========================================
+   導覽列
+   ========================================= */
+
+.thai-frontend .tb-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(18px, 3vw, 44px);
+
+  border-top: 1px solid var(--tb-line);
+}
+
+.thai-frontend .tb-nav-link {
+  position: relative;
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  padding: 15px 0;
+
+  color: var(--tb-cocoa);
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+
+/* 滑鼠移過時的細底線 */
+
+.thai-frontend .tb-nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 7px;
+
+  height: 2px;
+
+  background: var(--tb-terracotta);
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 0.2s ease;
+}
+
+.thai-frontend .tb-nav-link:hover,
+.thai-frontend .tb-nav-link.active {
+  color: var(--tb-terracotta);
+}
+
+.thai-frontend .tb-nav-link.active {
+  font-weight: 700;
+}
+
+.thai-frontend .tb-nav-link:hover::after,
+.thai-frontend .tb-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+
+/* 鍵盤操作提示 */
+
+.thai-frontend .tb-header a:focus-visible,
+.thai-frontend #cartIcon:focus-visible,
+.thai-frontend .tb-footer a:focus-visible {
+  outline: 2px solid var(--tb-terracotta);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.thai-frontend .tb-footer {
+  margin-top: 48px;
+
+  background: var(--tb-footer-bg);
+  color: var(--tb-cocoa);
+}
+
+
+/* 復古棋盤格 */
+
+.thai-frontend .tb-checkerboard {
+  height: 16px;
+
+  background-color: var(--tb-oat);
+
+  background-image:
+    conic-gradient(
+      var(--tb-caramel) 25%,
+      transparent 0 50%,
+      var(--tb-caramel) 0 75%,
+      transparent 0
+    );
+
+  background-size: 16px 16px;
+}
+
+.thai-frontend .tb-footer-inner {
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 36px 32px 24px;
+}
+
+
+/* 品牌及印章 */
+
+.thai-frontend .tb-footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 32px;
+
+  padding-bottom: 28px;
+}
+
+.thai-frontend .tb-footer-brand {
+  flex: 1;
+}
+
+.thai-frontend .tb-footer-title {
+  font-family: var(--tb-serif);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -2px;
+
+  color: var(--brand-red-brown);
+}
+
+.thai-frontend .tb-footer-tagline {
+  color: var(--tb-terracotta);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  margin-top: 4px;
+}
+
+.thai-frontend .tb-footer-description {
+  color: var(--brand-red-brown);
+
+  font-size: 15px;
+  letter-spacing: 1px;
+
+  margin: 22px 0 6px;
+}
+
+.thai-frontend .tb-footer-subtitle {
+  color: var(--tb-muted);
+  font-size: 13px;
+}
+
+
+/* ThaiBuy 專屬品牌印章 */
+
+.thai-frontend .tb-brand-stamp {
+  width: 165px;
+  flex-shrink: 0;
+
+  color: var(--tb-terracotta);
+
+  transform: rotate(-12deg);
+
+  transition: transform 0.3s ease;
+}
+
+.thai-frontend .tb-brand-stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.thai-frontend .tb-brand-stamp:hover {
+  transform: rotate(0deg);
+}
+
+
+/* Footer 導覽及客服 */
+
+.thai-frontend .tb-footer-contact {
+  border-top: 1px solid var(--tb-line);
+  border-bottom: 1px solid var(--tb-line);
+
+  padding: 20px 0;
+}
+
+.thai-frontend .tb-footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+}
+
+.thai-frontend .tb-footer-nav a {
+  color: var(--brand-red-brown);
+
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.thai-frontend .tb-footer-nav a:hover {
+  color: var(--tb-terracotta);
+  text-decoration: underline;
+}
+
+.thai-frontend .tb-footer-email {
+  margin-top: 14px;
+
+  color: var(--tb-muted);
+
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.thai-frontend .tb-footer-email a {
+  color: var(--tb-terracotta);
+  text-decoration: none;
+}
+
+.thai-frontend .tb-footer-email a:hover {
+  text-decoration: underline;
+}
+
+
+/* 公司資訊 */
+
+.thai-frontend .tb-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 18px;
+
+  padding-top: 20px;
+
+  color: var(--tb-muted);
+}
+
+.thai-frontend .tb-footer-company {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.thai-frontend .tb-footer-copyright {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.thai-frontend .tb-footer-signature {
+  color: var(--tb-terracotta);
+
+  font-family: var(--tb-serif);
+  font-style: italic;
+  font-size: 18px;
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .thai-frontend .tb-announcement {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+
+    padding: 7px 8px;
+  }
+
+  .thai-frontend .tb-announcement span {
+    margin-left: 5px;
+  }
+
+  .thai-frontend .tb-header-inner {
+    padding: 0 14px;
+  }
+
+  .thai-frontend .tb-masthead {
+    grid-template-columns: 1fr auto 1fr;
+
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .thai-frontend .tb-header-left {
+    gap: 0;
+  }
+
+  .thai-frontend .tb-brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .thai-frontend .tb-edition {
+    display: none;
+  }
+
+  .thai-frontend .tb-wordmark-top {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .thai-frontend .tb-wordmark-title {
+    font-size: 40px;
+    letter-spacing: -2px;
+  }
+
+  .thai-frontend .tb-wordmark-subtitle {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .thai-frontend .tb-brand-line {
+    width: 125px;
+  }
+
+  .thai-frontend .tb-cart-label {
+    display: none;
+  }
+
+  .thai-frontend .tb-header-tools #cartIcon {
+    gap: 4px;
+    padding: 6px 0;
+  }
+
+  .thai-frontend .tb-navigation {
+    justify-content: flex-start;
+
+    gap: 22px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .thai-frontend .tb-nav-link {
+    font-size: 13px;
+    padding: 13px 0;
+  }
+
+  .thai-frontend #cartPanel {
+    top: 65px;
+    right: 10px;
+    left: 10px;
+    bottom: 20px;
+
+    width: auto;
+    max-width: none;
+  }
+
+  .thai-frontend .tb-footer {
+    margin-top: 30px;
+  }
+
+  .thai-frontend .tb-footer-inner {
+    padding: 26px 20px 20px;
+  }
+
+  .thai-frontend .tb-footer-main {
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .thai-frontend .tb-footer-title {
+    font-size: 34px;
+  }
+
+  .thai-frontend .tb-footer-tagline {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .thai-frontend .tb-footer-description {
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-top: 14px;
+  }
+
+  .thai-frontend .tb-brand-stamp {
+    width: 105px;
+  }
+
+  .thai-frontend .tb-footer-nav {
+    gap: 14px;
+  }
+
+  .thai-frontend .tb-footer-nav a {
+    font-size: 12px;
+  }
+
+  .thai-frontend .tb-footer-signature {
+    font-size: 15px;
+  }
+}
+
+
+/* 尊重使用者的減少動畫設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .thai-frontend .tb-brand-stamp,
+  .thai-frontend .tb-nav-link,
+  .thai-frontend .tb-nav-link::after,
+  .thai-frontend .tb-wordmark {
+    transition: none;
+  }
+}
+
+/* =========================================
+   ThaiBuy V2 商品區柔霧視覺
+   僅影響新版前台
+   不修改商品排列與功能
+   ========================================= */
+
+
+/* ===== 統一整個商品頁背景 ===== */
+
+body.thai-frontend:has(.shop-page){
+  background: var(--tb-cream);
+  background-attachment: scroll;
+}
+
+.thai-frontend .shop-page{
+  background: transparent;
+}
+
+
+/* ===== 商品卡片 ===== */
+
+.thai-frontend .product-card{
+  background: var(--brand-card);
+
+  box-shadow:
+    0 3px 12px rgba(74, 13, 18, 0.045);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.thai-frontend .product-card:hover{
+  box-shadow:
+    0 6px 20px rgba(74, 13, 18, 0.08);
+}
+
+
+/* ===== 商品名稱與價格 ===== */
+
+.thai-frontend .product-name{
+  color: var(--brand-text);
+}
+
+.thai-frontend .product-price{
+  color: var(--brand-red-brown);
+}
+
+
+/* ===== 商品狀態標籤 ===== */
+
+.thai-frontend .product-badge.normal{
+  background: var(--brand-orange);
+}
+
+.thai-frontend .product-badge.limited{
+  background: var(--tb-limited);
+}
+
+.thai-frontend .product-badge.instock{
+  background: var(--tb-stock);
+}
+
+.thai-frontend .soldout-badge{
+  background: var(--brand-red-brown);
+}
+
+
+/* ===== 查看詳情 ===== */
+
+.thai-frontend .add-btn{
+  background: var(--tb-detail);
+  color: #fff;
+}
+
+.thai-frontend .add-btn:hover{
+  background: var(--tb-detail-hover);
+}
+
+
+/* ===== 倒數計時 ===== */
+
+.thai-frontend .product-countdown{
+  background: var(--tb-countdown-bg);
+  color: var(--tb-countdown-text);
+}
+
+.thai-frontend .product-countdown.ended{
+  background: #EBE7E3;
+  color: #746D68;
+}
+
+
+/* ===== 商品區標題 ===== */
+
+.thai-frontend .product-section-title{
+  color: var(--brand-red-brown);
+}
+
+
+/* =========================================
+   左側篩選區
+   保留原有結構及收合功能
+   ========================================= */
+
+.thai-frontend .shop-sidebar .sidebar-card{
+  background: var(--brand-card);
+
+  border-color: var(--brand-border);
+
+  box-shadow:
+    0 3px 14px rgba(74, 13, 18, 0.035);
+}
+
+
+/* 篩選標題 */
+
+.thai-frontend .shop-sidebar .sidebar-heading h3{
+  color: var(--brand-red-brown);
+}
+
+
+/* 重設篩選 */
+
+.thai-frontend .filter-reset-btn{
+  color: var(--tb-muted);
+}
+
+.thai-frontend .filter-reset-btn:hover{
+  color: var(--tb-terracotta);
+}
+
+
+/* 分隔線 */
+
+.thai-frontend .filter-group{
+  border-top-color: var(--brand-border);
+}
+
+
+/* 收合分類標題 */
+
+.thai-frontend .filter-group summary{
+  color: var(--brand-text);
+}
+
+.thai-frontend .filter-group summary:hover{
+  color: var(--tb-terracotta);
+}
+
+.thai-frontend .filter-group summary::after{
+  border-right-color: var(--tb-muted);
+  border-bottom-color: var(--tb-muted);
+}
+
+
+/* 篩選選項 */
+
+.thai-frontend .filter-group .sidebar-link{
+  background: transparent;
+  color: var(--tb-muted);
+}
+
+.thai-frontend .filter-group .sidebar-link:hover{
+  background: #F5E8DF;
+  color: var(--tb-terracotta);
+}
+
+.thai-frontend .filter-group .sidebar-link.active{
+  background: #EFDED2;
+  color: var(--brand-orange-dark);
+  font-weight: 700;
+}
+
+
+/* =========================================
+   背景小裝飾
+   降低存在感
+   ========================================= */
+
+.thai-frontend .shop-decor{
+  opacity: 0.35;
+}
+
+.thai-frontend .decor-heart{
+  stroke: #C28E80;
+}
+
+.thai-frontend .decor-star{
+  stroke: #BC9778;
+}
+
+
+/* =========================================
+   購物車面板
+   ========================================= */
+
+.thai-frontend #cartPanel{
+  background: var(--brand-card);
+  border-color: var(--brand-border);
+}
+
+.thai-frontend .cart-footer{
+  background: var(--brand-card);
+  border-top-color: var(--brand-border);
+}
+
+.thai-frontend .cart-item{
+  border-bottom-color: var(--brand-border);
+}
+
+.thai-frontend .btn-secondary{
+  background: #EAD9CD;
+  color: var(--brand-red-brown);
+}
+
+.thai-frontend .btn-secondary:hover{
+  background: #DFC9BA;
+}
+
+@media (max-width: 768px){
+
+  .thai-frontend .product-section-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+}
+
+@media (max-width: 480px){
+
+  .thai-frontend .product-section-grid{
+    gap: 10px;
+  }
+
+}
+
+/* =====================================
+   商品狀態標籤強化
+   ===================================== */
+
+.thai-frontend {
+  --tb-stock: #32734F;
+  --tb-limited: #922F40;
+}
+
+.thai-frontend .product-badge,
+.thai-frontend .soldout-badge{
+  border-radius:5px;
+  padding:7px 11px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  border:1px solid rgba(255,255,255,0.9);
+  box-shadow:0 2px 4px rgba(0,0,0,0.12);
+}
+
+.thai-frontend .product-badge.normal{
+  background:#B65A25;
+}
+
+.thai-frontend .product-badge.limited{
+  background:var(--tb-limited);
+}
+
+.thai-frontend .product-badge.instock{
+  background:var(--tb-stock);
+}
+
+.thai-frontend .soldout-badge{
+  background:#4A0D12;
+}
+
+@media(max-width:768px){
+
+  .thai-frontend .product-badge,
+  .thai-frontend .soldout-badge{
+    font-size:11px;
+    padding:5px 8px;
+    letter-spacing:0;
+  }
+
+}
+
+.thai-frontend .tb-brand-logo{
+  width:88px;
+  height:88px;
+  object-fit:contain;
+  background:transparent;
+  mix-blend-mode:normal;
+}
+
+@media(max-width:768px){
+  .thai-frontend .tb-brand-logo{
+    width:52px;
+    height:52px;
+  }
+}
+
+/* =====================================
+   商品左上狀態標籤 - 強化辨識版
+   ===================================== */
+
+.thai-frontend .product-badge,
+.thai-frontend .soldout-badge{
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+
+  padding: 7px 12px;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.3px;
+
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.95);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+/* 一般預購：陶土橘，清楚但不刺眼 */
+.thai-frontend .product-badge.normal{
+  background: #B85A22;
+}
+
+/* 限量預購：偏莓果酒紅，和品牌很搭 */
+.thai-frontend .product-badge.limited{
+  background: #8E2F45;
+}
+
+/* 現貨：深霧綠，比現在更清楚 */
+.thai-frontend .product-badge.instock{
+  background: #2F6B4F;
+}
+
+/* SOLD OUT：保留深酒紅 */
+.thai-frontend .soldout-badge{
+  left: auto;
+  right: 10px;
+  background: #4A0D12;
+}
+
+/* 手機版 */
+@media (max-width: 768px){
+  .thai-frontend .product-badge,
+  .thai-frontend .soldout-badge{
+    top: 8px;
+    padding: 6px 9px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .thai-frontend .product-badge{
+    left: 8px;
+  }
+
+  .thai-frontend .soldout-badge{
+    right: 8px;
+  }
+}
+
+/* =====================================
+   Footer 品牌細節微調
+   ===================================== */
+
+/* 稍微縮減頁尾與商品區的距離 */
+
+.thai-frontend .tb-footer{
+  margin-top:36px;
+}
+
+/* 頁尾內容寬度 */
+
+.thai-frontend .tb-footer-inner{
+  max-width:1200px;
+  padding:32px 32px 24px;
+}
+
+/* 放大品牌印章 */
+
+.thai-frontend .tb-brand-stamp{
+  width:195px;
+}
+
+/* 品牌文字 */
+
+.thai-frontend .tb-footer-description{
+  font-size:16px;
+}
+
+.thai-frontend .tb-footer-subtitle{
+  font-size:14px;
+}
+
+/* 導覽及客服資訊 */
+
+.thai-frontend .tb-footer-nav a{
+  font-size:14px;
+}
+
+.thai-frontend .tb-footer-email{
+  font-size:14px;
+}
+
+.thai-frontend .tb-footer-company{
+  font-size:13px;
+}
+
+.thai-frontend .tb-footer-copyright{
+  font-size:12px;
+}
+
+/* 手機版 */
+
+@media(max-width:768px){
+
+  .thai-frontend .tb-footer-inner{
+    padding:24px 20px 20px;
+  }
+
+  .thai-frontend .tb-brand-stamp{
+    width:125px;
+  }
+
+  .thai-frontend .tb-footer-description{
+    font-size:13px;
+  }
+
+  .thai-frontend .tb-footer-subtitle{
+    font-size:12px;
+  }
+
+  .thai-frontend .tb-footer-nav a{
+    font-size:13px;
+  }
+
+  .thai-frontend .tb-footer-email{
+    font-size:12px;
+  }
+
+  .thai-frontend .tb-footer-company{
+    font-size:12px;
+  }
+}
