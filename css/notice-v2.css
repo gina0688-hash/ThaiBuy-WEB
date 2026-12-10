@@ -1,0 +1,503 @@
+/* =========================================
+   ThaiBuy 購物須知 V2
+   ========================================= */
+
+body.thai-frontend.tb-notice-page{
+  margin:0;
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* =========================================
+   頁面內容
+   ========================================= */
+
+.tb-notice-page .notice-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* =========================================
+   頁面標題
+   ========================================= */
+
+.tb-notice-page .notice-hero{
+  padding-bottom:26px;
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-notice-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-notice-page .notice-hero h2{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 14px;
+}
+
+.tb-notice-page .notice-hero p{
+  color:var(--tb-muted);
+
+  font-size:15px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-notice-page .notice-hero strong{
+  color:var(--tb-cocoa);
+}
+
+
+/* =========================================
+   上方重要提醒
+   ========================================= */
+
+.tb-notice-page .notice-warning-top{
+  background:#F3E4D9;
+
+  border:1px solid var(--tb-line);
+  border-left:4px solid var(--tb-terracotta);
+  border-radius:8px;
+
+  color:var(--brand-orange-dark);
+
+  padding:16px 18px;
+  margin-top:22px;
+
+  font-size:14px;
+  font-weight:600;
+  line-height:1.9;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   五大規則區塊
+   ========================================= */
+
+.tb-notice-page .notice-grid{
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr);
+
+  gap:24px;
+}
+
+.tb-notice-page .notice-section{
+  box-sizing:border-box;
+
+  min-width:0;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:28px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+
+/* =========================================
+   分類標題
+   ========================================= */
+
+.tb-notice-page .notice-section-title{
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  color:var(--tb-cocoa);
+
+  font-size:21px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding-bottom:18px;
+  margin-bottom:8px;
+
+  border-bottom:1px solid var(--tb-line);
+
+  overflow-wrap:anywhere;
+}
+
+
+/* 分類編號 */
+
+.tb-notice-page .notice-section-number{
+  display:inline-block;
+
+  color:var(--tb-terracotta);
+
+  font-family:var(--tb-serif);
+
+  font-size:25px;
+  font-weight:400;
+  font-style:italic;
+
+  flex-shrink:0;
+}
+
+
+/* =========================================
+   條款內容
+   ========================================= */
+
+.tb-notice-page .notice-items{
+  display:flex;
+  flex-direction:column;
+
+  gap:0;
+}
+
+.tb-notice-page .notice-item{
+  box-sizing:border-box;
+
+  min-width:0;
+
+  padding:18px 0;
+
+  color:var(--brand-text);
+
+  font-size:15px;
+  line-height:1.95;
+
+  border-bottom:1px solid var(--tb-line);
+
+  overflow-wrap:anywhere;
+}
+
+.tb-notice-page .notice-item:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+.tb-notice-page .notice-item strong{
+  color:var(--tb-cocoa);
+}
+
+
+/* =========================================
+   各條款小標籤
+   ========================================= */
+
+.tb-notice-page .notice-label{
+  display:table;
+
+  background:#F0E1D6;
+
+  color:var(--brand-orange-dark);
+
+  border-radius:5px;
+
+  padding:4px 10px;
+  margin-bottom:10px;
+
+  font-size:13px;
+  font-weight:700;
+  line-height:1.6;
+}
+
+
+/* =========================================
+   條款內補充說明
+   ========================================= */
+
+.tb-notice-page .notice-note,
+.tb-notice-page .policy-note{
+  display:block;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-left:3px solid var(--tb-caramel);
+
+  border-radius:6px;
+
+  color:var(--tb-muted);
+
+  padding:12px 14px;
+  margin-top:12px;
+
+  font-size:14px;
+  line-height:1.85;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   退換貨政策條列
+   ========================================= */
+
+.tb-notice-page .policy-list{
+  margin:12px 0 0;
+  padding-left:24px;
+
+  list-style-type:decimal;
+}
+
+.tb-notice-page .policy-list li{
+  display:list-item;
+
+  color:var(--brand-text);
+
+  font-size:15px;
+  line-height:1.95;
+
+  padding-left:3px;
+  margin-bottom:14px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-notice-page .policy-list li:last-child{
+  margin-bottom:0;
+}
+
+.tb-notice-page .policy-list li::marker{
+  color:var(--brand-orange-dark);
+  font-weight:700;
+}
+
+
+/* =========================================
+   底部重要提醒
+   ========================================= */
+
+.tb-notice-page .final-warning{
+  background:#F0E1D6;
+
+  border:1px solid var(--tb-line);
+  border-left:4px solid var(--tb-terracotta);
+  border-radius:8px;
+
+  color:var(--brand-orange-dark);
+
+  padding:20px;
+  margin-top:26px;
+
+  font-size:15px;
+  font-weight:600;
+  line-height:1.95;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* =========================================
+   手機版 RWD
+   ========================================= */
+
+@media(max-width:768px){
+
+  .tb-notice-page .notice-page{
+    padding:24px 14px 24px;
+  }
+
+  .tb-notice-page .notice-hero{
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+
+  .tb-notice-page .notice-hero h2{
+    font-size:26px;
+  }
+
+  .tb-notice-page .notice-hero p{
+    font-size:14px;
+  }
+
+  .tb-notice-page .notice-warning-top{
+    padding:14px;
+
+    font-size:13px;
+  }
+
+  .tb-notice-page .notice-grid{
+    gap:18px;
+  }
+
+  .tb-notice-page .notice-section{
+    padding:20px 18px;
+
+    border-radius:10px;
+  }
+
+  .tb-notice-page .notice-section-title{
+    font-size:18px;
+
+    gap:10px;
+
+    padding-bottom:14px;
+  }
+
+  .tb-notice-page .notice-section-number{
+    font-size:22px;
+  }
+
+  .tb-notice-page .notice-item{
+    font-size:14px;
+
+    padding:16px 0;
+    line-height:1.95;
+  }
+
+  .tb-notice-page .notice-label{
+    font-size:13px;
+  }
+
+  .tb-notice-page .notice-note,
+  .tb-notice-page .policy-note{
+    font-size:13px;
+
+    padding:10px 12px;
+  }
+
+  .tb-notice-page .policy-list{
+    padding-left:20px;
+  }
+
+  .tb-notice-page .policy-list li{
+    font-size:14px;
+
+    margin-bottom:12px;
+  }
+
+  .tb-notice-page .final-warning{
+    font-size:14px;
+
+    padding:16px;
+    margin-top:22px;
+  }
+
+}
+
+/* 條款內文段落 */
+
+.tb-notice-page .notice-item p{
+  margin:0 0 10px;
+  line-height:1.95;
+}
+
+.tb-notice-page .notice-item p:last-child{
+  margin-bottom:0;
+}
+
+.tb-notice-page .notice-item p strong{
+  color:var(--tb-cocoa);
+  font-weight:700;
+}
+
+/* =========================================
+   長篇條款與段落排版
+   ========================================= */
+
+.tb-notice-page .notice-hero p + p{
+  margin-top:12px;
+}
+
+.tb-notice-page .notice-item p{
+  margin:0 0 10px;
+
+  font-size:inherit;
+  line-height:1.95;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-notice-page .notice-item p:last-child{
+  margin-bottom:0;
+}
+
+.tb-notice-page .notice-item p strong{
+  color:var(--tb-cocoa);
+  font-weight:700;
+}
+
+
+/* =========================================
+   條款內的文字連結
+   ========================================= */
+
+.tb-notice-page .notice-item a{
+  color:var(--brand-orange-dark);
+
+  font-weight:600;
+
+  text-decoration:underline;
+  text-underline-offset:3px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-notice-page .notice-item a:hover{
+  color:var(--tb-cocoa);
+}
+
+
+/* =========================================
+   底部重要提醒
+   ========================================= */
+
+.tb-notice-page .final-warning p{
+  margin:0 0 12px;
+
+  font-size:inherit;
+  line-height:1.95;
+}
+
+.tb-notice-page .final-warning p:last-child{
+  margin-bottom:0;
+}
+
+.tb-notice-page .final-warning p:not(:first-child){
+  font-weight:400;
+}
+
+
+/* =========================================
+   手機版段落間距
+   ========================================= */
+
+@media(max-width:768px){
+
+  .tb-notice-page .notice-item p{
+    margin-bottom:10px;
+    line-height:1.9;
+  }
+
+  .tb-notice-page .final-warning p{
+    line-height:1.9;
+  }
+
+}

@@ -32,18 +32,14 @@ const shopPages = [
 
 function isActive(page) {
 
+  const normalizedPage =
+    currentPage.replace(/-v2\.html$/, ".html");
+
   if (page === "index.html") {
-    return shopPages.includes(currentPage);
+    return shopPages.includes(normalizedPage);
   }
 
-  if (page === "order-query.html") {
-    return (
-      currentPage === "order-query.html" ||
-      currentPage === "order-query-v2.html"
-    );
-  }
-
-  return currentPage === page;
+  return normalizedPage === page;
 
 }
 

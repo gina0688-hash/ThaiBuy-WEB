@@ -1,475 +1,985 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>購物須知</title>
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>購物須知｜ThaiBuy</title>
+
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/notice-v2.css">
 
-  <style>
-    body{
-      background:
-        radial-gradient(circle at top left, #fff3e8 0%, #fff9f5 35%, #ffffff 72%);
-      color:#4f433c;
-    }
-
-    .notice-page{
-      max-width: 1080px;
-      margin: 40px auto 64px;
-      padding: 0 20px;
-    }
-
-    .notice-hero{
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffb36b 0%, #ff944d 55%, #ff7a00 100%);
-      color: #fff;
-      border-radius: 28px;
-      padding: 38px 30px;
-      margin-bottom: 26px;
-      box-shadow: 0 18px 40px rgba(255,122,0,0.18);
-    }
-
-    .notice-hero::before{
-      content:"";
-      position:absolute;
-      width:220px;
-      height:220px;
-      border-radius:50%;
-      background:rgba(255,255,255,0.13);
-      top:-70px;
-      right:-40px;
-    }
-
-    .notice-hero::after{
-      content:"";
-      position:absolute;
-      width:140px;
-      height:140px;
-      border-radius:50%;
-      background:rgba(255,255,255,0.10);
-      bottom:-35px;
-      left:-24px;
-    }
-
-    .notice-hero > *{
-      position:relative;
-      z-index:1;
-    }
-
-    .hero-badge{
-      display:inline-block;
-      padding:7px 14px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.18);
-      border:1px solid rgba(255,255,255,0.28);
-      color:#fff;
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:12px;
-    }
-
-    .notice-hero h2{
-      margin:0 0 12px;
-      font-size:34px;
-      color:#fff;
-      font-weight:800;
-      letter-spacing:0.5px;
-    }
-
-    .notice-hero p{
-      margin:0;
-      color:rgba(255,255,255,0.96);
-      line-height:1.9;
-      font-size:15px;
-      max-width:780px;
-    }
-
-    .notice-warning-top{
-      margin-top:18px;
-      background:rgba(255,255,255,0.16);
-      border:1px solid rgba(255,255,255,0.25);
-      border-left:6px solid #fff2d9;
-      color:#fffaf2;
-      border-radius:16px;
-      padding:14px 16px;
-      font-weight:700;
-      line-height:1.8;
-      backdrop-filter: blur(4px);
-    }
-
-    .notice-grid{
-      display:grid;
-      gap:20px;
-    }
-
-    .notice-section{
-      background:rgba(255,255,255,0.95);
-      border:1px solid #f5e4d7;
-      border-radius:24px;
-      padding:24px 22px;
-      box-shadow:0 12px 28px rgba(0,0,0,0.05);
-    }
-
-    .notice-section-title{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      margin-bottom:18px;
-      padding:9px 15px;
-      border-radius:999px;
-      background:linear-gradient(135deg,#fff3e9,#ffe2ca);
-      color:#d96b2b;
-      font-size:17px;
-      font-weight:800;
-      box-shadow:0 6px 14px rgba(255,138,61,0.10);
-    }
-
-    .notice-items{
-      display:grid;
-      gap:14px;
-    }
-
-    .notice-item{
-      background:linear-gradient(180deg,#fffdfb 0%, #fff8f3 100%);
-      border:1px solid #f3e5da;
-      border-radius:18px;
-      padding:16px 18px;
-      line-height:1.95;
-      color:#4b4039;
-      box-shadow:0 6px 14px rgba(0,0,0,0.03);
-    }
-
-    .notice-item strong{
-      color:#2f2926;
-    }
-
-    .notice-label{
-      display:inline-flex;
-      align-items:center;
-      padding:5px 11px;
-      border-radius:999px;
-      font-weight:800;
-      color:#d96b2b;
-      background:#fff1e5;
-      margin-right:8px;
-      font-size:14px;
-      vertical-align:middle;
-    }
-
-    .notice-note{
-      margin-top:12px;
-      padding:12px 14px;
-      background:#fff8f1;
-      border:1px solid #ffe0c4;
-      border-left:5px solid #f2a36b;
-      border-radius:12px;
-      color:#7a5a45;
-      font-size:14px;
-      line-height:1.85;
-    }
-
-    .policy-list{
-      margin:12px 0 0 22px;
-      padding:0;
-    }
-
-    .policy-list li{
-      margin-bottom:14px;
-      line-height:1.95;
-      color:#4b4039;
-    }
-
-    .policy-note{
-      display:block;
-      margin-top:8px;
-      padding:10px 12px;
-      background:#fff8f3;
-      border-left:4px solid #f2a36b;
-      border-radius:10px;
-      color:#7a5a45;
-      font-size:14px;
-      line-height:1.8;
-    }
-
-    .final-warning{
-      margin-top:24px;
-      background:linear-gradient(135deg,#fff1e6 0%, #fff8f3 100%);
-      border:1px solid #ffd2b1;
-      border-left:6px solid #e9781f;
-      color:#9a5316;
-      border-radius:20px;
-      padding:18px 20px;
-      font-size:15px;
-      font-weight:700;
-      line-height:1.95;
-      box-shadow:0 8px 18px rgba(255,138,61,0.08);
-    }
-
-    @media (max-width: 768px){
-      .notice-page{
-        margin:24px auto 40px;
-        padding:0 14px;
-      }
-
-      .notice-hero,
-      .notice-section{
-        padding:20px 16px;
-        border-radius:18px;
-      }
-
-      .notice-hero h2{
-        font-size:26px;
-      }
-
-      .notice-item{
-        padding:14px;
-        border-radius:16px;
-      }
-
-      .notice-label{
-        display:inline-block;
-        margin-bottom:6px;
-      }
-
-      .final-warning{
-        border-radius:16px;
-      }
-    }
-
-
-  </style>
 </head>
-<body>
 
-  <div class="topbar">
-    <div class="topbar-left">
-      <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-      <div>
-        <div class="brand-title">THAI BUY</div>
-        <div class="brand-subtitle">泰國代購</div>
+<body class="thai-frontend tb-notice-page">
+
+<!-- 共用品牌頁首 -->
+
+<div id="site-header"></div>
+
+<main class="notice-page">
+
+  <!-- =================================
+       頁面標題
+       ================================= -->
+
+  <div class="notice-hero">
+
+    <div class="hero-badge">
+      THAI BUY 購物說明
+    </div>
+
+    <h2>ThaiBuy 購物須知</h2>
+
+    <p>
+      感謝您選擇 ThaiBuy，讓我們將泰國的美好帶進您的日常。<br>
+      為保障雙方權益及維持良好的購物體驗，請於下單前詳細閱讀以下購物規則。
+    </p>
+
+    <p>
+      本賣場提供海外代購及商品販售服務。
+      商品實際出貨時間、包裝狀況、庫存、特典及商品內容等，
+      皆依官方最終安排與實際出貨情況為準。
+    </p>
+
+    <div class="notice-warning-top">
+      ⚠️ 下單前請詳細閱讀以下規則與說明。
+      完成下單即表示您已閱讀並同意本頁適用之購物規則，
+      惟依法不得排除之消費者權益不受影響。
+    </div>
+
+  </div>
+
+
+  <div class="notice-grid">
+
+
+    <!-- =================================
+         01 下單前須知
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">01</span>
+        下單前須知
       </div>
-    </div>
 
-    <div class="topbar-nav">
-      <a href="./index.html" class="topbar-link">商品頁</a>
-      <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-      <a href="./notice.html" class="topbar-link active">購物須知</a>
-      <a href="./tracking.html" class="topbar-link">貨態狀況</a>
-      <a href="./shipping.html" class="topbar-link">運送須知</a>
-      <a href="./contact.html" class="topbar-link">聯繫方式</a>
-       <a href="./shipping-711.html" class="topbar-link">賣貨便</a>
-      <a href="./news.html" class="topbar-link">最新活動</a>
-    </div>
-  </div>
+      <div class="notice-items">
 
-  <div class="notice-page">
 
-    <div class="notice-hero">
-      <div class="hero-badge">THAI BUY 購物說明</div>
-      <h2>ThaiBuy購物須知</h2>
-      <p>
-        本賣場為<strong>代購服務</strong>。<br>
-        商品實際出貨時間、包裝狀況、缺貨與否、商品內容等，皆以官方最終安排與實際出貨內容為準。
-      </p>
+        <div class="notice-item">
 
-      <div class="notice-warning-top">
-        ⚠️ 下單前請詳細閱讀以下規則與說明；完成下單即視為已閱讀並同意本頁所有內容。
+          <span class="notice-label">商品金額</span>
+
+          <p>
+            商品標示金額原則上不包含台灣國內運費，
+            實際費用依商品頁面及結帳頁所顯示之資訊為準。
+          </p>
+
+          <p>
+            若商品於後續抵台過程中，因材積、重量、
+            國際運費、包材或其他實際必要費用高於原先預估，
+            將依商品事前揭露之補款規則辦理二次補款。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">訂單成立</span>
+
+          <p>
+            網頁顯示「訂單送出成功」，代表系統已收到您的訂單資料，
+            並不代表預購商品已成功向官方購得。
+          </p>
+
+          <p>
+            預購商品之實際購買結果、數量及供貨情況，
+            仍依官方庫存及我方後續通知為準。
+          </p>
+
+          <div class="notice-note">
+            ※ 下單完成後請妥善保存訂單編號，
+            以利後續查詢訂單、付款及出貨狀況。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">開單時間</span>
+
+          預購商品依各商品公告之結單時間及官方庫存情況為準，
+          可能因官方提前售完而提前結單；
+          庫存商品亦為售完為止，不另外保留名額。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">付款方式</span>
+
+          銀行轉帳 / LINE Pay 轉帳，
+          實際可使用之付款方式依各商品及訂單說明為準。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">資料填寫</span>
+
+          <p>
+            下單時請務必確認姓名、手機號碼、Email、
+            聯繫帳號、收件資訊及取貨門市等資料是否正確。
+          </p>
+
+          <p>
+            若因買家提供錯誤資料而造成退件、配送失敗，
+            或其他可歸責於買家之額外費用，
+            相關合理費用需由買家自行負擔。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">商品差異</span>
+
+          商品顏色、尺寸、款式、材質及版本等資訊，
+          可能因拍攝光線、螢幕顯示、官方批次或製作差異而略有不同。
+          合理範圍內之差異請以實際收到商品為準；
+          若商品與約定內容有重大不符或瑕疵，
+          將依實際情況及相關法令處理。
+
+        </div>
+
       </div>
-    </div>
 
-    <div class="notice-grid">
+    </section>
 
-      <section class="notice-section">
-        <div class="notice-section-title">下單前須知</div>
 
-        <div class="notice-items">
-          <div class="notice-item">
-            <span class="notice-label">商品金額</span>
-            商品金額皆不含國內運費。若商品後續抵台過程中，因材積、重量、國際運費、包材或其他實際產生之費用高於原先預估，皆須進行二次補款。
-          </div>
+    <!-- =================================
+         02 付款與補款規則
+         ================================= -->
 
-          <div class="notice-item">
-            <span class="notice-label">開單時間</span>
-            預購商品為官網售完為止；庫存商品亦為售完為止，不另外保留名額。
-          </div>
+    <section class="notice-section">
 
-          <div class="notice-item">
-            <span class="notice-label">付款方式</span>
-            銀行轉帳 / LINE Pay
-          </div>
+      <div class="notice-section-title">
+        <span class="notice-section-number">02</span>
+        付款與補款規則
+      </div>
 
-          <div class="notice-item">
-            <span class="notice-label">資料填寫</span>
-            下單時請務必確認收件人姓名、手機號碼、地址、取貨門市等資訊是否正確；若因買家填寫錯誤導致退件、配送失敗或額外費用產生，相關費用需由買家自行負擔。
-          </div>
+      <div class="notice-items">
 
-          <div class="notice-item">
-            <span class="notice-label">商品差異</span>
-            商品顏色、尺寸、款式、材質、版本等資訊，可能因拍攝光線、螢幕顯示、官方批次或製作差異而略有不同，請以實際收到商品為準。
-          </div>
+
+        <div class="notice-item">
+
+          <span class="notice-label">一般訂單</span>
+
+          一般訂單請於指定期限內完成付款。
+          若逾期未付款且未提前聯繫說明，
+          我方得依訂單及實際購買進度辦理取消，
+          恕不另外保留商品名額或庫存。
+
         </div>
-      </section>
 
-      <section class="notice-section">
-        <div class="notice-section-title">付款與補款規則</div>
 
-        <div class="notice-items">
-          <div class="notice-item">
-            <span class="notice-label">一般訂單</span>
-            一般訂單請於通知後之指定期限內完成付款；若逾期未付款，將視同取消訂單，恕不另行保留商品名額或庫存。
-          </div>
+        <div class="notice-item">
 
-          <div class="notice-item">
-            <span class="notice-label">限量預購</span>
-            限量預購商品僅先收取定金 NT$500，成功購得後須於公告期限內完成補款；若超過公告 48 小時未補款，或欲取消訂單者，定金恕不退還，並且我方為維護自身權利，將尋求相關法律途徑之協助。
-          </div>
+          <span class="notice-label">付款確認</span>
 
-          <div class="notice-item">
-            <span class="notice-label">二次補款</span>
-            若代購商品於後續抵台過程中產生額外費用，將依實際成本進行二次補款；若無需二補，會另行告知。
-          </div>
+          <p>
+            完成匯款後，請妥善保留轉帳明細。
+            我方將依您下單時提供之匯款帳號末五碼、
+            匯款金額及相關資訊進行對帳。
+          </p>
 
-          <div class="notice-item">
-            <span class="notice-label">棄單說明</span>
-            若喊單後棄單、成功購得後不補款、已通知付款仍惡意失聯，將視情況列入黑名單，後續不再提供任何交易服務。<br>
-            情節重大者，我方將尋求相關法律途徑之協助。
-          </div>
+          <p>
+            付款狀態以實際入帳及我方對帳結果為準，
+            可透過網站「訂單查詢」確認目前收款進度。
+          </p>
+
         </div>
-      </section>
 
-      <section class="notice-section">
-        <div class="notice-section-title">官方與國際運送說明</div>
 
-        <div class="notice-items">
-          <div class="notice-item">
-            <span class="notice-label">出貨時間</span>
-            確認付款後，須等待官方出貨。因周邊等商品需等待廠商出貨，整體到貨時間可能較長，若無法等候請勿下單。
-            <div class="notice-note">
-              ※ 貨態查詢請依貨態狀況為主，勿反覆詢問是否已抵台，我方會自主更新貨態。
-            </div>
+        <div class="notice-item">
+
+          <span class="notice-label">二次補款</span>
+
+          <p>
+            若代購商品於後續抵台過程中產生額外必要費用，
+            且屬於商品事前說明之補款範圍，
+            將依實際成本核算二次補款金額。
+          </p>
+
+          <p>
+            若無需二補，將依商品設定或後續通知辦理。
+            收到補款通知後，請於通知所載期限內完成付款，
+            並依指示提供補款資訊。
+          </p>
+
+          <div class="notice-note">
+            ※ 如有特殊情況無法於期限內完成補款，
+            請提前聯繫客服人員。
           </div>
 
-          <div class="notice-item">
-            <span class="notice-label">官方異動</span>
-            若遇官方延期出貨、缺貨、砍單、取消販售、版本更動、特典異動、包裝更換或其他非我方可控因素，皆依官方最終公告與實際出貨內容為準。
-          </div>
-
-          <div class="notice-item">
-            <span class="notice-label">特典贈品</span>
-            若商品含官方特典、贈品、海報或其他附贈內容，均以官方實際出貨為準；若官方未附、漏附、數量不足或內容異動，我方恕無法保證一定提供。
-          </div>
-
-          <div class="notice-item">
-            <span class="notice-label">國際運送風險</span>
-            商品自海外寄送至台灣過程中，因國際物流、集運、報關、轉運等因素，外盒、包裝、紙類商品可能產生些微壓痕、折損、摩擦痕或碰撞；若對包裝完好度要求較高者，請審慎下單。
-          </div>
-
-          <div class="notice-item">
-            <span class="notice-label">不可抗力</span>
-            若因國際物流、海關查驗、航班延誤、天災或其他不可抗力因素造成配送延遲，我方不負延誤責任，但會盡力協助同步最新狀況。
-          </div>
         </div>
-      </section>
 
-      <section class="notice-section">
-        <div class="notice-section-title">退換貨與售後規則</div>
 
-        <div class="notice-items">
-          <div class="notice-item">
-            <span class="notice-label">退換貨政策</span>
-            <ol class="policy-list">
-              <li>
-                代購商品屬客製化服務，無七天鑑賞期。下單付款後，我方會立即添購商品，因此下單後不得棄單，恕不接受退換貨；商品現貨出貨後，亦不接受退換貨。
-              </li>
+        <div class="notice-item">
 
-              <li>
-                寫真書、小卡、服飾、雜誌等任何周邊商品，若有毀損皆默認為廠損，皆不退款及退換貨，我方僅會盡可能協助向官方反應。
-              </li>
+          <span class="notice-label">棄單說明</span>
 
-              <li>
-                若下單後遇官方漏發且無法補發之狀況，將依缺貨品項退款，或可轉為預留金，留於下次購買時扣抵。
-              </li>
+          <p>
+            若商品已依買家訂單完成採購，
+            買家無正當理由拒絕履行付款義務，
+            或經通知後仍惡意失聯，
+            我方得視實際情況停止提供後續交易服務。
+          </p>
 
-              <li>
-                匯款完成後，不提供取消訂單、退款或退換貨。
-              </li>
-            </ol>
-          </div>
+          <p>
+            如因此產生實際損失，
+            我方將依契約約定及相關法令處理，
+            必要時尋求合法途徑維護自身權益。
+          </p>
 
-          <div class="notice-item">
-            <span class="notice-label">開箱須知</span>
-            收到商品後請務必全程錄影開箱，若有任何問題請私訊官方，以利後續協助處理。
-          </div>
-
-          <div class="notice-item">
-            <span class="notice-label">售後期限</span>
-            若收到商品後有任何問題，請於簽收後 3 日內提供完整開箱影片與商品照片聯繫官方；逾期恕不受理。
-          </div>
         </div>
-      </section>
 
-      <section class="notice-section">
-        <div class="notice-section-title">取貨與保留規則</div>
+      </div>
 
-        <div class="notice-items">
-          <div class="notice-item">
-            <span class="notice-label">運送方式</span>
-            賣貨便／交貨便
-            <div class="notice-note">
-              ※ 詳細說明請參閱網頁「運送須知」。
-            </div>
+    </section>
+
+
+    <!-- =================================
+         03 限量搶購與活動登記
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">03</span>
+        限量搶購與活動登記
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">限量預購定金</span>
+
+          <p>
+            限量預購商品會依照搶購難易度及商品性質，
+            決定是否需要先支付定金。
+            如需預收定金，通常為 <strong>NT$500</strong>，
+            實際金額及收取方式依商品頁面與結帳資訊為準。
+          </p>
+
+          <p>
+            成功購得後，請於公告或通知期限內完成補款。
+            若超過補款公告 <strong>48 小時</strong>仍未完成付款，
+            或於成功購得後要求取消訂單，
+            我方將依訂單約定、實際履約情況及相關法令辦理。
+          </p>
+
+          <p>
+            如因可歸責於買家之原因而無法履行訂單，
+            定金將依適用之契約約定及法律規定處理，
+            並得依法請求相關損失。
+          </p>
+
+          <div class="notice-note">
+            ※ 支付定金不代表保證購得商品，
+            實際購買結果仍依官方庫存及搶購情況為準。
           </div>
 
-          <div class="notice-item">
-            <span class="notice-label">未取貨處理</span>
-            包裹出貨後請於規定期限內完成取貨；若因未取貨導致退件，重新寄出之運費需由買家自行負擔。情節嚴重或多次未取貨者，將列入黑名單。
-          </div>
-
-          <div class="notice-item">
-            <span class="notice-label">商品保留</span>
-            抵台開單後之商品保留期限為 30 日。若需延長領貨時間請先私訊告知；若超出期限後通知三次仍未回應，將視為棄單，退還 60% 商品款項，並釋出商品。
-          </div>
         </div>
-      </section>
 
-    </div>
 
-    <div class="final-warning">
-      ⚠️ 請務必確認自己可接受等待時間、補款機制、官方異動、國際運送風險與本賣場所有規則後再下單；下單即視為同意以上所有事項。
-    </div>
-<footer class="site-footer">
+        <div class="notice-item">
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
+          <span class="notice-label">搶購失敗</span>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
+          <p>
+            若因官方庫存不足、商品售完、取消販售，
+            或其他非買家所造成之原因而未能成功購得商品，
+            將依實際購買結果辦理相應款項退還。
+          </p>
+
+          <p>
+            若整筆訂單皆未成功購得，
+            將退還該筆未能履行訂單所收取之款項。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">部分商品購得</span>
+
+          若同一筆訂單僅有部分商品成功購得，
+          將依實際購得品項、數量及適用費用重新核算訂單金額，
+          並通知買家辦理補款或退款。
+          如各品項是否可分開履行涉及原訂購目的，
+          將依實際情況與買家確認後處理。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">活動參加選項</span>
+
+          <p>
+            部分商品提供參加官方活動與不參加活動之不同購買選項，
+            商品金額可能因活動參加資格或購買條件而有所差異。
+          </p>
+
+          <p>
+            下單前請務必確認所選商品規格、
+            商品金額及活動參加意願是否一致。
+          </p>
+
+          <div class="notice-note">
+            ※ 選擇不參加活動之商品規格，
+            不會僅因於結帳時填寫活動資料而自動取得參加資格。
+            若選購規格與登記意願不一致，
+            我方將另行聯繫確認。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">活動登記資料</span>
+
+          <p>
+            參加活動者請依官方要求提供正確之護照英文姓名、
+            護照號碼及其他必要登記資料。
+          </p>
+
+          <p>
+            若資料有誤，請於官方登記截止前儘速聯繫客服協助更正。
+            資料是否可修改，仍須依官方登記規則及處理進度為準。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">活動資格與結果</span>
+
+          <p>
+            官方活動資格、抽選結果、活動時間、
+            活動地點、參加條件及其他相關規則，
+            皆依官方最終公告為準。
+          </p>
+
+          <p>
+            購買活動商品或完成活動登記，
+            不代表保證中選或取得最終活動參加資格。
+          </p>
+
+          <p>
+            若遇官方活動延期、取消或資格規則異動，
+            將依官方公告、原交易約定及相關法令協助處理。
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         04 官方與國際運送說明
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">04</span>
+        官方與國際運送說明
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">出貨時間</span>
+
+          <p>
+            確認付款及完成採購後，須等待官方出貨。
+            因部分周邊商品需等待官方製作或分批配送，
+            整體到貨時間可能較長。
+          </p>
+
+          <p>
+            預計到貨時間僅供參考，
+            實際進度依官方及物流安排為準。
+            若有指定使用日期或無法長時間等待，
+            請於下單前審慎評估。
+          </p>
+
+          <div class="notice-note">
+            ※ 貨態請依網站「貨態狀況」及相關公告為主，
+            我方會主動更新已確認之商品進度。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">官方異動</span>
+
+          若遇官方延期出貨、缺貨、砍單、取消販售、
+          版本更動、特典異動、包裝更換，
+          或其他非我方可控制之因素，
+          將依官方最終公告與實際出貨內容為準。
+          如異動涉及原訂購內容之重大變更，
+          我方將通知買家並依相關法令及約定協助處理。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">特典贈品</span>
+
+          <p>
+            若商品含官方特典、贈品、海報或其他附贈內容，
+            將依商品頁所載取得條件及官方實際供貨情況辦理。
+          </p>
+
+          <p>
+            若屬未保證提供之限量贈品，
+            可能因官方數量不足或活動異動而無法取得。
+            若屬商品明確約定包含之內容而有缺漏，
+            我方將依實際情況協助處理。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">國際運送風險</span>
+
+          商品自海外寄送至台灣過程中，
+          因國際物流、集運、報關及轉運等因素，
+          外盒、包裝或紙類商品可能產生些微壓痕、
+          折損、摩擦痕或碰撞。
+          若對商品外包裝完好度要求較高，
+          請於下單前審慎評估。
+
+          <div class="notice-note">
+            ※ 如商品本體有明顯損壞、重大瑕疵或內容缺漏，
+            請提供相關資料聯繫客服，
+            我方將依實際情況及應負責任協助處理。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">不可抗力</span>
+
+          若因海關查驗、航班延誤、天災、
+          國際物流異常或其他不可歸責於我方之因素造成延遲，
+          實際到貨時間可能有所變動。
+          我方會盡力協助追蹤並同步最新狀況，
+          相關權利義務仍依契約及適用法令辦理。
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         05 退換貨與售後規則
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">05</span>
+        退換貨與售後規則
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">退換貨政策</span>
+
+          <ol class="policy-list">
+
+  <li>
+    本賣場之海外代購商品，係依買家所選擇之商品及規格，
+    向海外官方進行採購。
+    因涉及海外採購、國際運送及相關作業成本，
+    請於下單前務必確認購買意願。
+  </li>
+
+  <li>
+    <strong>代購商品一經完成採購，原則上不接受因個人因素提出之取消訂單、退款及退換貨申請。</strong>
+    包含個人喜好改變、尺寸選擇錯誤、重複購買、
+    等待時間過長等情況。
+    依法得解除契約之情形，不在此限。
+  </li>
+
+  <li>
+    若買家於下單後要求取消訂單，
+    將依商品實際採購進度、已產生之費用、
+    交易約定及相關法令辦理。
+  </li>
+
+  <li>
+    若收到商品有錯誤品項、數量不符、
+    重大瑕疵或其他與原約定不符之情形，
+    請聯繫客服，我方將依實際情況協助處理。
+  </li>
+
+  <li>
+    若遇官方漏發且無法補發之情況，
+    將依缺少品項及實際應退金額辦理退款。
+    經買家同意後，亦可轉為預留款項，
+    供後續購買時扣抵。
+  </li>
+
+</ol>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">官方商品品質</span>
+
+          <p>
+            寫真書、小卡、服飾、雜誌及其他周邊商品，
+            可能因官方製作、印刷、裁切、
+            包裝及不同生產批次而有細微差異。
+          </p>
+
+          <p>
+            若商品有疑似廠商製作瑕疵，
+            我方將依實際情況協助向官方反映，
+            並依適用法令及應負責任提供後續處理。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">開箱須知</span>
+
+          建議收到商品後全程錄影開箱，
+          並保留外包裝、寄件資訊及商品照片。
+          若有任何商品問題，請聯繫客服，
+          以利後續確認及協助處理。
+
+          <div class="notice-note">
+            ※ 開箱影片為協助確認商品狀況之重要佐證，
+            如無影片，仍可提供其他相關資料供確認，
+            不因此排除依法享有之消費者權益。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">售後聯繫期限</span>
+
+          若收到商品後發現異常，
+          建議於簽收後 <strong>3 日內</strong>
+          提供開箱影片、商品照片及訂單編號聯繫客服，
+          以利儘速向官方或物流業者反映。
+
+          此期限為建議之售後聯繫時間，
+          不影響消費者依法享有之權利。
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         06 取貨與保留規則
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">06</span>
+        取貨與保留規則
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">運送方式</span>
+
+          本賣場目前提供賣貨便及交貨便等配送方式，
+          各配送方式之運費、付款條件及相關限制有所不同，
+          請依結帳頁面及運送須知選擇適合之配送方式。
+
+          <div class="notice-note">
+            ※ 詳細配送規則請參閱
+            <a href="./shipping.html">運送須知</a>。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">出貨通知</span>
+
+          商品抵台並完成相關整理及確認作業後，
+          我方將依訂單所選之配送方式安排後續出貨，
+          或提供賣貨便下單連結。
+
+          請留意 Email、訂單查詢頁面及相關社群通知。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">合併出貨</span>
+
+          不同系列、不同批次或不同訂單之商品，
+          到貨時間可能有所差異。
+          若有合併出貨需求，請提前聯繫客服確認；
+          是否可合併將依實際貨況、包裹大小、
+          商品保留期限及配送限制安排。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">未取貨處理</span>
+
+          <p>
+            包裹出貨後請於配送業者規定期限內完成取貨。
+            若因買家未取貨或提供錯誤資訊而造成退件，
+            重新寄出之合理費用需由買家自行負擔。
+          </p>
+
+          <p>
+            若有多次未取貨或其他重大違反交易約定之情況，
+            我方得視情況停止提供後續交易服務。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">商品保留期限</span>
+
+          <p>
+            商品抵台並通知可領貨後，
+            原則上提供 <strong>30 日</strong>之商品保留期限。
+            若需延長領貨時間，請提前聯繫客服確認。
+          </p>
+
+          <p>
+            超過保留期限後，我方將透過買家提供之聯繫方式進行通知。
+            若經三次通知仍未獲回覆，
+            將視實際履約情況及相關法令處理後續領貨、
+            契約解除或退款事宜。
+          </p>
+
+          <p>
+            如因可歸責於買家之原因產生額外保管、
+            退件或其他實際必要費用，
+            將依契約約定及法律規定核算，
+            並於處理前通知買家。
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         07 退款處理規則
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">07</span>
+        退款處理規則
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">退款情況</span>
+
+          如因官方缺貨、搶購失敗、取消販售、
+          部分商品未能購得、溢付款項，
+          或其他依法或依約應辦理退款之情況，
+          將依實際應退款金額辦理。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">退款金額</span>
+
+          退款金額將依訂單實際付款紀錄、
+          已履行之商品內容、適用費用及相關法令核算。
+          若需扣除任何依法或依約得扣除之費用，
+          將向買家說明計算依據。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">退款方式</span>
+
+          <p>
+            退款原則上依原付款方式，
+            或雙方確認之其他退款方式辦理。
+            如需提供退款帳戶資訊，
+            請確認銀行代碼、帳號及相關資料正確。
+          </p>
+
+          <p>
+            若因資料不完整或有誤而無法辦理退款，
+            我方將聯繫買家協助確認。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">退款作業</span>
+
+          確認退款原因及金額後，
+          我方將通知買家並依約定及法定期限辦理退款。
+          如需補充退款資料，請配合提供必要資訊，
+          以利完成相關作業。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">預留款項</span>
+
+          若買家希望將應退款項保留供下次購買時扣抵，
+          可另行與客服確認。
+          預留款項須經買家同意，
+          不會在未經同意之情況下強制以預留款項取代退款。
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         08 個人資料與聯繫
+         ================================= -->
+
+    <section class="notice-section">
+
+      <div class="notice-section-title">
+        <span class="notice-section-number">08</span>
+        個人資料與聯繫
+      </div>
+
+      <div class="notice-items">
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">個人資料使用</span>
+
+          <p>
+            ThaiBuy（泰百企業社）於訂單處理過程中，
+            將依服務需要蒐集姓名、電話、Email、
+            社群聯繫帳號、付款及收件相關資料，
+            供訂單管理、付款確認、配送及售後服務使用。
+          </p>
+
+          <p>
+            個人資料將於服務履行及依法必要之範圍內使用，
+            不會任意公開或提供予無關第三方。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">活動資料使用</span>
+
+          <p>
+            如買家選擇參加官方活動，
+            我方可能依活動要求蒐集護照英文姓名、
+            護照號碼及其他必要資料，
+            並於活動登記所需範圍內提供予相關官方主辦單位。
+          </p>
+
+          <p>
+            相關資料可能涉及跨境傳輸，
+            實際使用對象、地區、用途及保存方式，
+            將依活動登記需求及個人資料相關法令辦理。
+          </p>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">訂單通知</span>
+
+          <p>
+            請確保下單時填寫之 Email、電話及聯繫帳號
+            正確且可正常使用。
+          </p>
+
+          <p>
+            訂單確認、付款、補款、商品抵台及出貨通知，
+            將依實際情況透過 Email、
+            訂單查詢頁面或相關聯繫管道提供。
+          </p>
+
+          <div class="notice-note">
+            ※ 若長時間未收到通知，
+            建議確認垃圾郵件匣、網站訂單查詢及相關公告，
+            或主動聯繫客服協助確認。
+          </div>
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">資料更正與權利行使</span>
+
+          若需修改訂單聯繫資訊、
+          查詢個人資料或依法申請更正、停止利用及刪除，
+          可提供必要之身分及訂單驗證資訊聯繫客服，
+          我方將依相關法令協助辦理。
+
+        </div>
+
+
+        <div class="notice-item">
+
+          <span class="notice-label">客服聯繫</span>
+
+          若對訂單、付款、商品、配送或售後服務有任何疑問，
+          歡迎透過官方聯繫管道與我們聯繫。
+
+          <div class="notice-note">
+
+            客服信箱：
+            <a href="mailto:thaibuyyy@gmail.com">
+              thaibuyyy@gmail.com
+            </a>
+
+            <br>
+
+            LINE ID：
+            <a href="https://lin.ee/PiLP7NP"
+               target="_blank"
+               rel="noopener noreferrer">
+              @373ujbuu
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </div>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
+
+  <!-- =================================
+       底部重要提醒
+       ================================= -->
+
+  <div class="final-warning">
+
+    <p>
+      ⚠️ 請務必確認自己可接受商品等待時間、
+      付款及補款機制、官方異動與國際運送相關風險後再下單。
+    </p>
+
+    <p>
+      ThaiBuy 將盡力協助每一筆訂單順利完成，
+      也希望透過清楚的購物規則，
+      讓雙方都能擁有安心且愉快的購物體驗。
+    </p>
+
+    <p>
+      本購物須知如有未盡事宜，
+      依雙方交易約定及中華民國相關法令辦理。
+      規則如有更新，原則上不溯及既有訂單，
+      亦不影響依法享有之消費者權益。
+    </p>
+
   </div>
 
-  <div class="footer-divider"></div>
+</main>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
+<!-- 共用品牌頁尾 -->
 
-</footer>
-  </div>
+<div id="site-footer"></div>
+
+
+<!-- 共用品牌版型 -->
+
+<script src="../js/frontend-layout.js"></script>
 
 </body>
+
 </html>
