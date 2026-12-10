@@ -1,135 +1,178 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
+
   <meta charset="UTF-8">
-  <title>貨態狀況</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>貨態狀況｜ThaiBuy</title>
+
   <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/tracking.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/tracking-v2.css">
+
 </head>
-<body>
 
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">泰國代購</div>
-    </div>
-  </div>
+<body class="thai-frontend tb-tracking-page">
 
-  <div class="topbar-nav">
-    <a href="./index.html" class="topbar-link">商品頁</a>
-    <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-    <a href="./notice.html" class="topbar-link">購物須知</a>
-    <a href="./tracking.html" class="topbar-link active">貨態狀況</a>
-    <a href="./shipping.html" class="topbar-link">運送須知</a>
-    <a href="./contact.html" class="topbar-link">聯繫方式</a>
-    <a href="./shipping-711.html" class="topbar-link">賣貨便</a>
-    <a href="./news.html" class="topbar-link">最新活動</a>
-  </div>
-</div>
 
-<div class="tracking-page">
+<!-- 共用品牌頁首 -->
+
+<div id="site-header"></div>
+
+
+<main class="tracking-page">
+
+
+  <!-- ========================================
+       頁面標題
+       ======================================== -->
 
   <div class="tracking-hero">
-    <div class="hero-badge">THAI BUY 貨態公告</div>
+
+    <div class="hero-badge">
+      THAI BUY 貨態公告
+    </div>
+
     <h2>貨態狀況</h2>
- <p>
-  在這裡可以查詢各批次商品的最新貨態，
-  從開單、官方出貨、集運回台到後續出貨進度，
-  都會不定期更新於此頁面。
-</p>
+
+    <p>
+      在這裡可以查詢各批次商品的最新貨態，
+      從開單、官方出貨、集運回台到後續出貨進度，
+      都會不定期更新於此頁面。
+    </p>
+
+
+    <!-- 更新時間 -->
 
     <div class="hero-meta">
-      <div class="meta-pill" id="lastUpdated">🕒 最後更新：--</div>
-      <div class="meta-pill">📌 不定期更新</div>
+
+      <div class="meta-pill" id="lastUpdated">
+        🕒 最後更新：--
+      </div>
+
+      <div class="meta-pill">
+        📌 不定期更新
+      </div>
+
     </div>
+
+
+    <!-- 貨態提醒 -->
 
     <div class="hero-note">
-      ※ 若本頁尚未更新，不代表商品異常，請耐心等候；最新進度皆以此頁公告為主。
+      ※ 若本頁尚未更新，不代表商品異常，
+      請耐心等候；最新進度皆以此頁公告為主。
     </div>
+
   </div>
 
-    <!-- 搜尋及篩選 -->
+
+  <!-- ========================================
+       搜尋及篩選
+       ======================================== -->
+
   <div class="tracking-filter">
 
-    <div class="filter-title">🔎 查詢商品貨態</div>
+    <div class="filter-title">
+      🔎 查詢商品貨態
+    </div>
+
 
     <input
       id="trackingSearch"
       type="search"
       placeholder="搜尋商品名稱或關鍵字..."
+      aria-label="搜尋商品名稱或關鍵字"
+      autocomplete="off"
     >
+
 
     <div class="filter-grid">
 
-      <select id="filterMonth">
-        <option value="">全部月份</option>
+      <select id="filterMonth"
+              aria-label="篩選月份">
+
+        <option value="">
+          全部月份
+        </option>
+
       </select>
 
-      <select id="filterStage">
-        <option value="">全部貨態</option>
+
+      <select id="filterStage"
+              aria-label="篩選貨態">
+
+        <option value="">
+          全部貨態
+        </option>
+
       </select>
 
     </div>
 
+
     <div class="filter-bottom">
 
-      <span id="trackingCount">共 0 筆貨態</span>
+      <span id="trackingCount"
+            aria-live="polite">
+        共 0 筆貨態
+      </span>
 
       <label class="completed-toggle">
-        <input id="showCompleted" type="checkbox">
+
+        <input
+          id="showCompleted"
+          type="checkbox"
+        >
+
         顯示已完成
+
       </label>
 
     </div>
 
   </div>
 
-  <!-- 貨態列表 -->
-  <div id="trackingList" class="tracking-list">
+
+  <!-- ========================================
+       貨態列表
+       由原本 tracking.js 動態產生
+       ======================================== -->
+
+  <div id="trackingList"
+       class="tracking-list">
 
     <div class="tracking-empty">
+
       正在載入貨態資料...
+
     </div>
 
   </div>
 
-<footer class="site-footer">
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
+</main>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+<!-- 共用品牌頁尾 -->
 
-  <div class="footer-divider"></div>
+<div id="site-footer"></div>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
+<!-- 共用品牌版型 -->
 
-</footer>
+<script src="../js/frontend-layout.js"></script>
 
-</div>
+
+<!-- 原本貨態功能 -->
 
 <script type="module" src="../js/tracking.js"></script>
+
+
 </body>
+
 </html>
