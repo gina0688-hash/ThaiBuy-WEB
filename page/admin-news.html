@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>活動管理｜ThaiBuy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin-news.css">
+</head>
+
+<body class="news-admin-body">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
+    <div>
+      <div class="brand-title">THAI BUY</div>
+      <div class="brand-subtitle">可愛又安心的泰國代購</div>
+    </div>
+  </div>
+
+  <div class="topbar-nav">
+    <a href="./admin-orders.html" class="topbar-link">訂單管理</a>
+    <a href="./admin-product-stats.html" class="topbar-link">商品統計</a>
+    <a href="./admin-products.html" class="topbar-link">商品管理</a>
+    <a href="./admin-smart-products.html" class="topbar-link">智能上架</a>
+    <a href="./admin-tracking.html" class="topbar-link">貨態管理</a>
+    <a href="./admin-711.html" class="topbar-link">賣貨便管理</a>
+    <a href="./admin-news.html" class="topbar-link">活動管理</a>
+    <a href="./admin-news.html" class="topbar-link active">活動管理</a>
+    <a href="./admin-settlement.html" class="topbar-link">帳務管理</a>
+    <a href="./admin-card-purchases.html" class="topbar-link">刷卡採購</a>
+    <a href="./admin-returned-picking.html" class="topbar-link">回台點貨</a>
+    <a href="./admin-expenses.html" class="topbar-link">內帳支出</a>
+    <a href="./admin-wallet.html" class="topbar-link">儲值金管理</a>
+    <a href="./admin-711-income.html" class="topbar-link">7-11收支</a>
+    <a href="./admin-self-usage.html" class="topbar-link">自用紀錄</a>
+  </div>
+</div>
+
+<div id="authMessage" class="auth-message" role="status">
+  正在確認管理員權限...
+</div>
+
+<main id="adminContent" class="container news-admin" hidden>
+
+  <div class="page-heading">
+    <h2>活動管理</h2>
+    <p>管理最新活動、優惠資訊及品牌公告</p>
+  </div>
+
+  <!-- 統計區 -->
+
+  <div class="news-summary">
+
+    <div class="summary-item">
+      <span>全部活動</span>
+      <strong id="countTotal">0</strong>
+    </div>
+
+    <div class="summary-item">
+      <span>公開中</span>
+      <strong id="countActive">0</strong>
+    </div>
+
+    <div class="summary-item">
+      <span>即將開始</span>
+      <strong id="countUpcoming">0</strong>
+    </div>
+
+    <div class="summary-item">
+      <span>已結束</span>
+      <strong id="countEnded">0</strong>
+    </div>
+
+  </div>
+
+
+  <!-- 新增與編輯表單 -->
+
+  <div class="card" id="eventFormCard">
+
+    <h3 id="formTitle">＋ 新增活動</h3>
+
+    <form id="eventForm">
+
+      <div class="form-grid">
+
+        <div class="form-group full">
+          <label for="eventTitle">活動名稱 *</label>
+          <input id="eventTitle" type="text"
+                 placeholder="請輸入活動名稱"
+                 required maxlength="200">
+        </div>
+
+        <div class="form-group">
+          <label for="eventType">活動類型</label>
+          <select id="eventType">
+            <option value="announcement">一般公告</option>
+            <option value="promotion">優惠活動</option>
+            <option value="giveaway">抽獎活動</option>
+            <option value="group_buy">限定開團</option>
+            <option value="holiday">休假公告</option>
+            <option value="other">其他活動</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sortOrder">顯示順序</label>
+          <input id="sortOrder" type="number"
+                 value="9999" step="1">
+          <small>數字越小越優先顯示</small>
+        </div>
+
+        <div class="form-group">
+          <label for="startAt">開始時間</label>
+          <input id="startAt" type="datetime-local">
+          <small>選填，台灣時間</small>
+        </div>
+
+        <div class="form-group">
+          <label for="endAt">結束時間</label>
+          <input id="endAt" type="datetime-local">
+          <small>選填，到期後自動隱藏</small>
+        </div>
+
+        <div class="form-group full">
+          <label for="eventDescription">活動內容</label>
+          <textarea id="eventDescription"
+                    rows="7"
+                    placeholder="請輸入活動說明、參加方式及相關注意事項"></textarea>
+        </div>
+
+        <!-- 圖片上傳 -->
+
+        <div class="form-group full">
+
+          <label for="eventImage">活動封面圖片（選填）</label>
+
+          <div class="image-upload-box">
+
+            <input id="eventImage"
+                   type="file"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <small>
+              支援 JPG、PNG、WEBP，單張最大 5 MB
+            </small>
+
+            <div id="imagePreviewWrap"
+                 class="image-preview-wrap"
+                 hidden>
+
+              <img id="imagePreview"
+                   alt="活動封面預覽">
+
+              <button id="removeImageBtn"
+                      type="button"
+                      class="delete-btn">
+                移除圖片
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="form-group half">
+          <label for="eventUrl">活動連結（選填）</label>
+          <input id="eventUrl" type="url"
+                 placeholder="https://...">
+        </div>
+
+        <div class="form-group half">
+          <label for="buttonText">連結按鈕名稱</label>
+          <input id="buttonText" type="text"
+                 value="查看活動" maxlength="50">
+        </div>
+
+        <div class="form-group full">
+
+          <div class="checkbox-row">
+
+            <label class="checkbox-label">
+              <input id="isPinned" type="checkbox">
+              置頂活動
+            </label>
+
+            <label class="checkbox-label">
+              <input id="isActive" type="checkbox">
+              公開活動
+            </label>
+
+          </div>
+
+          <small>
+            未勾選公開時，活動僅顯示於管理後台。
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+
+        <button id="cancelEditBtn"
+                type="button"
+                class="btn-secondary"
+                hidden>
+          取消編輯
+        </button>
+
+        <button id="saveEventBtn"
+                type="submit"
+                class="btn-primary">
+          新增活動
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+
+  <!-- 活動管理列表 -->
+
+  <div class="card">
+
+    <div class="table-heading">
+      <h3>目前活動列表</h3>
+      <span id="recordCount">共 0 筆</span>
+    </div>
+
+    <div class="filter-row">
+
+      <input id="searchEvent"
+             type="text"
+             placeholder="搜尋活動名稱或內容">
+
+      <select id="filterType">
+        <option value="">全部類型</option>
+        <option value="announcement">一般公告</option>
+        <option value="promotion">優惠活動</option>
+        <option value="giveaway">抽獎活動</option>
+        <option value="group_buy">限定開團</option>
+        <option value="holiday">休假公告</option>
+        <option value="other">其他活動</option>
+      </select>
+
+      <select id="filterStatus">
+        <option value="">全部狀態</option>
+        <option value="active">公開中</option>
+        <option value="upcoming">即將開始</option>
+        <option value="ended">已結束</option>
+        <option value="hidden">未公開</option>
+      </select>
+
+    </div>
+
+    <div class="news-table-wrap">
+
+      <table class="news-table">
+
+        <thead>
+          <tr>
+            <th>封面</th>
+            <th>活動名稱</th>
+            <th>活動類型</th>
+            <th>開始時間</th>
+            <th>結束時間</th>
+            <th>活動狀態</th>
+            <th>排序</th>
+            <th>置頂</th>
+            <th>公開</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+
+        <tbody id="eventList">
+          <tr>
+            <td colspan="10" class="empty-text">
+              載入中...
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-bottom">
+      已結束活動仍會保留於後台，可重新編輯及發布。
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    © ThaiBuy代購
+  </footer>
+
+</main>
+
+<script type="module" src="../js/admin-news.js"></script>
+
+</body>
+</html>

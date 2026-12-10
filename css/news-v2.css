@@ -1,0 +1,904 @@
+/* ========================================
+   ThaiBuy 最新活動 V2
+   ======================================== */
+
+body.thai-frontend.tb-news-page{
+  margin:0;
+
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* ========================================
+   頁面內容
+   ======================================== */
+
+.tb-news-page .news-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.tb-news-page .news-hero{
+  padding-bottom:26px;
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-news-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-news-page .news-hero h2{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 14px;
+}
+
+.tb-news-page .news-hero p{
+  color:var(--tb-muted);
+
+  font-size:15px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   左右雙欄
+   ======================================== */
+
+.tb-news-page .news-grid{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1.15fr)
+    minmax(0,0.95fr);
+
+  gap:24px;
+
+  align-items:stretch;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.tb-news-page .news-card{
+  box-sizing:border-box;
+
+  display:flex;
+  flex-direction:column;
+
+  min-width:0;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:26px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+
+/* ========================================
+   分類標題
+   ======================================== */
+
+.tb-news-page .section-title{
+  display:block;
+
+  color:var(--tb-cocoa);
+
+  font-size:21px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding-bottom:16px;
+  margin-bottom:18px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-news-page .section-desc{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0 0 20px;
+}
+
+
+/* ========================================
+   目前暫無活動
+   ======================================== */
+
+.tb-news-page .empty-state{
+  box-sizing:border-box;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  flex:1;
+
+  min-width:0;
+  min-height:300px;
+
+  background:#F8EEE5;
+
+  border:1px dashed var(--tb-caramel);
+  border-radius:10px;
+
+  padding:28px 22px;
+
+  text-align:center;
+}
+
+
+/* ========================================
+   小熊貓吉祥物
+   ======================================== */
+
+.tb-news-page .news-mascot{
+  display:block;
+
+  width:110px;
+  max-width:100%;
+  height:auto;
+
+  object-fit:contain;
+
+  margin:0 auto 16px;
+}
+
+
+/* ========================================
+   英文裝飾文字
+   ======================================== */
+
+.tb-news-page .empty-english{
+  color:var(--tb-terracotta);
+
+  font-family:var(--tb-serif);
+
+  font-size:19px;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:0.3px;
+
+  margin-bottom:12px;
+}
+
+
+/* ========================================
+   無活動標題
+   ======================================== */
+
+.tb-news-page .empty-state h3{
+  color:var(--tb-cocoa);
+
+  font-size:23px;
+  font-weight:700;
+  line-height:1.5;
+
+  margin:0 0 14px;
+}
+
+.tb-news-page .empty-state p{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.95;
+
+  max-width:380px;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* 底部英文小字 */
+
+.tb-news-page .empty-signature{
+  color:var(--brand-orange);
+
+  font-family:var(--tb-serif);
+
+  font-size:16px;
+  font-style:italic;
+
+  margin-top:18px;
+}
+
+
+/* ========================================
+   活動卡片底部提醒
+   ======================================== */
+
+.tb-news-page .news-note{
+  display:flex;
+  align-items:flex-start;
+
+  gap:10px;
+
+  background:#F0E1D6;
+
+  border:1px solid var(--tb-line);
+  border-left:3px solid var(--tb-terracotta);
+  border-radius:8px;
+
+  color:var(--brand-orange-dark);
+
+  padding:14px;
+  margin-top:18px;
+}
+
+.tb-news-page .news-note-icon{
+  flex-shrink:0;
+
+  font-family:var(--tb-serif);
+  font-size:25px;
+  line-height:1.2;
+}
+
+.tb-news-page .news-note p{
+  color:var(--brand-orange-dark);
+
+  font-size:13px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   官方社群列表
+   ======================================== */
+
+.tb-news-page .community-list{
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr);
+
+  gap:14px;
+}
+
+.tb-news-page .community-item{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:14px;
+
+  min-width:0;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:9px;
+
+  padding:16px;
+}
+
+
+/* ========================================
+   左側社群資訊
+   ======================================== */
+
+.tb-news-page .community-left{
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  flex:1;
+  min-width:0;
+}
+
+.tb-news-page .community-info{
+  flex:1;
+
+  min-width:0;
+}
+
+
+/* ========================================
+   社群圖示
+   ======================================== */
+
+.tb-news-page .community-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:46px;
+  height:46px;
+
+  flex-shrink:0;
+
+  border-radius:10px;
+
+  font-size:24px;
+  font-weight:600;
+}
+
+.tb-news-page .community-icon svg{
+  display:block;
+
+  width:24px;
+  height:24px;
+}
+
+
+/* Instagram */
+
+.tb-news-page .icon-instagram{
+  background:#F2E2E4;
+  color:#A05A70;
+}
+
+
+/* LINE */
+
+.tb-news-page .icon-line{
+  background:#E5EEE3;
+  color:#427653;
+}
+
+
+/* Threads */
+
+.tb-news-page .icon-threads{
+  background:#EDE7E2;
+  color:#55463F;
+}
+
+.tb-news-page .icon-threads span{
+  font-family:Arial,sans-serif;
+  font-size:27px;
+  line-height:1;
+}
+
+
+/* ========================================
+   社群名稱及帳號
+   ======================================== */
+
+.tb-news-page .community-name{
+  color:var(--tb-cocoa);
+
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+
+  margin:0 0 5px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-news-page .community-id{
+  color:var(--tb-muted);
+
+  font-size:13px;
+  line-height:1.6;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   社群連結按鈕
+   ======================================== */
+
+.tb-news-page .community-link{
+  box-sizing:border-box;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  min-height:40px;
+  min-width:120px;
+
+  flex-shrink:0;
+
+  background:var(--brand-orange);
+
+  border:1px solid transparent;
+  border-radius:7px;
+
+  color:#fff;
+
+  padding:10px 14px;
+
+  font-size:13px;
+  font-weight:600;
+  line-height:1.5;
+
+  text-decoration:none;
+  white-space:nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tb-news-page .community-link span{
+  font-size:15px;
+}
+
+.tb-news-page .community-link:hover{
+  background:var(--brand-orange-dark);
+
+  color:#fff;
+
+  transform:translateY(-1px);
+}
+
+.tb-news-page .community-link:focus-visible{
+  outline:2px solid var(--tb-terracotta);
+  outline-offset:3px;
+}
+
+
+/* ========================================
+   平板版
+   ======================================== */
+
+@media(max-width:900px){
+
+  .tb-news-page .news-grid{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:20px;
+  }
+
+}
+
+
+/* ========================================
+   手機版 RWD
+   ======================================== */
+
+@media(max-width:768px){
+
+  /* 頁面內容 */
+
+  .tb-news-page .news-page{
+    padding:24px 14px 24px;
+  }
+
+
+  /* 頁面標題 */
+
+  .tb-news-page .news-hero{
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+
+  .tb-news-page .news-hero h2{
+    font-size:26px;
+  }
+
+  .tb-news-page .news-hero p{
+    font-size:14px;
+  }
+
+
+  /* 主要卡片 */
+
+  .tb-news-page .news-grid{
+    gap:18px;
+  }
+
+  .tb-news-page .news-card{
+    padding:20px 18px;
+
+    border-radius:10px;
+  }
+
+  .tb-news-page .section-title{
+    font-size:18px;
+
+    padding-bottom:14px;
+    margin-bottom:14px;
+  }
+
+  .tb-news-page .section-desc{
+    font-size:13px;
+
+    margin-bottom:16px;
+  }
+
+
+  /* 無活動區塊 */
+
+  .tb-news-page .empty-state{
+    min-height:260px;
+
+    padding:24px 16px;
+  }
+
+  .tb-news-page .news-mascot{
+    width:90px;
+
+    margin-bottom:14px;
+  }
+
+  .tb-news-page .empty-english{
+    font-size:17px;
+  }
+
+  .tb-news-page .empty-state h3{
+    font-size:20px;
+  }
+
+  .tb-news-page .empty-state p{
+    font-size:13px;
+  }
+
+  .tb-news-page .empty-signature{
+    font-size:15px;
+  }
+
+
+  /* 社群提醒 */
+
+  .tb-news-page .news-note{
+    padding:12px;
+
+    margin-top:14px;
+  }
+
+
+  /* 社群列表 */
+
+  .tb-news-page .community-list{
+    gap:12px;
+  }
+
+  .tb-news-page .community-item{
+    flex-wrap:wrap;
+
+    padding:14px;
+  }
+
+  .tb-news-page .community-left{
+    flex:1 1 100%;
+  }
+
+  .tb-news-page .community-icon{
+    width:42px;
+    height:42px;
+  }
+
+  .tb-news-page .community-icon svg{
+    width:22px;
+    height:22px;
+  }
+
+  .tb-news-page .community-name{
+    font-size:15px;
+  }
+
+  .tb-news-page .community-id{
+    font-size:13px;
+  }
+
+
+  /* 手機版按鈕 */
+
+  .tb-news-page .community-link{
+    width:100%;
+
+    min-height:42px;
+  }
+
+}
+
+
+/* ========================================
+   小尺寸手機
+   ======================================== */
+
+@media(max-width:360px){
+
+  .tb-news-page .news-card{
+    padding:16px 14px;
+  }
+
+  .tb-news-page .community-item{
+    padding:12px;
+  }
+
+}
+
+
+/* ========================================
+   減少動畫設定
+   ======================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .tb-news-page .community-link{
+    transition:none;
+  }
+
+  .tb-news-page .community-link:hover{
+    transform:none;
+  }
+
+}
+
+/* ========================================
+   動態活動公告
+   ======================================== */
+
+.tb-news-page [hidden]{
+  display:none !important;
+}
+
+.tb-news-page .news-loading{
+  padding:36px 16px;
+  text-align:center;
+  color:var(--tb-muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.tb-news-page .news-grid{
+  align-items:start;
+}
+
+.tb-news-page .news-event-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:20px;
+}
+
+
+/* 活動卡片 */
+
+.tb-news-page .news-event-item{
+  min-width:0;
+  overflow:hidden;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:10px;
+}
+
+
+/* 活動封面 */
+
+.tb-news-page .news-event-cover{
+  display:block;
+  width:100%;
+  max-height:520px;
+
+  object-fit:contain;
+
+  background:#F0E1D6;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+
+/* 活動內容 */
+
+.tb-news-page .news-event-content{
+  padding:20px;
+}
+
+.tb-news-page .news-event-tags{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+
+  margin-bottom:14px;
+}
+
+
+/* 活動類型 */
+
+.tb-news-page .news-event-type{
+  display:inline-block;
+
+  background:#EAD9CD;
+  color:var(--brand-orange-dark);
+
+  border-radius:5px;
+  padding:5px 9px;
+
+  font-size:12px;
+  font-weight:600;
+}
+
+
+/* 置頂標籤 */
+
+.tb-news-page .news-event-pin{
+  background:#4A0D12;
+  color:white;
+
+  border-radius:5px;
+  padding:5px 9px;
+
+  font-size:12px;
+}
+
+
+/* 進行中 */
+
+.tb-news-page .news-event-status.active{
+  background:#E5EEE3;
+  color:#427653;
+}
+
+
+/* 即將開始 */
+
+.tb-news-page .news-event-status.upcoming{
+  background:#FFF0D9;
+  color:#956B26;
+}
+
+.tb-news-page .news-event-status{
+  border-radius:5px;
+  padding:5px 9px;
+
+  font-size:12px;
+  font-weight:600;
+}
+
+
+/* 活動名稱 */
+
+.tb-news-page .news-event-title{
+  color:var(--tb-cocoa);
+
+  font-size:22px;
+  line-height:1.6;
+  font-weight:700;
+
+  margin:0 0 12px;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* 活動期間 */
+
+.tb-news-page .news-event-date{
+  background:#F0E1D6;
+  color:var(--tb-muted);
+
+  border-radius:6px;
+
+  padding:10px 12px;
+  margin-bottom:16px;
+
+  font-size:13px;
+  line-height:1.9;
+}
+
+
+/* 活動詳細說明 */
+
+.tb-news-page .news-event-description{
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.95;
+
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+
+  margin:0 0 18px;
+}
+
+
+/* 活動連結按鈕 */
+
+.tb-news-page .news-event-link{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  width:100%;
+  min-height:44px;
+
+  padding:12px 18px;
+
+  background:var(--brand-orange);
+  color:white;
+
+  border-radius:7px;
+
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+
+  transition:background 0.2s ease;
+}
+
+.tb-news-page .news-event-link:hover{
+  background:var(--brand-orange-dark);
+  color:white;
+}
+
+
+/* 手機版 */
+
+@media(max-width:768px){
+
+  .tb-news-page .news-event-list{
+    gap:16px;
+  }
+
+  .tb-news-page .news-event-content{
+    padding:16px;
+  }
+
+  .tb-news-page .news-event-title{
+    font-size:19px;
+  }
+
+  .tb-news-page .news-event-description{
+    font-size:13px;
+  }
+
+  .tb-news-page .news-event-cover{
+    max-height:420px;
+  }
+
+}
