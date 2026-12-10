@@ -1,4 +1,12 @@
 import { supabase } from "./supabase.js"
+import { loadAuth, bindLogout } from "./auth.js"
+
+const user = await loadAuth()
+
+if(!user) throw new Error("未登入")
+
+bindLogout()
+
 function pvEscape(value){return String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
 function pvPrice(rows){const prices=rows.map(v=>Number(v.price||0));const lo=Math.min(...prices),hi=Math.max(...prices);return 'NT$ '+lo.toLocaleString('zh-TW')+(hi!==lo?'–'+hi.toLocaleString('zh-TW'):'')}
 
