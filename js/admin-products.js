@@ -7,6 +7,10 @@ if(!user) throw new Error("未登入")
 
 bindLogout()
 
+function pvEscape(value){return String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+function pvPrice(rows){const prices=rows.map(v=>Number(v.price||0));const lo=Math.min(...prices),hi=Math.max(...prices);return 'NT$ '+lo.toLocaleString('zh-TW')+(hi!==lo?'–'+hi.toLocaleString('zh-TW'):'')}
+
+
 let variants = []
 let editingId = null
 let expandedProducts = new Set()
@@ -283,12 +287,12 @@ function renderVariants(){
   div.innerHTML = `
   <input
     placeholder="品名 / 款式（可不填）"
-    value="${v.group_name || ""}"
+    value="${pvEscape(v.group_name || "")}"
     oninput="updateVariant('${v.id}', 'group_name', this.value)">
 
   <input
     placeholder="規格名稱"
-    value="${v.name || ""}"
+    value="${pvEscape(v.name || "")}"
     oninput="updateVariant('${v.id}', 'name', this.value)">
 
   <input
@@ -793,113 +797,17 @@ const hasMoreThanThree = variantLines.length > 3
 const visibleVariantLines = isExpanded ? variantLines : variantLines.slice(0, 3)
 
 div.innerHTML = `
-    <b>${p.name}</b>
-
-  ${p.event_registration_enabled === true
-    ? `<span style="
-        margin-left:8px;
-        padding:3px 8px;
-        border-radius:6px;
-        background:#fce7f3;
-        color:#be185d;
-        font-size:12px;
-        font-weight:bold;
-      ">🎫 活動登記</span>`
-    : ""
-  }
-  <span style="margin-left:8px; color:${p.is_active ? 'green' : 'red'};">
-    ${p.is_active ? '上架中' : '已下架'}
-  </span>
-  <br>
-
-  系列：${p.product_series?.name || "未分類"}<br>
-預購類型：${
-  p.preorder_type === "limited"
-    ? "限量預購"
-    : p.preorder_type === "instock"
-    ? "現貨"
-    : "一般預購"
-}<br>
-首頁階段：${
-  p.display_status === "current"
-    ? "目前限時填單"
-    : p.display_status === "instock"
-    ? "現貨商品"
-    : "持續預購"
-}<br>
-
-結單時間：${
-  p.preorder_deadline
-    ? new Date(p.preorder_deadline).toLocaleString("zh-TW")
-    : "未設定"
-}<br>
-
-二補設定：${
-  p.second_payment_rule === "required"
-    ? "需要二補"
-    : p.second_payment_rule === "possible"
-    ? "如產生額外費用需二補"
-    : "不用二補"
-}<br>
-訂金：${
-  p.deposit_required
-    ? `需訂金 NT$${p.deposit_amount || 0}`
-    : "不需訂金"
-}<br>
-  ${p.description || ""}<br><br>
-
-  上架日期：${p.release_date || "未設定"}<br>
-  建立時間：${new Date(p.created_at).toLocaleString()}<br><br>
-
- ${images.map(img => `
-  <div style="
-    display:inline-block;
-    margin-right:8px;
-    text-align:center;
-    vertical-align:top;
-    width:80px;
-  ">
-    <img src="${img.image_url}" style="
-      width:80px;
-      height:80px;
-      object-fit:cover;
-      display:block;
-      margin-bottom:4px;
-      border-radius:8px;
-    ">
-    <div style="
-      width:80px;
-      font-size:12px;
-      color:#666;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-    " title="${img.image_label || ""}">
-      ${img.image_label || ""}
-    </div>
+  <div class="pv-row">
+    <div class="pv-thumb">${images?.length ? `<img loading="lazy" src="${pvEscape(images[0].image_url)}" alt="商品圖片">` : '<span>無圖片</span>'}</div>
+    <div class="pv-name"><b>${pvEscape(p.name)}</b><div class="small-muted">${pvEscape(p.product_series?.name || "未分類")} · 順序 ${pvEscape(p.sort_order ?? 9999)}</div>${p.event_registration_enabled === true ? '<span class="pv-event">活動登記</span>' : ''}</div>
+    <div class="pv-cell"><small>售價</small><strong>${sortedVariantRows.length ? pvPrice(sortedVariantRows) : '—'}</strong><small>${sortedVariantRows.length} 筆規格</small></div>
+    <div class="pv-cell"><small>庫存合計</small><strong>${sortedVariantRows.reduce((n,v)=>n+Number(v.stock||0),0)}</strong></div>
+    <div class="pv-cell"><span class="${p.is_active ? 'pv-active' : 'pv-inactive'}">${p.is_active ? '上架中' : '已下架'}</span><small>${p.preorder_type === 'limited' ? '限量預購' : p.preorder_type === 'instock' ? '現貨' : '一般預購'}</small><small>${p.display_status === 'current' ? '目前限時填單' : p.display_status === 'instock' ? '現貨商品' : '持續預購'}</small></div>
+    <div class="pv-cell"><small>結單時間</small><span>${p.preorder_deadline ? new Date(p.preorder_deadline).toLocaleString('zh-TW') : '未設定'}</span><small>上架：${pvEscape(p.release_date || '未設定')}</small></div>
+    <div class="pv-actions"><button type="button" onclick="editProduct('${p.id}')">編輯</button><button type="button" class="btn-danger" onclick="deleteProduct('${p.id}')">刪除</button><button type="button" class="toggle-variants-btn" onclick="toggleProductVariants('${p.id}')">${isExpanded ? '▲ 收合' : '▼ 詳情'}</button></div>
   </div>
-`).join("")}
-
-  <br><br>
-
-<div class="variant-preview">
-  ${visibleVariantLines.map(line => `<div>${line}</div>`).join("")}
-</div>
-${
-  hasMoreThanThree
-    ? `<button
-         type="button"
-         class="toggle-variants-btn"
-         onclick="toggleProductVariants('${p.id}')"
-       >
-         ${isExpanded ? "▲ 收合" : `▼ 展開其餘 ${variantLines.length - 3} 筆`}
-       </button>`
-    : ""
-}
-
-  <br><br>
-  <button onclick="editProduct('${p.id}')">編輯</button>
-  <button class="btn-danger" onclick="deleteProduct('${p.id}')">刪除</button>
+  <div class="pv-variants"><div class="pv-variant-head"><span>品名／款式</span><span>規格</span><span>售價</span><span>庫存</span></div>${(isExpanded ? sortedVariantRows : sortedVariantRows.slice(0,3)).map(v=>`<div class="pv-variant-line"><span>${pvEscape(v.group_name || '—')}</span><span>${pvEscape(v.name)}</span><span>NT$ ${Number(v.price||0).toLocaleString('zh-TW')}</span><span>${Number(v.stock||0)}</span></div>`).join('')}${!isExpanded && hasMoreThanThree ? `<button class="toggle-variants-btn" type="button" onclick="toggleProductVariants('${p.id}')">展開其餘 ${variantLines.length-3} 筆</button>` : ''}</div>
+  ${isExpanded ? `<div class="pv-detail"><div><b>販售資訊</b><div>二補：${p.second_payment_rule === 'required' ? '需要二補' : p.second_payment_rule === 'possible' ? '如產生額外費用需二補' : '不用二補'}</div><div>訂金：${p.deposit_required ? 'NT$ '+Number(p.deposit_amount||0) : '不需訂金'}</div><div>付款：${pvEscape(p.payment_method || '未設定')}</div><div>配送：${pvEscape(p.shipping_method || '未設定')}</div><div>建立時間：${new Date(p.created_at).toLocaleString()}</div></div><div><b>商品描述／預購說明</b><div class="pv-description">${pvEscape(p.description || '—')}</div><div class="pv-description">${pvEscape(p.preorder_note || '')}</div></div><div class="pv-gallery">${(images||[]).map(img=>`<figure><img loading="lazy" src="${pvEscape(img.image_url)}" alt="商品圖片"><figcaption>${pvEscape(img.image_label||'')}</figcaption></figure>`).join('')}</div></div>` : ''}
 `
 
   container.appendChild(div)

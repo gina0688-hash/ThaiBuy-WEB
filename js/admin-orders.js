@@ -80,7 +80,6 @@ if(error){
   setOverviewLoading(false)
   return
 }
-console.log("orders:", orders)
 const newBox = document.getElementById("order-new")
 const collectingBox = document.getElementById("order-collecting")
 const shippingBox = document.getElementById("order-shipping")
@@ -250,7 +249,7 @@ if(adminStatusFilter === "hold" && normalizedAdminStatus !== "hold"){
     <!-- 左 -->
     <div>
      <div style="font-weight:bold;">
-  🧾 🧾 ${escapeHtml(o.customer_name)}
+  ${escapeHtml(o.customer_name)}
   <span style="color:#6b7280;margin-left:6px;">
     $${money.totalAmount}
   </span>
@@ -260,16 +259,16 @@ if(adminStatusFilter === "hold" && normalizedAdminStatus !== "hold"){
   訂單編號：${escapeHtml(o.order_number || o.id)}
 </div>
 
-     <div style="font-size:14px;color:#6b7280;margin-top:4px;font-weight:500;">
+     <div class="v21-summary-meta" style="font-size:13px;color:#6b7280;margin-top:3px;font-weight:500;">
 ${
   o.bank_last5
-  ? `<span style="margin-left:8px;">末五碼:${escapeHtml(o.bank_last5)}</span>`
+  ? `<span style="margin-left:8px;">末五碼：<b>${escapeHtml(o.bank_last5)}</b></span>`
   : ""
 }
 
 ${
   o.shipping_method
-  ? `<span style="margin-left:8px;">🚚 ${escapeHtml(o.shipping_method)}</span>`
+  ? `<span style="margin-left:8px;">${escapeHtml(o.shipping_method)}</span>`
   : ""
 }
 
@@ -286,7 +285,7 @@ ${
   ? `<span style="margin-left:8px;color:#6b7280;">📝</span>`
   : ""
 }
- 📦 ${items.length}項商品
+ ${items.length} 項商品
 
  ${
   o.order_event_registrations?.length > 0
@@ -298,7 +297,7 @@ ${
       color:#be185d;
       font-size:12px;
       font-weight:bold;
-    ">🎫 活動登記</span>`
+    ">活動登記</span>`
   : ""
 }
 
@@ -310,13 +309,13 @@ ${
 
 ${
   o.need_second_payment && Number(o.second_payment_amount || 0) > 0
-  ? `<span style="color:#f59e0b;">💰需補款</span>`
+  ? `<span style="color:#f59e0b;">需補款 $${Number(o.second_payment_amount || 0).toLocaleString("zh-TW")}</span>`
   : ""
 }
 
 ${
   money.refundAmount > 0
-  ? `<span style="color:#2563eb;">↩️需退款</span>`
+  ? `<span style="color:#2563eb;">需退款 $${money.refundAmount.toLocaleString("zh-TW")}</span>`
   : ""
 }
       </div>
@@ -356,330 +355,15 @@ ${
 
 </div>
 
-      <div id="detail-${o.id}" class="order-detail" style="display:none">
-        <button onclick="resetOrder('${o.id}')"
-  style="background:#ef4444;color:white;border:none;padding:6px 10px;border-radius:6px;margin-bottom:10px;">
-  🔄 回復整筆訂單
-</button><br>
-<b>訂單編號：</b>${escapeHtml(o.order_number || "-")}<br>
-<b>系統ID：</b>${escapeHtml(o.id || "-")}<br>
-<b>本名：</b>${escapeHtml(o.customer_name || "-")}<br>
-<b>電話：</b>${escapeHtml(o.phone || "-")}<br>
-<b>Email：</b>${escapeHtml(o.email || "-")}<br>
-<b>社群名字：</b>${escapeHtml(o.community_name || "-")}<br>
-<b>聯繫方式：</b>${escapeHtml(o.contact_method || "-")}<br>
-<b>聯繫帳號：</b>${escapeHtml(o.contact_account || "-")}<br>
-<b>預計匯款時間：</b>${escapeHtml(o.expected_remit_time || "-")}<br>
-<b>時間：</b>${new Date(o.created_at).toLocaleString()}<br><br>
-
-<b>下單連結：</b>
-<input type="text"
-  value="${escapeHtml(o.order_purchase_url || "")}"
-  placeholder="貼上這筆訂單要給客人的下單連結"
-  style="width:100%;margin:6px 0 10px 0;"
-  
-onchange="updateOrderPurchaseUrl('${o.id}', this.value)">
-<br>
-
-<!-- Email 可下單通知 -->
-<div style="
-  margin:10px 0 14px;
-  padding:12px;
-  border:1px solid #f9c9dc;
-  border-radius:10px;
-  background:#fff4f8;
-">
-
-  <div style="font-weight:bold;margin-bottom:8px;">
-    💌 可下單通知
-  </div>
-
-  <div style="font-size:13px;margin-bottom:8px;">
-    收件信箱：${escapeHtml(o.email || "未填寫")}
-  </div>
-
-<div
-  id="purchase-notice-status-${o.id}"
-  style="font-size:13px;margin-bottom:10px;"
->
-  通知狀態：
-  ${
-    o.purchase_notice_sent_at
-      ? `<span style="color:#16a34a;">
-           ✅ 已發送
-           ${new Date(o.purchase_notice_sent_at).toLocaleString("zh-TW")}
-         </span>`
-      : `<span style="color:#ea580c;">尚未發送</span>`
-  }
-</div>
-
- <button
-  type="button"
-  data-notice-id="${o.id}"
-  onclick="sendPurchaseNotice('${o.id}')"
-    style="
-      background:#ec4899;
-      color:white;
-      border:none;
-      padding:8px 14px;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:bold;
-    "
-  >
-    📧 發送可下單通知
-  </button>
-
-  
-<div style="margin-top:10px;">
-
-  <button
-    type="button"
-    onclick="loadPurchaseNoticeLogs('${o.id}')"
-    style="
-      background:white;
-      color:#be185d;
-      border:1px solid #f9c9dc;
-      padding:7px 12px;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:bold;
-    "
-  >
-    📜 查看通知紀錄
-  </button>
-
-  <div
-    id="purchase-notice-logs-${o.id}"
-    style="
-      display:none;
-      margin-top:10px;
-      padding:10px;
-      background:white;
-      border:1px solid #fbcfe8;
-      border-radius:8px;
-    "
-  ></div>
-
-</div>
-
-
-</div>
-
-
-<b>運送方式：</b>${escapeHtml(o.shipping_method || "-")}<br>
-${
-  o.shipping_method === "交貨便"
-    ? `
-    <b>收件本名：</b>${escapeHtml(o.receiver_name || "-")}<br>
-<b>收件電話：</b>${escapeHtml(o.receiver_phone || "-")}<br>
-<b>7-11 門市：</b>${escapeHtml(o.store_name || "-")}<br>
-<b>7-11 店號：</b>${escapeHtml(o.store_code || "-")}<br><br>
-    `
-    : "<br>"
-}
-
-        <b>管理狀態：</b>
-<select class="admin-status-select" data-id="${escapeHtml(o.id)}">
-  <option value="" ${!o.admin_status ? "selected" : ""}>未設定</option>
-  <option value="checking" ${o.admin_status==="checking"?"selected":""}>等待對帳</option>
-  <option value="paid" ${o.admin_status==="paid"?"selected":""}>對帳完成</option>
-  <option value="hold" ${o.admin_status==="hold"?"selected":""}>暫停處理</option>
-</select>
-      
-       
-
-        <br><br>
-
-<div style="
-  margin:8px 0;
-  padding:8px 10px;
-  border-radius:8px;
-  background:#fef3c7;
-  border:1px solid #fde68a;
-">
-
-  <div style="display:flex;justify-content:space-between;align-items:flex-start">
-
-    <div>
-      💰 <b>補款資訊</b>
-      ${
-        o.need_second_payment
-        ? `<span style="color:#dc2626;margin-left:8px;">需補款</span>`
-        : `<span style="color:#16a34a;margin-left:8px;">已完成</span>`
-      }
-    </div>
-
-
-    <label style="display:flex;align-items:center;gap:6px;font-size:13px;">
-      <input type="checkbox"
-        ${o.need_second_payment ? "checked" : ""}
-        onchange="updateSecondPayment('${o.id}', this.checked)">
-      啟用
-    </label>
-
-  </div>
-
-
-<div style="margin-top:8px;font-size:14px;line-height:1.8;">
-  <div>補款狀態：<b>${formatSecondPaymentStatus(o.second_payment_status)}</b></div>
-  <div>補款末五碼：${escapeHtml(o.second_payment_last5 || "-")}</div>
-<div>補款時間：${escapeHtml(o.second_payment_time || "-")}</div>
-<div>補款備註：${escapeHtml(o.second_payment_note || "-")}</div>
-</div>
-
-${
-  o.second_payment_status === "submitted"
-    ? `
-      <button
-        onclick="confirmSecondPayment('${o.id}')"
-        style="margin-top:10px;background:#16a34a;color:white;border:none;padding:8px 12px;border-radius:8px;"
-      >
-        ✅ 確認補款完成
-      </button>
-    `
-    : ""
-}
-
-
-<div style="margin-top:4px;">
-  補款金額：
-  <input type="number"
-    value="${Number(o.second_payment_amount || 0)}"
-    style="width:120px;margin:0;"
-    onchange="updateSecondAmount('${o.id}', this.value)">
-</div>
-
-${
-  money.refundAmount > 0
-    ? `
-      <div style="margin-top:6px;color:#2563eb;font-weight:bold;">
-        應退款：$${money.refundAmount}
-      </div>
-    `
-    : ""
-}
-
-</div>
-
-
-<!-- 💌 補款 Email 通知 -->
-<div style="
-  margin:10px 0 14px;
-  padding:12px;
-  border:1px solid #f9c9dc;
-  border-radius:10px;
-  background:#fff4f8;
-">
-
-  <div style="font-weight:bold;margin-bottom:8px;">
-    💌 補款通知
-  </div>
-
-  <div style="font-size:13px;margin-bottom:6px;">
-    收件信箱：${escapeHtml(o.email || "未填寫")}
-  </div>
-
-  <div style="font-size:13px;margin-bottom:6px;">
-    待補款金額：
-    <b style="color:#be185d;">
-      NT$ ${Number(o.second_payment_amount || 0).toLocaleString("zh-TW")}
-    </b>
-  </div>
-
-<div
-  id="payment-notice-status-${o.id}"
-  style="font-size:13px;margin-bottom:10px;"
->
-  通知狀態：
-  ${
-    o.payment_notice_sent_at
-      ? `<span style="color:#16a34a;">
-           ✅ 已發送
-           ${new Date(o.payment_notice_sent_at).toLocaleString("zh-TW")}
-         </span>`
-      : `<span style="color:#ea580c;">尚未發送</span>`
-  }
-</div>
-
-  <button
-    type="button"
-    data-payment-notice-id="${o.id}"
-    onclick="sendPaymentNotice('${o.id}')"
-    style="
-      background:#ec4899;
-      color:white;
-      border:none;
-      padding:8px 14px;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:bold;
-    "
-  >
-    📧 發送補款通知
-  </button>
-
-</div>
-
-  
-
-${
-  o.order_event_registrations?.length > 0
-  ? `
-    <div style="
-      margin:12px 0;
-      padding:12px;
-      border:1px solid #f5c6d8;
-      border-radius:10px;
-      background:#fff4f8;
-    ">
-
-      <div style="
-        font-weight:bold;
-        color:#be185d;
-        margin-bottom:10px;
-      ">
-        🎫 活動登記資料
-      </div>
-
-      ${o.order_event_registrations.map(r => `
-        <div style="margin-bottom:6px;">
-          ${escapeHtml(r.product_name)}
-        </div>
-      `).join("")}
-
-      <button
-        type="button"
-        onclick="loadEventRegistrations('${o.id}')"
-        style="
-          background:#ec4899;
-          color:white;
-          border:none;
-          padding:7px 12px;
-          border-radius:6px;
-          cursor:pointer;
-          margin-top:8px;
-        "
-      >
-        查看／收合護照資料
-      </button>
-
-      <div
-        id="event-registration-${o.id}"
-        style="display:none;margin-top:10px;"
-      ></div>
-
-    </div>
-  `
-  : ""
-}
-        <b>商品：</b><br>
-        ${items.map(i=>{
+<div id="detail-${o.id}" class="order-detail" style="display:none">
+<div class="v2-detail-grid">
+<section class="v2-panel v2-wide v2-products"><h4>商品明細</h4>
+${items.map(i=>{
 
           const status = i.status || "pending"
         
           return `
-            <div style="
+            <div class="v2-item" style="
               opacity:${i.status === "cancelled" ? 0.5 : 1};
               text-decoration:${i.status === "cancelled" ? "line-through" : "none"};
               background:${i.status === "cancelled" ? "#f3f4f6" : "transparent"};
@@ -766,32 +450,15 @@ class="status-btn"
             </div>
           `
         }).join("")}
-
-      </div>
-
-          <div style="margin-top:10px;font-size:12px;color:#6b7280;">
-  <button onclick="loadLogs('${o.id}')"
-    style="margin-bottom:6px;">
-    📜 查看歷史紀錄
-  </button>
-
-  <div id="logs-${o.id}"
-  style="background:#f9fafb;padding:8px;border-radius:6px;display:none;">
-</div>
-</div>
-
-<div style="
-  margin-top:12px;
-  padding:12px;
-  border-radius:8px;
-  background:#f8fafc;
-  border:1px solid #e5e7eb;
-">
-
-  <div style="font-weight:bold;margin-bottom:6px;">
-    🧾 付款資訊
-  </div>
-
+</section>
+<section class="v2-panel v2-finance"><h4>付款管理</h4>
+<b>管理狀態：</b>
+<select class="admin-status-select" data-id="${escapeHtml(o.id)}">
+  <option value="" ${!o.admin_status ? "selected" : ""}>未設定</option>
+  <option value="checking" ${o.admin_status==="checking"?"selected":""}>等待對帳</option>
+  <option value="paid" ${o.admin_status==="paid"?"selected":""}>對帳完成</option>
+  <option value="hold" ${o.admin_status==="hold"?"selected":""}>暫停處理</option>
+</select>
 <div style="margin-bottom:4px;">
   商品原價合計：
   <span style="font-weight:bold;color:#111827;">
@@ -869,19 +536,298 @@ ${
       : `<span style="color:#999;">尚未填寫</span>`
     }
   </div>
+</section>
+<section class="v2-panel v2-second"><h4>二補管理</h4>
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
 
-  <div>
-    備註：
+    <div>
+      
+      ${
+        o.need_second_payment
+        ? `<span style="color:#dc2626;margin-left:8px;">需補款</span>`
+        : `<span style="color:#16a34a;margin-left:8px;">未啟用</span>`
+      }
+    </div>
+
+
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;">
+      <input type="checkbox"
+        ${o.need_second_payment ? "checked" : ""}
+        onchange="updateSecondPayment('${o.id}', this.checked)">
+      啟用
+    </label>
+
+  </div>
+
+
+<div style="margin-top:8px;font-size:14px;line-height:1.8;">
+  <div>補款狀態：<b>${formatSecondPaymentStatus(o.second_payment_status)}</b></div>
+  <div>補款末五碼：${escapeHtml(o.second_payment_last5 || "-")}</div>
+<div>補款時間：${escapeHtml(o.second_payment_time || "-")}</div>
+<div>補款備註：${escapeHtml(o.second_payment_note || "-")}</div>
+</div>
+
+${
+  o.second_payment_status === "submitted"
+    ? `
+      <button
+        onclick="confirmSecondPayment('${o.id}')"
+        style="margin-top:10px;background:#16a34a;color:white;border:none;padding:8px 12px;border-radius:8px;"
+      >
+        ✅ 確認補款完成
+      </button>
+    `
+    : ""
+}
+
+
+<div style="margin-top:4px;">
+  補款金額：
+  <input type="number"
+    value="${Number(o.second_payment_amount || 0)}"
+    style="width:120px;margin:0;"
+    onchange="updateSecondAmount('${o.id}', this.value)">
+</div>
+
+${
+  money.refundAmount > 0
+    ? `
+      <div style="margin-top:6px;color:#2563eb;font-weight:bold;">
+        應退款：$${money.refundAmount}
+      </div>
+    `
+    : ""
+}
+</section>
+<section class="v2-panel v2-wide v21-note"><h4>訂單備註</h4>
+<div>
+    
     <input type="text"
       value="${escapeHtml(o.note || "")}"
       style="width:100%"
       onchange="updateNote('${o.id}', this.value)">
   </div>
+</section>
+<section class="v2-panel v2-contact"><h4>客人與訂單資料</h4>
+<b>訂單編號：</b>${escapeHtml(o.order_number || "-")}<br>
+<b>系統ID：</b>${escapeHtml(o.id || "-")}<br>
+<b>本名：</b>${escapeHtml(o.customer_name || "-")}<br>
+<b>電話：</b>${escapeHtml(o.phone || "-")}<br>
+<b>Email：</b>${escapeHtml(o.email || "-")}<br>
+<b>社群名字：</b>${escapeHtml(o.community_name || "-")}<br>
+<b>聯繫方式：</b>${escapeHtml(o.contact_method || "-")}<br>
+<b>聯繫帳號：</b>${escapeHtml(o.contact_account || "-")}<br>
+<b>預計匯款時間：</b>${escapeHtml(o.expected_remit_time || "-")}<br>
+<b>時間：</b>${new Date(o.created_at).toLocaleString()}<br><br>
+</section>
+<section class="v2-panel v2-shipping"><h4>配送資料</h4>
+<b>運送方式：</b>${escapeHtml(o.shipping_method || "-")}<br>
+${
+  o.shipping_method === "交貨便"
+    ? `
+    <b>收件本名：</b>${escapeHtml(o.receiver_name || "-")}<br>
+<b>收件電話：</b>${escapeHtml(o.receiver_phone || "-")}<br>
+<b>7-11 門市：</b>${escapeHtml(o.store_name || "-")}<br>
+<b>7-11 店號：</b>${escapeHtml(o.store_code || "-")}<br><br>
+    `
+    : "<br>"
+}
+</section>
+<section class="v2-panel v2-wide v21-notices"><h4>通知管理</h4><div class="v21-notice-grid"><section class="v2-panel v2-notice"><h4>可下單通知</h4>
+<b>下單連結：</b>
+<input type="text"
+  value="${escapeHtml(o.order_purchase_url || "")}"
+  placeholder="貼上這筆訂單要給客人的下單連結"
+  style="width:100%;margin:6px 0 10px 0;"
+  
+onchange="updateOrderPurchaseUrl('${o.id}', this.value)">
+<br>
 
+
+<div style="font-size:13px;margin-bottom:8px;">
+    收件信箱：${escapeHtml(o.email || "未填寫")}
+  </div>
+
+<div
+  id="purchase-notice-status-${o.id}"
+  style="font-size:13px;margin-bottom:10px;"
+>
+  通知狀態：
+  ${
+    o.purchase_notice_sent_at
+      ? `<span style="color:#16a34a;">
+           ✅ 已發送
+           ${new Date(o.purchase_notice_sent_at).toLocaleString("zh-TW")}
+         </span>`
+      : `<span style="color:#ea580c;">尚未發送</span>`
+  }
 </div>
 
+ <button
+  type="button"
+  data-notice-id="${o.id}"
+  onclick="sendPurchaseNotice('${o.id}')"
+    style="
+      background:#ec4899;
+      color:white;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    "
+  >
+    📧 發送可下單通知
+  </button>
 
-      <hr>
+  
+<div style="margin-top:10px;">
+
+  <button
+    type="button"
+    onclick="loadPurchaseNoticeLogs('${o.id}')"
+    style="
+      background:white;
+      color:#be185d;
+      border:1px solid #f9c9dc;
+      padding:7px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    "
+  >
+    📜 查看通知紀錄
+  </button>
+
+  <div
+    id="purchase-notice-logs-${o.id}"
+    style="
+      display:none;
+      margin-top:10px;
+      padding:10px;
+      background:white;
+      border:1px solid #fbcfe8;
+      border-radius:8px;
+    "
+  ></div>
+
+</div>
+</section>
+<section class="v2-panel v2-notice"><h4>補款通知</h4>
+<div style="font-size:13px;margin-bottom:6px;">
+    收件信箱：${escapeHtml(o.email || "未填寫")}
+  </div>
+
+  <div style="font-size:13px;margin-bottom:6px;">
+    待補款金額：
+    <b style="color:#be185d;">
+      NT$ ${Number(o.second_payment_amount || 0).toLocaleString("zh-TW")}
+    </b>
+  </div>
+
+<div
+  id="payment-notice-status-${o.id}"
+  style="font-size:13px;margin-bottom:10px;"
+>
+  通知狀態：
+  ${
+    o.payment_notice_sent_at
+      ? `<span style="color:#16a34a;">
+           ✅ 已發送
+           ${new Date(o.payment_notice_sent_at).toLocaleString("zh-TW")}
+         </span>`
+      : `<span style="color:#ea580c;">尚未發送</span>`
+  }
+</div>
+
+  <button
+    type="button"
+    data-payment-notice-id="${o.id}"
+    onclick="sendPaymentNotice('${o.id}')"
+    style="
+      background:#ec4899;
+      color:white;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    "
+  >
+    📧 發送補款通知
+  </button>
+</section>
+</div></section>
+${
+  o.order_event_registrations?.length > 0
+  ? `
+    <div class="v21-event" style="
+      margin:12px 0;
+      padding:12px;
+      border:1px solid #f5c6d8;
+      border-radius:10px;
+      background:#fff4f8;
+    ">
+
+      <div style="
+        font-weight:bold;
+        color:#be185d;
+        margin-bottom:10px;
+      ">
+        🎫 活動登記資料
+      </div>
+
+      ${o.order_event_registrations.map(r => `
+        <div style="margin-bottom:6px;">
+          ${escapeHtml(r.product_name)}
+        </div>
+      `).join("")}
+
+      <button
+        type="button"
+        onclick="loadEventRegistrations('${o.id}')"
+        style="
+          background:#ec4899;
+          color:white;
+          border:none;
+          padding:7px 12px;
+          border-radius:6px;
+          cursor:pointer;
+          margin-top:8px;
+        "
+      >
+        查看／收合護照資料
+      </button>
+
+      <div
+        id="event-registration-${o.id}"
+        style="display:none;margin-top:10px;"
+      ></div>
+
+    </div>
+  `
+  : ""
+}
+<section class="v2-panel v2-wide v2-operations"><h4>操作紀錄</h4>
+          <div style="margin-top:10px;font-size:12px;color:#6b7280;">
+  <button onclick="loadLogs('${o.id}')"
+    style="margin-bottom:6px;">
+    📜 查看歷史紀錄
+  </button>
+
+  <div id="logs-${o.id}"
+  style="background:#f9fafb;padding:8px;border-radius:6px;display:none;">
+</div>
+</div>
+
+        <button onclick="resetOrder('${o.id}')"
+  style="background:#ef4444;color:white;border:none;padding:6px 10px;border-radius:6px;margin-bottom:10px;">
+  🔄 回復整筆訂單
+</button><br>
+
+</section>
+</div>
+</div>
     `
 const toggleEl = div.querySelector(".toggle-btn")
 if(toggleEl){

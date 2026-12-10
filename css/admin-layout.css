@@ -1,0 +1,591 @@
+/* =========================================
+   ThaiBuy 後台共用品牌樣式
+   ========================================= */
+
+:root {
+
+  --tba-bg: #fff7ef;
+  --tba-cream: #fffaf5;
+  --tba-brown: #79543e;
+  --tba-dark: #603c2c;
+  --tba-accent: #a9795e;
+  --tba-muted: #927969;
+  --tba-border: #e4d7cc;
+  --tba-checker: #cba184;
+
+}
+
+
+#admin-header *,
+#admin-footer * {
+
+  box-sizing: border-box;
+
+}
+
+
+/* =========================================
+   Header
+   ========================================= */
+
+.tba-header {
+
+  width: 100%;
+
+  background: var(--tba-bg);
+  border-bottom: 1px solid var(--tba-border);
+
+  color: var(--tba-brown);
+
+  font-family:
+    "Segoe UI",
+    "Microsoft JhengHei",
+    sans-serif;
+
+}
+
+
+/* =========================================
+   上方品牌標語
+   ========================================= */
+
+.tba-announcement {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 5px 16px;
+
+  background: var(--tba-accent);
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+
+}
+
+.tba-announcement span {
+
+  opacity: .6;
+
+}
+
+
+/* =========================================
+   品牌主區域
+   ========================================= */
+
+.tba-masthead {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 12px 32px;
+
+  background: var(--tba-bg);
+
+}
+
+.tba-brand {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+}
+
+.tba-mascot {
+
+  display: block;
+
+  width: 64px;
+  height: 64px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+
+}
+
+.tba-wordmark {
+
+  color: var(--tba-dark);
+
+}
+
+.tba-wordmark-top {
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  color: var(--tba-muted);
+
+}
+
+.tba-wordmark-title {
+
+  font-family: Georgia, serif;
+
+  font-size: 32px;
+  font-weight: bold;
+  font-style: italic;
+
+  letter-spacing: -1px;
+  line-height: 1.15;
+
+}
+
+.tba-wordmark-subtitle {
+
+  margin-top: 4px;
+
+  font-size: 11px;
+  letter-spacing: 1.5px;
+
+  color: var(--tba-muted);
+
+}
+
+
+/* =========================================
+   右側工具區域
+   ========================================= */
+
+.tba-header-right {
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 7px;
+
+}
+
+.tba-workspace {
+
+  color: var(--tba-muted);
+
+  font-size: 10px;
+  letter-spacing: 2px;
+
+}
+
+.tba-front-link {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 13px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--tba-border);
+  border-radius: 7px;
+
+  color: var(--tba-brown);
+
+  text-decoration: none;
+  font-size: 12px;
+
+  transition: .2s ease;
+
+}
+
+.tba-front-link:hover {
+
+  background: #f0dfd1;
+  border-color: #d6b9a4;
+
+}
+
+
+/* =========================================
+   後台導覽列
+   ========================================= */
+
+.tba-navigation {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 5px 8px;
+
+  padding: 9px 24px;
+
+  background: var(--tba-cream);
+
+  border-top: 1px solid var(--tba-border);
+
+}
+
+.tba-nav-link {
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 7px 11px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: var(--tba-brown);
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease;
+
+}
+
+.tba-nav-link:hover {
+
+  background: #f2e4d7;
+  border-color: #e8d7c8;
+
+  color: var(--tba-dark);
+
+}
+
+.tba-nav-link.active {
+
+  background: var(--tba-accent);
+
+  border-color: var(--tba-accent);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 2px 5px rgba(121,84,62,.12);
+
+}
+
+.tba-nav-link:focus-visible,
+.tba-front-link:focus-visible {
+
+  outline: 2px solid var(--tba-accent);
+  outline-offset: 3px;
+
+}
+
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.tba-footer {
+
+  margin-top: 30px;
+
+  background: var(--tba-bg);
+
+  color: var(--tba-brown);
+
+  font-family:
+    "Segoe UI",
+    "Microsoft JhengHei",
+    sans-serif;
+
+}
+
+
+/* =========================================
+   品牌棋盤格
+   ========================================= */
+
+.tba-checkerboard {
+
+  width: 100%;
+  height: 12px;
+
+  background:
+    conic-gradient(
+      var(--tba-checker) 25%,
+      #fff7ef 0 50%,
+      var(--tba-checker) 0 75%,
+      #fff7ef 0
+    );
+
+  background-size: 12px 12px;
+
+}
+
+
+/* =========================================
+   Footer 主要內容
+   ========================================= */
+
+.tba-footer-inner {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 24px;
+
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 24px 32px;
+
+}
+
+.tba-footer-title {
+
+  font-family: Georgia, serif;
+
+  font-size: 26px;
+  font-weight: bold;
+  font-style: italic;
+
+  color: var(--tba-dark);
+
+  line-height: 1.2;
+
+}
+
+.tba-footer-tagline {
+
+  margin-top: 5px;
+
+  font-size: 10px;
+  letter-spacing: 1.8px;
+
+  color: var(--tba-muted);
+
+}
+
+.tba-footer-company {
+
+  margin-top: 12px;
+
+  font-size: 11px;
+
+  color: var(--tba-muted);
+
+}
+
+.tba-footer-right {
+
+  text-align: right;
+
+}
+
+.tba-footer-signature {
+
+  font-family: Georgia, serif;
+
+  font-style: italic;
+  font-size: 20px;
+
+  color: var(--tba-accent);
+
+  margin-bottom: 7px;
+
+}
+
+.tba-footer-copyright {
+
+  font-size: 11px;
+
+  color: var(--tba-muted);
+
+}
+
+.tba-footer-admin {
+
+  margin-top: 4px;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+
+  color: var(--tba-muted);
+
+}
+
+
+/* =========================================
+   平板及較窄的電腦畫面
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+  .tba-navigation {
+
+    gap: 4px;
+
+    padding: 8px 14px;
+
+  }
+
+  .tba-nav-link {
+
+    font-size: 12px;
+
+    padding: 6px 9px;
+
+  }
+
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media (max-width: 640px) {
+
+  .tba-announcement {
+
+    font-size: 9px;
+
+    letter-spacing: .7px;
+
+  }
+
+  .tba-masthead {
+
+    padding: 12px 16px;
+
+    gap: 10px;
+
+  }
+
+  .tba-brand {
+
+    gap: 7px;
+
+  }
+
+  .tba-mascot {
+
+    width: 48px;
+    height: 48px;
+
+  }
+
+  .tba-wordmark-title {
+
+    font-size: 26px;
+
+  }
+
+  .tba-wordmark-top {
+
+    font-size: 8px;
+
+  }
+
+  .tba-wordmark-subtitle {
+
+    font-size: 10px;
+
+  }
+
+  .tba-workspace {
+
+    display: none;
+
+  }
+
+  .tba-front-link {
+
+    font-size: 10px;
+
+    padding: 6px 9px;
+
+    white-space: nowrap;
+
+  }
+
+  .tba-navigation {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 5px;
+
+    padding: 9px 12px;
+
+  }
+
+  .tba-nav-link {
+
+    font-size: 12px;
+
+    padding: 9px 3px;
+
+    background: #fffdf9;
+
+    border-color: var(--tba-border);
+
+  }
+
+  .tba-nav-link.active {
+
+    background: var(--tba-accent);
+
+    border-color: var(--tba-accent);
+
+  }
+
+  .tba-footer-inner {
+
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    gap: 16px;
+
+    padding: 24px 16px;
+
+  }
+
+  .tba-footer-right {
+
+    text-align: center;
+
+  }
+
+}
+
+
+/* =========================================
+   列印時隱藏共用導覽列及頁尾
+   避免影響回台點貨單等列印功能
+   ========================================= */
+
+@media print {
+
+  #admin-header,
+  #admin-footer {
+
+    display: none !important;
+
+  }
+
+}

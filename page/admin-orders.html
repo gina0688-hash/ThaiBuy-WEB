@@ -1,241 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<title>訂單管理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>訂單管理 V2.2｜ThaiBuy</title>
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/admin-orders.css">
+<link rel="stylesheet" href="../css/admin-layout.css">
 </head>
-
-<body>
-
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">可愛又安心的泰國代購</div>
-    </div>
-  </div>
-
- <div class="topbar-nav">
-    <a href="./admin-orders.html" class="topbar-link active">訂單管理</a>
-    <a href="./admin-product-stats.html" class="topbar-link">商品統計</a>
-    <a href="./admin-products.html" class="topbar-link">商品管理</a>
-    <a href="./admin-smart-products.html" class="topbar-link">智能上架</a>
-    <a href="./admin-tracking.html" class="topbar-link">貨態管理</a>
-    <a href="./admin-711.html" class="topbar-link">賣貨便管理</a>
-    <a href="./admin-news.html" class="topbar-link">活動管理</a>
-    <a href="./admin-settlement.html" class="topbar-link">帳務管理</a>
-    <a href="./admin-card-purchases.html" class="topbar-link">刷卡採購</a>
-    <a href="./admin-returned-picking.html" class="topbar-link">回台點貨</a>
-    <a href="./admin-expenses.html" class="topbar-link">內帳支出</a>
-    <a href="./admin-wallet.html" class="topbar-link">儲值金管理</a>
-    <a href="./admin-711-income.html" class="topbar-link">7-11收支</a>
-    <a href="./admin-self-usage.html" class="topbar-link">自用紀錄</a>
-  </div>
-</div>
-
-<div class="container">
-
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <div style="display:flex;align-items:center;gap:12px;">
-  <h2>訂單管理</h2>
-  <a href="./admin-orders-v2.html" class="version-switch">
-    切換新版 ↗
-  </a>
-</div>
-  
-    <div id="userBox" style="display:flex;align-items:center;gap:10px;font-size:14px;color:#374151;">
+<body class="orders-v2">
+<div id="admin-header"></div>
+<main class="container">
+  <header class="v2-heading">
+    <div><div class="v2-kicker">THAIBUY / ORDER DESK</div><h1>訂單管理 <span class="v2-version">V2.2</span></h1><p>訂單、款項與商品進度，一次掌握。</p></div>
+   <div id="userBox">
   <span id="currentUser">👤 ...</span>
   <button id="logoutBtn" type="button">登出</button>
 </div>
-  </div>
-<div class="order-toolbar">
-  <div class="order-toolbar-row">
-    <input
-      id="searchInput"
-      class="toolbar-input"
-      type="text"
-      placeholder="搜尋 訂單編號 / ID / 姓名 / 電話 / Email"
-      oninput="loadOrders()"
-    >
-
-    <select
-      id="statusFilter"
-      class="toolbar-select"
-      onchange="loadOrders()"
-    >
-      <option value="all">全部狀態</option>
-      <option value="new">只看新訂單</option>
-      <option value="collecting">只看等待回台</option>
-      <option value="shipping">只看等待出貨</option>
-      <option value="done">只看已完成</option>
-      <option value="cancelled">只看已取消</option>
-    </select>
-
-    <select
-      id="adminStatusFilter"
-      class="toolbar-select"
-      onchange="loadOrders()"
-    >
-      <option value="all">全部管理狀態</option>
-      <option value="unset">未設定</option>
-      <option value="checking">等待對帳</option>
-      <option value="paid">對帳完成</option>
-      <option value="hold">暫停處理</option>
-    </select>
-
-    <button
-      type="button"
-      onclick="loadOrders()"
-      class="toolbar-btn toolbar-btn-secondary"
-    >
-      搜尋
-    </button>
-
-    <button
-      type="button"
-      onclick="exportShippingList()"
-      class="toolbar-btn toolbar-btn-primary"
-    >
-      匯出待出貨清單
-    </button>
-
-<button
-  type="button"
-  onclick="exportPurchasedList()"
-  class="toolbar-btn toolbar-btn-primary"
->
-  匯出已購清單
-</button>
-
-<button
-  type="button"
-  onclick="exportCancelledList()"
-  class="toolbar-btn toolbar-btn-primary"
->
-  匯出已取消清單
-</button>
-
-<button
-  type="button"
-  onclick="exportPendingManagementList()"
-  class="toolbar-btn toolbar-btn-primary"
->
-  匯出待處理名單
-</button>
-
-    <button
-      type="button"
-      onclick="expandAllOrders()"
-      class="toolbar-btn toolbar-btn-secondary"
-    >
-      全部展開
-    </button>
-
-    <button
-      type="button"
-      onclick="collapseAllOrders()"
-      class="toolbar-btn toolbar-btn-secondary"
-    >
-      全部收合
-    </button>
-  </div>
-</div>
-
-<div class="pending-overview-wrap">
-
-  <div class="pending-overview-header">
-    <div>
-      <div class="pending-overview-title">待處理總覽</div>
-      <div class="pending-overview-subtitle">點擊卡片可快速篩選訂單</div>
+  </header>
+  <section class="pending-overview-wrap">
+    <div class="pending-overview-header"><div><div class="pending-overview-title">待處理總覽</div><div class="pending-overview-subtitle">點擊卡片可快速篩選訂單</div></div><button type="button" class="pending-reset-btn" onclick="filterPendingOverview('all')">顯示全部</button></div>
+    <div class="pending-overview">
+      <button type="button" class="pending-card danger" onclick="filterPendingOverview('unset')"><div class="pending-card-title">未設定</div><div class="pending-card-count" id="overview-unset">0</div><small>管理狀態</small></button>
+      <button type="button" class="pending-card warning" onclick="filterPendingOverview('checking')"><div class="pending-card-title">等待對帳</div><div class="pending-card-count" id="overview-checking">0</div><small>款項確認</small></button>
+      <button type="button" class="pending-card money" onclick="filterPendingOverview('secondPaymentUnpaid')"><div class="pending-card-title">尚未補款</div><div class="pending-card-count" id="overview-second-payment-unpaid">0</div><small>待客人付款</small></button>
+      <button type="button" class="pending-card success" onclick="filterPendingOverview('secondPaymentSubmitted')"><div class="pending-card-title">補款待確認</div><div class="pending-card-count" id="overview-second-payment-submitted">0</div><small>待核對款項</small></button>
+      <button type="button" class="pending-card info" onclick="filterPendingOverview('arrived')"><div class="pending-card-title">待出貨</div><div class="pending-card-count" id="overview-arrived">0</div><small>含已回台商品</small></button>
+      <button type="button" class="pending-card muted" onclick="filterPendingOverview('cancelledItem')"><div class="pending-card-title">含取消品項</div><div class="pending-card-count" id="overview-cancelled-item">0</div><small>訂單含取消商品</small></button>
     </div>
+  </section>
+  <section class="order-toolbar" aria-label="訂單工具">
+    <div class="order-toolbar-row v2-filters">
+      <input id="searchInput" class="toolbar-input" type="text" placeholder="搜尋 訂單編號 / ID / 姓名 / 電話 / Email" aria-label="搜尋訂單" oninput="loadOrders()">
+      <select id="statusFilter" class="toolbar-select" aria-label="訂單狀態" onchange="loadOrders()"><option value="all">全部狀態</option><option value="new">只看新訂單</option><option value="collecting">只看等待回台</option><option value="shipping">只看等待出貨</option><option value="done">只看已完成</option><option value="cancelled">只看已取消</option></select>
+      <select id="adminStatusFilter" class="toolbar-select" aria-label="管理狀態" onchange="loadOrders()"><option value="all">全部管理狀態</option><option value="unset">未設定</option><option value="checking">等待對帳</option><option value="paid">對帳完成</option><option value="hold">暫停處理</option></select>
+      <button type="button" onclick="loadOrders()" class="toolbar-btn toolbar-btn-primary">搜尋</button>
+    </div>
+    <div class="v2-tools">
+      <div class="order-actions"><button type="button" onclick="expandAllOrders()" class="toolbar-btn toolbar-btn-secondary">＋ 全部展開</button><button type="button" onclick="collapseAllOrders()" class="toolbar-btn toolbar-btn-secondary">－ 全部收合</button><span class="v2-search-hint">展開後可用 Ctrl + F 搜尋</span></div>
+      <div class="order-actions v2-exports"><span>匯出清單</span><button type="button" onclick="exportShippingList()" class="toolbar-btn toolbar-btn-secondary">待出貨</button><button type="button" onclick="exportPurchasedList()" class="toolbar-btn toolbar-btn-secondary">已購</button><button type="button" onclick="exportCancelledList()" class="toolbar-btn toolbar-btn-secondary">已取消</button><button type="button" onclick="exportPendingManagementList()" class="toolbar-btn toolbar-btn-secondary">待處理</button></div>
+    </div>
+  </section>
+  <section class="v2-order-section"><h3 class="section-title">新訂單 <span id="count-new" class="order-count-badge">0</span></h3><div id="order-new"></div></section>
+  <section class="v2-order-section"><h3 class="section-title">等待回台 <span id="count-collecting" class="order-count-badge">0</span></h3><div id="order-collecting"></div></section>
+  <section class="v2-order-section"><h3 class="section-title">等待運送中 <span id="count-shipping" class="order-count-badge">0</span></h3><div id="order-shipping"></div></section>
+  <section class="v2-order-section"><h3 class="section-title">寄送完成 <span id="count-done" class="order-count-badge">0</span></h3><button id="toggleCompletedBtn" type="button" onclick="toggleCompletedOrders()" class="toolbar-btn toolbar-btn-secondary">▼ 查看已完成訂單</button><div id="order-done"></div></section>
+  <section class="v2-order-section"><h3 class="section-title">已取消 <span id="count-cancelled" class="order-count-badge">0</span></h3><div id="order-cancelled"></div></section>
+</main>
+<div id="admin-footer"></div>
+<script src="../js/admin-layout.js"></script>
 
-    <button type="button" class="pending-reset-btn" onclick="filterPendingOverview('all')">
-      顯示全部
-    </button>
-  </div>
-
-  <div class="pending-overview">
-    <button type="button" class="pending-card danger" onclick="filterPendingOverview('unset')">
-      <div class="pending-card-title">🔴 未設定</div>
-      <div class="pending-card-count" id="overview-unset">0</div>
-    </button>
-
-    <button type="button" class="pending-card warning" onclick="filterPendingOverview('checking')">
-      <div class="pending-card-title">🟠 等待對帳</div>
-      <div class="pending-card-count" id="overview-checking">0</div>
-    </button>
-
-    <button type="button" class="pending-card money" onclick="filterPendingOverview('secondPaymentUnpaid')">
-  <div class="pending-card-title">💰 尚未補款</div>
-  <div class="pending-card-count" id="overview-second-payment-unpaid">0</div>
-</button>
-
-<button type="button" class="pending-card success" onclick="filterPendingOverview('secondPaymentSubmitted')">
-  <div class="pending-card-title">✅ 補款待確認</div>
-  <div class="pending-card-count" id="overview-second-payment-submitted">0</div>
-</button>
-
-    <button type="button" class="pending-card info" onclick="filterPendingOverview('arrived')">
-      <div class="pending-card-title">📦 待出貨</div>
-      <div class="pending-card-count" id="overview-arrived">0</div>
-    </button>
-
-    <button type="button" class="pending-card muted" onclick="filterPendingOverview('cancelledItem')">
-      <div class="pending-card-title">❌ 含取消品項</div>
-      <div class="pending-card-count" id="overview-cancelled-item">0</div>
-    </button>
-  </div>
-
-</div>
-
-<!-- ⭐ 新訂單 -->
-<h3 class="section-title">
-  🆕 新訂單
-  <span id="count-new" class="order-count-badge">0</span>
-</h3>
-<div id="order-new"></div>
-
-<h3 class="section-title">
-  📦 等待回台
-  <span id="count-collecting" class="order-count-badge">0</span>
-</h3>
-<div id="order-collecting"></div>
-
-<h3 class="section-title">
-  🚚 等待運送中
-  <span id="count-shipping" class="order-count-badge">0</span>
-</h3>
-<div id="order-shipping"></div>
-
-<h3 class="section-title">
-  ✅ 寄送完成
-  <span id="count-done" class="order-count-badge">0</span>
-</h3>
-
-<button
-  id="toggleCompletedBtn"
-  type="button"
-  onclick="toggleCompletedOrders()"
-  class="toolbar-btn toolbar-btn-secondary"
-  style="margin-bottom:10px;"
->
-  ▼ 查看已完成訂單
-</button>
-
-<div id="order-done"></div>
-
-<h3 class="section-title">
-  ❌ 已取消
-  <span id="count-cancelled" class="order-count-badge">0</span>
-</h3>
-<div id="order-cancelled"></div>
-
-</div>
-<footer class="site-footer">2025 © ThaiBuy代購</footer>
 <script type="module" src="../js/admin-orders.js"></script>
-
 </body>
 </html>
