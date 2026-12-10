@@ -1,435 +1,360 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
+
   <meta charset="UTF-8">
-  <title>聯繫方式</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>聯繫方式｜ThaiBuy</title>
+
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/contact-v2.css">
 
-  <style>
-    body{
-      background:
-        radial-gradient(circle at top left, #fff3e8 0%, #fff9f5 35%, #ffffff 72%);
-      color:#4f433c;
-    }
-
-    .contact-page{
-      max-width: 1080px;
-      margin: 40px auto 64px;
-      padding: 0 20px;
-    }
-
-    .contact-hero{
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffb36b 0%, #ff944d 55%, #ff7a00 100%);
-      color: #fff;
-      border-radius: 28px;
-      padding: 38px 30px;
-      margin-bottom: 26px;
-      box-shadow: 0 18px 40px rgba(255,122,0,0.18);
-    }
-
-    .contact-hero::before{
-      content:"";
-      position:absolute;
-      width:220px;
-      height:220px;
-      border-radius:50%;
-      background:rgba(255,255,255,0.13);
-      top:-70px;
-      right:-40px;
-    }
-
-    .contact-hero::after{
-      content:"";
-      position:absolute;
-      width:140px;
-      height:140px;
-      border-radius:50%;
-      background:rgba(255,255,255,0.10);
-      bottom:-35px;
-      left:-24px;
-    }
-
-    .contact-hero > *{
-      position:relative;
-      z-index:1;
-    }
-
-    .hero-badge{
-      display:inline-block;
-      padding:7px 14px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.18);
-      border:1px solid rgba(255,255,255,0.28);
-      color:#fff;
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:12px;
-    }
-
-    .contact-hero h2{
-      margin:0 0 12px;
-      font-size:34px;
-      color:#fff;
-      font-weight:800;
-      letter-spacing:0.5px;
-    }
-
-    .contact-hero p{
-      margin:0;
-      color:rgba(255,255,255,0.96);
-      line-height:1.9;
-      font-size:15px;
-      max-width:760px;
-    }
-
-    .contact-grid{
-      display:grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap:20px;
-    }
-
-    .contact-card{
-      background:rgba(255,255,255,0.95);
-      border:1px solid #f5e4d7;
-      border-radius:24px;
-      padding:24px 22px;
-      box-shadow:0 12px 28px rgba(0,0,0,0.05);
-    }
-
-    .section-title{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      margin-bottom:18px;
-      padding:9px 15px;
-      border-radius:999px;
-      background:linear-gradient(135deg,#fff3e9,#ffe2ca);
-      color:#d96b2b;
-      font-size:17px;
-      font-weight:800;
-      box-shadow:0 6px 14px rgba(255,138,61,0.10);
-    }
-
-    .section-desc{
-      margin:0 0 18px;
-      color:#7a6558;
-      line-height:1.85;
-      font-size:15px;
-    }
-
-    .contact-list{
-      display:grid;
-      gap:14px;
-    }
-
-    .contact-item{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      background:linear-gradient(180deg,#fffdfb 0%, #fff8f3 100%);
-      border:1px solid #f3e5da;
-      border-radius:18px;
-      padding:16px 18px;
-      box-shadow:0 6px 14px rgba(0,0,0,0.03);
-      flex-wrap:wrap;
-    }
-
-    .contact-left{
-      display:flex;
-      align-items:flex-start;
-      gap:14px;
-      min-width:0;
-      flex:1;
-    }
-
-    .contact-icon{
-      width:46px;
-      height:46px;
-      min-width:46px;
-      border-radius:14px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:22px;
-      background:linear-gradient(135deg,#fff1e5,#ffd9ba);
-      box-shadow:0 6px 14px rgba(255,138,61,0.10);
-    }
-
-    .contact-info{
-      min-width:0;
-    }
-
-    .contact-name{
-      margin:0 0 4px;
-      font-size:17px;
-      font-weight:800;
-      color:#3f352f;
-    }
-
-    .contact-id{
-      margin:0;
-      color:#7a6558;
-      font-size:15px;
-      line-height:1.8;
-      word-break:break-all;
-    }
-
-    .contact-id b{
-      color:#d96b2b;
-    }
-
-    .contact-link{
-      display:inline-block;
-      padding:10px 16px;
-      border-radius:999px;
-      background:linear-gradient(135deg,#ffb36b,#ff8b3d);
-      color:#fff;
-      text-decoration:none;
-      font-size:14px;
-      font-weight:700;
-      box-shadow:0 8px 18px rgba(255,138,61,0.18);
-      transition:0.2s ease;
-      white-space:nowrap;
-    }
-
-    .contact-link:hover{
-      transform:translateY(-1px);
-      opacity:0.95;
-    }
-
-    .service-box{
-      background:linear-gradient(180deg,#fffdfb 0%, #fff8f3 100%);
-      border:1px solid #f3e5da;
-      border-radius:18px;
-      padding:18px;
-      box-shadow:0 6px 14px rgba(0,0,0,0.03);
-      line-height:1.95;
-      color:#4b4039;
-      font-size:15px;
-      margin-bottom:14px;
-    }
-
-    .service-box strong{
-      color:#d96b2b;
-    }
-
-    .service-note{
-      background:linear-gradient(135deg,#fff1e6 0%, #fff8f3 100%);
-      border:1px solid #ffd2b1;
-      border-left:6px solid #e9781f;
-      color:#9a5316;
-      border-radius:18px;
-      padding:16px 18px;
-      font-size:14px;
-      font-weight:700;
-      line-height:1.9;
-      box-shadow:0 8px 18px rgba(255,138,61,0.08);
-    }
-
-    @media (max-width: 900px){
-      .contact-grid{
-        grid-template-columns:1fr;
-      }
-
-      .contact-hero h2{
-        font-size:26px;
-      }
-    }
-
-    @media (max-width: 768px){
-      .contact-page{
-        margin:24px auto 40px;
-        padding:0 14px;
-      }
-
-      .contact-hero,
-      .contact-card{
-        padding:20px 16px;
-        border-radius:18px;
-      }
-
-      .contact-item{
-        padding:14px;
-        border-radius:16px;
-      }
-
-      .contact-hero h2{
-        font-size:24px;
-      }
-
-      .contact-link{
-        width:100%;
-        text-align:center;
-      }
-    }
-
-
-  </style>
 </head>
-<body>
 
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">泰國代購</div>
-    </div>
-  </div>
+<body class="thai-frontend tb-contact-page">
 
-  <div class="topbar-nav">
-    <a href="./index.html" class="topbar-link">商品頁</a>
-    <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-    <a href="./notice.html" class="topbar-link">購物須知</a>
-    <a href="./tracking.html" class="topbar-link">貨態狀況</a>
-    <a href="./shipping.html" class="topbar-link">運送須知</a>
-    <a href="./contact.html" class="topbar-link active">聯繫方式</a>
-     <a href="./shipping-711.html" class="topbar-link">賣貨便</a>
-    <a href="./news.html" class="topbar-link">最新活動</a>
-  </div>
-</div>
 
-<div class="contact-page">
+<!-- 共用品牌頁首 -->
+
+<div id="site-header"></div>
+
+
+<main class="contact-page">
+
+
+  <!-- ========================================
+       頁面標題
+       ======================================== -->
 
   <div class="contact-hero">
-    <div class="hero-badge">THAI BUY 聯繫資訊</div>
+
+    <div class="hero-badge">
+      THAI BUY 聯繫資訊
+    </div>
+
     <h2>聯繫方式</h2>
+
     <p>
-      有任何商品問題、訂單詢問、補款通知、延後領貨需求或其他協助，
-      都可以透過以下方式聯繫我們，請以官方帳號為準。
+      有任何商品問題、訂單詢問、補款通知、
+      延後領貨需求或其他協助，
+      都歡迎透過以下方式聯繫我們，請以官方帳號為準。
     </p>
+
   </div>
+
 
   <div class="contact-grid">
 
-    <div class="contact-card">
-      <div class="section-title">可直接點擊聯繫</div>
+
+    <!-- ========================================
+         官方聯繫管道
+         ======================================== -->
+
+    <section class="contact-card">
+
+      <div class="section-title">
+        官方聯繫管道
+      </div>
+
       <p class="section-desc">
-        請透過以下官方平台與我們聯絡，點擊按鈕即可直接前往。
+        請透過以下官方平台與我們聯絡，
+        點擊按鈕即可直接前往。
       </p>
+
 
       <div class="contact-list">
 
-        <div class="contact-item">
-          <div class="contact-left">
-            <div class="contact-icon">💬</div>
-            <div class="contact-info">
-              <p class="contact-name">Instagram</p>
-              <p class="contact-id"><b>IG ID：</b>thaibuyyy</p>
-            </div>
-          </div>
-          <a class="contact-link" href="https://www.instagram.com/thaibuyyy?igsh=Z3JraHA5NDcyYzBs&utm_source=qr" target="_blank" rel="noopener noreferrer">
-            前往 IG
-          </a>
-        </div>
+
+        <!-- Instagram -->
 
         <div class="contact-item">
-          <div class="contact-left">
-            <div class="contact-icon">💬</div>
-            <div class="contact-info">
-              <p class="contact-name">LINE</p>
-              <p class="contact-id"><b>LINE ID：</b>@373ujbuu</p>
-            </div>
-          </div>
-          <a class="contact-link" href="https://lin.ee/PiLP7NP" target="_blank" rel="noopener noreferrer">
-            前往 LINE
-          </a>
-        </div>
 
-        <div class="contact-item">
           <div class="contact-left">
-            <div class="contact-icon">💬</div>
-            <div class="contact-info">
-              <p class="contact-name">Threads</p>
-              <p class="contact-id"><b>Threads：</b>thaibuyyy</p>
-            </div>
-          </div>
-          <a class="contact-link" href="https://www.threads.com/@thaibuyyy?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">
-            前往 Threads
-          </a>
-        </div>
 
-                <div class="contact-item">
-          <div class="contact-left">
-            <div class="contact-icon">✉️</div>
+            <div class="contact-icon icon-instagram"
+                 aria-hidden="true">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8"
+                        fill="currentColor" stroke="none"/>
+
+              </svg>
+
+            </div>
+
             <div class="contact-info">
-              <p class="contact-name">Email 客服信箱</p>
-              <p class="contact-id">
-                <b>Email：</b>thaibuyyy@gmail.com
+
+              <p class="contact-name">
+                Instagram
               </p>
+
+              <p class="contact-id">
+                @thaibuyyy
+              </p>
+
             </div>
+
           </div>
-          <a class="contact-link" href="mailto:thaibuyyy@gmail.com">
-            寄送 Email
+
+          <a class="contact-link"
+             href="https://www.instagram.com/thaibuyyy?igsh=Z3JraHA5NDcyYzBs&amp;utm_source=qr"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            前往 IG <span>→</span>
+
           </a>
+
         </div>
 
+
+        <!-- LINE -->
+
+        <div class="contact-item">
+
+          <div class="contact-left">
+
+            <div class="contact-icon icon-line"
+                 aria-hidden="true">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                <path d="M21 11.5c0 4.4-4 7.5-9 7.5
+                         H10l-5 3 1-5
+                         c-2-1.3-3-3.1-3-5.5
+                         C3 7.1 7 4 12 4s9 3.1 9 7.5Z"/>
+
+                <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"
+                      stroke-width="2.8"/>
+
+              </svg>
+
+            </div>
+
+            <div class="contact-info">
+
+              <p class="contact-name">
+                LINE
+              </p>
+
+              <p class="contact-id">
+                @373ujbuu
+              </p>
+
+            </div>
+
+          </div>
+
+          <a class="contact-link"
+             href="https://lin.ee/PiLP7NP"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            前往 LINE <span>→</span>
+
+          </a>
+
+        </div>
+
+
+        <!-- Threads -->
+
+        <div class="contact-item">
+
+          <div class="contact-left">
+
+            <div class="contact-icon icon-threads"
+                 aria-hidden="true">
+
+              <span>@</span>
+
+            </div>
+
+            <div class="contact-info">
+
+              <p class="contact-name">
+                Threads
+              </p>
+
+              <p class="contact-id">
+                @thaibuyyy
+              </p>
+
+            </div>
+
+          </div>
+
+          <a class="contact-link"
+             href="https://www.threads.com/@thaibuyyy?igshid=NTc4MTIwNjQ2YQ=="
+             target="_blank"
+             rel="noopener noreferrer">
+
+            前往 Threads <span>→</span>
+
+          </a>
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="contact-item">
+
+          <div class="contact-left">
+
+            <div class="contact-icon icon-email"
+                 aria-hidden="true">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+
+                <path d="m3 7 9 6 9-6"/>
+
+              </svg>
+
+            </div>
+
+            <div class="contact-info">
+
+              <p class="contact-name">
+                Email 客服信箱
+              </p>
+
+              <p class="contact-id">
+                thaibuyyy@gmail.com
+              </p>
+
+            </div>
+
+          </div>
+
+          <a class="contact-link"
+             href="mailto:thaibuyyy@gmail.com">
+
+            寄送 Email <span>→</span>
+
+          </a>
+
+        </div>
+
+
       </div>
-    </div>
 
-    <div class="contact-card">
-      <div class="section-title">服務說明</div>
+    </section>
 
-     <div class="service-box">
-  <strong>回覆方式</strong><br>
-  訂單、付款、補款、到貨與取貨問題，
-  可透過官方社群私訊或客服信箱聯繫。
-</div>
+
+    <!-- ========================================
+         服務說明
+         ======================================== -->
+
+    <section class="contact-card service-card">
+
+      <div class="section-title">
+        服務說明
+      </div>
+
 
       <div class="service-box">
-        <strong>訊息提醒</strong><br>
-        若遇訊息較多、回覆稍慢，請耐心等候，我們會依序回覆，不會漏掉。
+
+        <h3>回覆方式</h3>
+
+        <p>
+          訂單、付款、補款、到貨與取貨問題，
+          皆可透過官方社群私訊或客服信箱聯繫。
+        </p>
+
       </div>
 
+
       <div class="service-box">
-        <strong>聯繫時建議附上</strong><br>
-        訂單姓名、商品名稱、匯款資訊、問題內容，能讓我們更快協助你處理。
+
+        <h3>訊息提醒</h3>
+
+        <p>
+          若遇訊息較多、回覆稍慢，請耐心等候，
+          我們會依序處理並回覆您的訊息。
+        </p>
+
       </div>
+
+
+      <div class="service-box">
+
+        <h3>聯繫時建議附上</h3>
+
+        <ul class="service-list">
+
+          <li>訂單編號</li>
+          <li>訂購人姓名</li>
+          <li>相關商品名稱</li>
+          <li>匯款資訊（如涉及付款問題）</li>
+          <li>問題說明或相關截圖</li>
+
+        </ul>
+
+        <p>
+          提供完整資訊，能讓我們更快確認您的訂單
+          並協助處理。
+        </p>
+
+      </div>
+
 
       <div class="service-note">
-        ⚠️ 若是訂單相關問題，建議一併提供訂單資訊或截圖，
-        這樣能更快確認並協助處理。
+
+        <span class="service-note-icon">♡</span>
+
+        <p>
+          若是訂單相關問題，建議一併提供訂單資訊或截圖。
+          請勿於公開留言區提供個人資料。
+        </p>
+
       </div>
-    </div>
+
+
+    </section>
+
 
   </div>
-</div>
 
-<footer class="site-footer">
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
+</main>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+<!-- 共用品牌頁尾 -->
 
-  <div class="footer-divider"></div>
+<div id="site-footer"></div>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
+<!-- 共用品牌版型 -->
 
-</footer>
+<script src="../js/frontend-layout.js"></script>
+
 
 </body>
+
 </html>

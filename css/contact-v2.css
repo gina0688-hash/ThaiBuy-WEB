@@ -1,0 +1,630 @@
+/* ========================================
+   ThaiBuy 聯繫方式 V2
+   ======================================== */
+
+body.thai-frontend.tb-contact-page{
+  margin:0;
+
+  background:var(--tb-cream);
+  color:var(--brand-text);
+}
+
+
+/* ========================================
+   頁面內容
+   ======================================== */
+
+.tb-contact-page .contact-page{
+  box-sizing:border-box;
+
+  width:100%;
+  max-width:1160px;
+
+  margin:0 auto;
+  padding:36px 32px 44px;
+}
+
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.tb-contact-page .contact-hero{
+  padding-bottom:26px;
+  margin-bottom:26px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-contact-page .hero-badge{
+  display:block;
+
+  color:var(--tb-terracotta);
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  margin-bottom:10px;
+}
+
+.tb-contact-page .contact-hero h2{
+  color:var(--tb-cocoa);
+
+  font-size:32px;
+  font-weight:700;
+  line-height:1.4;
+
+  margin:0 0 14px;
+}
+
+.tb-contact-page .contact-hero p{
+  color:var(--tb-muted);
+
+  font-size:15px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   左右雙欄
+   ======================================== */
+
+.tb-contact-page .contact-grid{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1.2fr)
+    minmax(0,0.9fr);
+
+  gap:24px;
+
+  align-items:stretch;
+}
+
+
+/* ========================================
+   主要卡片
+   ======================================== */
+
+.tb-contact-page .contact-card{
+  box-sizing:border-box;
+
+  min-width:0;
+
+  background:var(--brand-card);
+
+  border:1px solid var(--brand-border);
+  border-radius:12px;
+
+  padding:26px;
+
+  box-shadow:
+    0 3px 12px rgba(74,13,18,0.035);
+}
+
+
+/* ========================================
+   分類標題
+   ======================================== */
+
+.tb-contact-page .section-title{
+  display:block;
+
+  color:var(--tb-cocoa);
+
+  font-size:21px;
+  font-weight:700;
+  line-height:1.5;
+
+  padding-bottom:16px;
+  margin-bottom:18px;
+
+  border-bottom:1px solid var(--tb-line);
+}
+
+.tb-contact-page .section-desc{
+  color:var(--tb-muted);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0 0 20px;
+}
+
+
+/* ========================================
+   聯繫管道列表
+   ======================================== */
+
+.tb-contact-page .contact-list{
+  display:grid;
+
+  gap:14px;
+}
+
+.tb-contact-page .contact-item{
+  box-sizing:border-box;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:14px;
+
+  min-width:0;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:9px;
+
+  padding:16px;
+}
+
+
+/* ========================================
+   左側平台資訊
+   ======================================== */
+
+.tb-contact-page .contact-left{
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  min-width:0;
+
+  flex:1;
+}
+
+.tb-contact-page .contact-info{
+  flex:1;
+
+  min-width:0;
+}
+
+
+/* ========================================
+   平台圖示
+   ======================================== */
+
+.tb-contact-page .contact-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:46px;
+  height:46px;
+
+  flex-shrink:0;
+
+  border-radius:10px;
+
+  font-size:24px;
+  font-weight:600;
+}
+
+.tb-contact-page .contact-icon svg{
+  display:block;
+
+  width:24px;
+  height:24px;
+}
+
+
+/* Instagram */
+
+.tb-contact-page .icon-instagram{
+  background:#F2E2E4;
+  color:#A05A70;
+}
+
+
+/* LINE */
+
+.tb-contact-page .icon-line{
+  background:#E5EEE3;
+  color:#427653;
+}
+
+
+/* Threads */
+
+.tb-contact-page .icon-threads{
+  background:#EDE7E2;
+  color:#55463F;
+}
+
+.tb-contact-page .icon-threads span{
+  font-family:Arial,sans-serif;
+  font-size:27px;
+  line-height:1;
+}
+
+
+/* Email */
+
+.tb-contact-page .icon-email{
+  background:#F2E3D7;
+  color:var(--brand-orange);
+}
+
+
+/* ========================================
+   平台名稱及帳號
+   ======================================== */
+
+.tb-contact-page .contact-name{
+  color:var(--tb-cocoa);
+
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+
+  margin:0 0 5px;
+
+  overflow-wrap:anywhere;
+}
+
+.tb-contact-page .contact-id{
+  color:var(--tb-muted);
+
+  font-size:13px;
+  line-height:1.6;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   聯繫按鈕
+   ======================================== */
+
+.tb-contact-page .contact-link{
+  box-sizing:border-box;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  min-height:40px;
+  min-width:122px;
+
+  flex-shrink:0;
+
+  background:var(--brand-orange);
+
+  border:1px solid transparent;
+  border-radius:7px;
+
+  color:#fff;
+
+  padding:10px 14px;
+
+  font-size:13px;
+  font-weight:600;
+  line-height:1.5;
+
+  text-decoration:none;
+  white-space:nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tb-contact-page .contact-link span{
+  font-size:15px;
+}
+
+.tb-contact-page .contact-link:hover{
+  background:var(--brand-orange-dark);
+
+  color:#fff;
+
+  transform:translateY(-1px);
+}
+
+.tb-contact-page .contact-link:focus-visible{
+  outline:2px solid var(--tb-terracotta);
+  outline-offset:3px;
+}
+
+
+/* ========================================
+   服務說明
+   ======================================== */
+
+.tb-contact-page .service-card{
+  display:flex;
+  flex-direction:column;
+}
+
+.tb-contact-page .service-box{
+  box-sizing:border-box;
+
+  background:#F8EEE5;
+
+  border:1px solid var(--tb-line);
+  border-radius:8px;
+
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.tb-contact-page .service-box h3{
+  color:var(--brand-orange-dark);
+
+  font-size:15px;
+  font-weight:700;
+  line-height:1.6;
+
+  margin:0 0 8px;
+}
+
+.tb-contact-page .service-box p{
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.9;
+
+  margin:0;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   建議提供資訊
+   ======================================== */
+
+.tb-contact-page .service-list{
+  margin:8px 0 12px;
+
+  padding-left:20px;
+
+  list-style-type:disc;
+
+  color:var(--brand-text);
+
+  font-size:14px;
+  line-height:1.9;
+}
+
+.tb-contact-page .service-list li{
+  display:list-item;
+
+  padding-left:2px;
+  margin-bottom:3px;
+}
+
+.tb-contact-page .service-list li::marker{
+  color:var(--tb-terracotta);
+}
+
+
+/* ========================================
+   底部小提醒
+   ======================================== */
+
+.tb-contact-page .service-note{
+  display:flex;
+  align-items:flex-start;
+
+  gap:10px;
+
+  background:#F0E1D6;
+
+  border:1px solid var(--tb-line);
+  border-left:3px solid var(--tb-terracotta);
+  border-radius:8px;
+
+  color:var(--brand-orange-dark);
+
+  padding:14px;
+
+  margin-top:auto;
+}
+
+.tb-contact-page .service-note-icon{
+  flex-shrink:0;
+
+  font-family:var(--tb-serif);
+  font-size:25px;
+  line-height:1.2;
+}
+
+.tb-contact-page .service-note p{
+  margin:0;
+
+  color:var(--brand-orange-dark);
+
+  font-size:13px;
+  line-height:1.9;
+
+  overflow-wrap:anywhere;
+}
+
+
+/* ========================================
+   平板版
+   ======================================== */
+
+@media(max-width:900px){
+
+  .tb-contact-page .contact-grid{
+    grid-template-columns:minmax(0,1fr);
+
+    gap:20px;
+  }
+
+}
+
+
+/* ========================================
+   手機版 RWD
+   ======================================== */
+
+@media(max-width:768px){
+
+  /* 頁面內容 */
+
+  .tb-contact-page .contact-page{
+    padding:24px 14px 24px;
+  }
+
+
+  /* 頁面標題 */
+
+  .tb-contact-page .contact-hero{
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+
+  .tb-contact-page .contact-hero h2{
+    font-size:26px;
+  }
+
+  .tb-contact-page .contact-hero p{
+    font-size:14px;
+  }
+
+
+  /* 主要卡片 */
+
+  .tb-contact-page .contact-grid{
+    gap:18px;
+  }
+
+  .tb-contact-page .contact-card{
+    padding:20px 18px;
+
+    border-radius:10px;
+  }
+
+  .tb-contact-page .section-title{
+    font-size:18px;
+
+    padding-bottom:14px;
+    margin-bottom:14px;
+  }
+
+  .tb-contact-page .section-desc{
+    font-size:13px;
+
+    margin-bottom:16px;
+  }
+
+
+  /* 聯繫列表 */
+
+  .tb-contact-page .contact-list{
+    gap:12px;
+  }
+
+  .tb-contact-page .contact-item{
+    flex-wrap:wrap;
+
+    padding:14px;
+  }
+
+  .tb-contact-page .contact-left{
+    flex:1 1 100%;
+
+    gap:12px;
+  }
+
+  .tb-contact-page .contact-icon{
+    width:42px;
+    height:42px;
+  }
+
+  .tb-contact-page .contact-icon svg{
+    width:22px;
+    height:22px;
+  }
+
+  .tb-contact-page .contact-name{
+    font-size:15px;
+  }
+
+  .tb-contact-page .contact-id{
+    font-size:13px;
+  }
+
+
+  /* 手機版按鈕 */
+
+  .tb-contact-page .contact-link{
+    width:100%;
+
+    min-height:42px;
+
+    font-size:13px;
+  }
+
+
+  /* 服務說明 */
+
+  .tb-contact-page .service-box{
+    padding:14px;
+    margin-bottom:12px;
+  }
+
+  .tb-contact-page .service-box h3{
+    font-size:14px;
+  }
+
+  .tb-contact-page .service-box p,
+  .tb-contact-page .service-list{
+    font-size:13px;
+  }
+
+  .tb-contact-page .service-note{
+    padding:12px;
+  }
+
+}
+
+
+/* ========================================
+   小尺寸手機
+   ======================================== */
+
+@media(max-width:360px){
+
+  .tb-contact-page .contact-card{
+    padding:16px 14px;
+  }
+
+  .tb-contact-page .contact-item{
+    padding:12px;
+  }
+
+}
+
+
+/* ========================================
+   減少動畫設定
+   ======================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .tb-contact-page .contact-link{
+    transition:none;
+  }
+
+  .tb-contact-page .contact-link:hover{
+    transform:none;
+  }
+
+}
