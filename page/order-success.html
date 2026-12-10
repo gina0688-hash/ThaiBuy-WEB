@@ -1,174 +1,297 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>訂單完成</title>
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>訂單完成｜ThaiBuy</title>
+
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/order-success-v2.css">
+
 </head>
 
-<body style="margin:0;background:linear-gradient(180deg,#fffaf5 0%,#fff7ed 100%);">
+<body class="thai-frontend tb-success-page">
 
-  <div class="topbar">
-    <div class="topbar-left">
-      <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-      <div>
-        <div class="brand-title">THAI BUY</div>
-        <div class="brand-subtitle">泰國代購</div>
-      </div>
+
+  <!-- =================================
+       簡化版品牌頁首
+       ================================= -->
+
+  <header class="tb-success-header">
+
+    <div class="tb-announcement">
+      A little joy from Thailand.
+      <span>來自泰國的小小快樂</span>
     </div>
-  </div>
 
-  <div style="max-width:760px;margin:50px auto;padding:20px;">
-    <div style="background:rgba(255,255,255,0.96);border:1px solid rgba(255,145,77,0.14);border-radius:24px;padding:36px 24px;box-shadow:0 14px 36px rgba(0,0,0,0.08);text-align:center;">
+    <a href="./index.html"
+       class="tb-wordmark">
 
-      <div style="font-size:46px;margin-bottom:10px;">🎉</div>
-      <h1 style="margin:0 0 12px 0;font-size:30px;color:#1f2937;">訂單送出成功</h1>
+      <span class="tb-wordmark-top">
+        GOOD THINGS CLUB
+      </span>
 
-      <p style="font-size:15px;color:#6b7280;line-height:1.8;margin:0 0 22px 0;">
-        請先記下你的訂單編號，並依下方資訊完成匯款。
-      </p>
+      <span class="tb-wordmark-title">
+        Thai Buy.
+      </span>
 
-      <!-- 訂單編號 -->
-      <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:20px;padding:22px 18px;margin-bottom:20px;">
-        <div style="font-size:13px;color:#9a3412;font-weight:700;letter-spacing:1px;margin-bottom:10px;">
+      <svg class="tb-brand-line"
+           viewBox="0 0 200 10"
+           aria-hidden="true">
+
+        <path
+          d="M1 2 Q100 15 199 2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"/>
+
+      </svg>
+
+      <span class="tb-wordmark-subtitle">
+        泰國代購・日常選物
+      </span>
+
+    </a>
+
+  </header>
+
+
+  <!-- =================================
+       訂單完成內容
+       ================================= -->
+
+  <main class="tb-success-container">
+
+    <div class="tb-success-card">
+
+
+      <!-- 訂單成功 -->
+
+      <div class="tb-success-heading">
+
+        <div class="tb-success-icon">
+
+          <svg viewBox="0 0 64 64"
+               aria-hidden="true">
+
+            <circle
+              cx="32"
+              cy="32"
+              r="29"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"/>
+
+            <path
+              d="M19 32 L28 41 L45 23"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+          </svg>
+
+        </div>
+
+        <h1>訂單送出成功</h1>
+
+        <p>
+          請先記下你的訂單編號，並依下方資訊完成匯款。
+        </p>
+
+      </div>
+
+
+      <!-- =================================
+           訂單編號
+           ================================= -->
+
+      <section class="tb-success-order">
+
+        <div class="tb-success-kicker">
           ORDER NUMBER
         </div>
 
-        <div id="orderNumberBox"
-             style="margin:0 auto;padding:16px 18px;border-radius:14px;background:#ffffff;border:2px dashed #fb923c;font-size:30px;font-weight:800;color:#ea580c;letter-spacing:1px;">
-        </div>
+        <div id="orderNumberBox"></div>
 
-        <div style="margin-top:14px;">
-          <button onclick="copyOrderNumber()"
-                  style="padding:12px 20px;border:none;border-radius:12px;background:linear-gradient(135deg,#fb923c,#f97316);color:#fff;font-size:15px;font-weight:700;cursor:pointer;">
-            複製訂單編號
-          </button>
-        </div>
-      </div>
+        <button
+          type="button"
+          class="tb-success-copy"
+          onclick="copyOrderNumber()"
+        >
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
 
-      <!-- 應匯款金額 -->
-      <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;border-radius:20px;padding:24px 20px;margin-bottom:20px;">
-        <div style="font-size:14px;color:#9a3412;font-weight:700;letter-spacing:1px;margin-bottom:8px;">
+            <rect x="8" y="8"
+                  width="12" height="12"
+                  rx="2"/>
+
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+          </svg>
+
+          複製訂單編號
+
+        </button>
+
+      </section>
+
+
+      <!-- =================================
+           應匯款金額
+           ================================= -->
+
+      <section class="tb-success-amount">
+
+        <div class="tb-success-kicker">
           AMOUNT TO PAY
         </div>
 
-        <div style="font-size:15px;color:#7c2d12;margin-bottom:10px;">
+        <div class="tb-success-amount-label">
           應匯款金額
         </div>
 
-        <div id="amountBox"
-             style="font-size:38px;font-weight:900;color:#ea580c;line-height:1.2;">
+        <div id="amountBox">
           TWD $0
         </div>
-      </div>
 
-      <!-- 銀行資訊 -->
-      <div style="background:#fffaf5;border:1px solid #fed7aa;border-radius:20px;padding:24px 20px;margin-bottom:20px;text-align:left;">
-        <div style="font-size:18px;font-weight:800;color:#9a3412;margin-bottom:16px;">
-          匯款資訊
-        </div>
+      </section>
 
-        <div style="display:grid;gap:12px;">
-          <div style="background:#fff;border:1px solid #f3e8dc;border-radius:14px;padding:14px 16px;">
-            <div style="font-size:13px;color:#9ca3af;margin-bottom:4px;">銀行代碼</div>
-            <div style="font-size:20px;font-weight:800;color:#1f2937;">812</div>
+
+      <!-- =================================
+           銀行資訊
+           ================================= -->
+
+      <section class="tb-success-bank">
+
+        <h2>匯款資訊</h2>
+
+        <div class="tb-bank-fields">
+
+          <div class="tb-bank-field">
+
+            <div class="tb-bank-label">
+              銀行代碼
+            </div>
+
+            <div class="tb-bank-value">
+              812
+            </div>
+
           </div>
 
-          <div style="background:#fff;border:1px solid #f3e8dc;border-radius:14px;padding:14px 16px;">
-            <div style="font-size:13px;color:#9ca3af;margin-bottom:4px;">銀行帳號</div>
-            <div id="bankAccountBox" style="font-size:24px;font-weight:800;color:#1f2937;letter-spacing:1px;word-break:break-all;">
+          <div class="tb-bank-field">
+
+            <div class="tb-bank-label">
+              銀行帳號
+            </div>
+
+            <div id="bankAccountBox"
+                 class="tb-bank-value">
               28881023699634
             </div>
+
           </div>
+
         </div>
 
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button onclick="copyBankAccount()"
-                  style="padding:12px 18px;border:none;border-radius:12px;background:#fff7ed;color:#c2410c;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #fdba74;">
-            複製銀行帳號
-          </button>
-        </div>
-      </div>
+        <button
+          type="button"
+          class="tb-success-copy"
+          onclick="copyBankAccount()"
+        >
 
-      <!-- 提醒 -->
-      <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:18px;padding:18px 18px;text-align:left;">
-        <div style="font-size:17px;font-weight:800;color:#9a3412;margin-bottom:10px;">
-          匯款提醒
-        </div>
+          <svg viewBox="0 0 24 24"
+               aria-hidden="true">
 
-        <div style="font-size:14px;color:#7c2d12;line-height:1.9;">
-          1. 請依本頁顯示之應匯款金額完成匯款。<br>
-          2. 匯款後請保留轉帳明細。<br>
-          3. 匯款時請確認金額與帳號是否正確。<br>
-          4. 後續查詢訂單或聯繫客服時，請提供訂單編號。<br>
-          5. 若你填寫了匯款帳號末五碼，我們會依訂單資料協助對帳。
-        </div>
-      </div>
+            <rect x="8" y="8"
+                  width="12" height="12"
+                  rx="2"/>
 
-      <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+          </svg>
+
+          複製銀行帳號
+
+        </button>
+
+      </section>
+
+
+      <!-- =================================
+           匯款提醒
+           ================================= -->
+
+      <section class="tb-success-reminder">
+
+        <h2>匯款提醒</h2>
+
+        <ol>
+
+          <li>
+            請依本頁顯示之應匯款金額完成匯款。
+          </li>
+
+          <li>
+            匯款後請保留轉帳明細。
+          </li>
+
+          <li>
+            匯款時請確認金額與帳號是否正確。
+          </li>
+
+          <li>
+            後續查詢訂單或聯繫客服時，請提供訂單編號。
+          </li>
+
+          <li>
+            若你填寫了匯款帳號末五碼，我們會依訂單資料協助對帳。
+          </li>
+
+        </ol>
+
+      </section>
+
+
+      <!-- =================================
+           底部操作按鈕
+           ================================= -->
+
+      <div class="tb-success-actions">
+
         <a href="./index.html"
-           style="display:inline-block;padding:12px 20px;border-radius:12px;background:#eee;color:#333;text-decoration:none;font-size:15px;font-weight:700;">
+           class="tb-success-home">
           回首頁
         </a>
 
         <a href="./order-query.html"
-           style="display:inline-block;padding:12px 20px;border-radius:12px;background:#fff7ed;color:#c2410c;text-decoration:none;font-size:15px;font-weight:700;border:1px solid #fdba74;">
+           class="tb-success-query">
           前往訂單查詢
         </a>
+
       </div>
+
     </div>
-  </div>
 
-  <script>
-    const params = new URLSearchParams(window.location.search)
-    const orderNumber = params.get("orderNumber") || "查無訂單編號"
-    const amount = Number(params.get("amount") || 0)
+  </main>
 
-    document.getElementById("orderNumberBox").textContent = orderNumber
-    document.getElementById("amountBox").textContent = `TWD $${amount.toLocaleString()}`
 
-    function copyOrderNumber(){
-      navigator.clipboard.writeText(orderNumber)
-      alert("訂單編號已複製")
-    }
+  <!-- 共用新版 Footer -->
 
-    function copyBankAccount(){
-      const bankAccount = document.getElementById("bankAccountBox").textContent.trim()
-      navigator.clipboard.writeText(bankAccount)
-      alert("銀行帳號已複製")
-    }
-  </script>
-<footer class="site-footer">
+  <div id="site-footer"></div>
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
+  <script src="../js/frontend-layout.js"></script>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
+  <script src="../js/order-success.js"></script>
 
-  <div class="footer-divider"></div>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
-
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
-
-</footer>
 </body>
 </html>
