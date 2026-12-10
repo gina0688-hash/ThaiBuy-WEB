@@ -1,299 +1,461 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>結帳</title>
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/checkout.css">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>結帳｜ThaiBuy</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/checkout.css">
+  <link rel="stylesheet" href="../css/frontend.css">
+  <link rel="stylesheet" href="../css/checkout-v2.css">
 </head>
 
-<body>
+<body class="thai-frontend tb-checkout-page">
 
-<div class="topbar">
-  <div class="topbar-left">
-    <img src="../LOGO.png" class="brand-logo" alt="THAI BUY logo">
-    <div>
-      <div class="brand-title">THAI BUY</div>
-      <div class="brand-subtitle">泰國代購</div>
-    </div>
-  </div>
+<!-- 共用新版頁首 -->
+<div id="site-header"></div>
 
-  <div class="topbar-nav">
-    <a href="./index.html" class="topbar-link">商品頁</a>
-    <a href="./order-query.html" class="topbar-link">訂單查詢</a>
-    <a href="./notice.html" class="topbar-link">購物須知</a>
-    <a href="./tracking.html" class="topbar-link">貨態狀況</a>
-    <a href="./shipping.html" class="topbar-link">運送須知</a>
-    <a href="./contact.html" class="topbar-link">聯繫方式</a>
-     <a href="./shipping-711.html" class="topbar-link">賣貨便</a>
-    <a href="./news.html" class="topbar-link">最新活動</a>
-  </div>
-</div>
-
-<div class="checkout-page">
+<main class="checkout-page">
 
   <div class="checkout-header">
     <div class="checkout-header-text">
+
       <div class="checkout-kicker">CHECKOUT</div>
+
       <h1>填寫訂單</h1>
-      <p>請先填寫完整資料並送出訂單，本名/電話/信箱請務必填寫正確，送單成功後系統會顯示匯款資訊。</p>
+
+      <p>
+        請先填寫完整資料並送出訂單，本名/電話/信箱請務必填寫正確，送單成功後系統會顯示匯款資訊。
+      </p>
+
     </div>
   </div>
 
   <div class="checkout-layout">
 
-    <!-- 左側：表單 -->
+    <!-- =================================
+         左側表單
+         ================================= -->
+
     <div class="checkout-main">
 
+
+      <!-- 聯絡資料 -->
+
       <section class="checkout-card">
+
         <div class="card-title-row">
           <h2>聯絡資料</h2>
           <span class="card-badge">必填</span>
         </div>
 
         <div class="form-grid two-col">
+
           <div class="field full">
             <label for="name">本名</label>
-            <input id="name" placeholder="請填寫真實姓名">
+            <input id="name"
+                   placeholder="請填寫真實姓名">
           </div>
 
           <div class="field">
             <label for="phone">電話</label>
-            <input id="phone" placeholder="請填寫電話">
+            <input id="phone"
+                   inputmode="tel"
+                   placeholder="請填寫電話">
           </div>
 
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" placeholder="請填寫正確 Email">
-            <small>務必填寫正確，以免後續查無訂單</small>
+
+            <input id="email"
+                   inputmode="email"
+                   placeholder="請填寫正確 Email">
+
+            <small>
+              務必填寫正確，以免後續查無訂單
+            </small>
           </div>
 
           <div class="field full">
-            <label for="communityName">社群名字（若有加入社群）</label>
-            <input id="communityName" placeholder="例如：IG 名稱 / 社群暱稱">
+            <label for="communityName">
+              社群名字（若有加入社群）
+            </label>
+
+            <input id="communityName"
+                   placeholder="例如：IG 名稱 / 社群暱稱">
           </div>
+
         </div>
+
       </section>
 
 
-      <!-- 活動登記 -->
-<section
-  id="eventRegistrationSection"
-  class="checkout-card"
-  style="display:none;"
->
-  <div class="card-title-row">
-    <h2>🎫 活動登記</h2>
-    <span class="card-badge soft">自由參加</span>
-  </div>
+      <!-- =================================
+           活動登記
+           ================================= -->
 
-  <div class="hint-box">
-    若您選購的是參加活動的商品規格，請勾選對應商品並填寫登記資料。
-    請確認所選購的商品規格與登記意願一致。
-  </div>
+      <section
+        id="eventRegistrationSection"
+        class="checkout-card"
+        style="display:none;"
+      >
 
-  <div id="eventRegistrationList"></div>
-</section>
+        <div class="card-title-row">
+          <h2>🎫 活動登記</h2>
+          <span class="card-badge soft">自由參加</span>
+        </div>
+
+        <div class="hint-box">
+          若您選購的是參加活動的商品規格，請勾選對應商品並填寫登記資料。
+          請確認所選購的商品規格與登記意願一致。
+        </div>
+
+        <div id="eventRegistrationList"></div>
+
+      </section>
+
+
+      <!-- =================================
+           付款資料
+           ================================= -->
 
       <section class="checkout-card">
+
         <div class="card-title-row">
           <h2>付款資料</h2>
           <span class="card-badge soft">送單後匯款</span>
         </div>
 
         <div class="form-grid two-col">
+
           <div class="field">
             <label for="bankLast5">匯款帳號末五碼</label>
-            <input id="bankLast5" placeholder="請填寫末五碼">
+
+            <input id="bankLast5"
+                   inputmode="numeric"
+                   placeholder="請填寫末五碼">
           </div>
 
           <div class="field">
-            <label for="expectedRemitTime">預計匯款時間</label>
-            <input type="datetime-local" id="expectedRemitTime">
+            <label for="expectedRemitTime">
+              預計匯款時間
+            </label>
+
+            <input type="datetime-local"
+                   id="expectedRemitTime">
           </div>
+
         </div>
 
         <div class="hint-box">
           送出訂單後，系統會顯示匯款帳號與付款提醒，請再依成功頁資訊完成匯款。
         </div>
+
       </section>
 
+
+      <!-- =================================
+           聯繫方式
+           ================================= -->
+
       <section class="checkout-card">
+
         <div class="card-title-row">
           <h2>聯繫方式</h2>
         </div>
 
         <div class="form-grid two-col">
+
           <div class="field">
-            <label for="contactMethod">聯繫平台</label>
+
+            <label for="contactMethod">
+              聯繫平台
+            </label>
+
             <select id="contactMethod">
               <option value="">請選擇聯繫方式</option>
               <option value="IG">IG</option>
               <option value="THREADS">THREADS</option>
               <option value="LINE">LINE</option>
             </select>
+
           </div>
 
           <div class="field">
-            <label for="contactAccount">聯繫帳號</label>
-            <input id="contactAccount" placeholder="請填寫你的帳號">
+
+            <label for="contactAccount">
+              聯繫帳號
+            </label>
+
+            <input id="contactAccount"
+                   placeholder="請填寫你的帳號">
+
           </div>
+
         </div>
+
       </section>
 
+
+      <!-- =================================
+           運送方式
+           ================================= -->
+
       <section class="checkout-card">
+
         <div class="card-title-row">
           <h2>運送方式</h2>
         </div>
 
         <div class="form-grid two-col">
+
           <div class="field full">
-            <label for="shippingMethod">配送方式</label>
-            <select id="shippingMethod" onchange="refreshCheckout()">
+
+            <label for="shippingMethod">
+              配送方式
+            </label>
+
+            <select id="shippingMethod"
+                    onchange="refreshCheckout()">
+
               <option value="">請選擇運送方式</option>
               <option value="交貨便">交貨便</option>
               <option value="賣貨便">賣貨便</option>
+
             </select>
+
           </div>
+
         </div>
 
-        <div id="shippingNotice" class="info-box"></div>
+        <div id="shippingNotice"
+             class="info-box"></div>
 
-<div id="c2cFeeModeWrap" class="sub-card" style="display:none;">
-  <h3>交貨便運費設定</h3>
-  <div class="c2c-fee-mode-list">
 
-    <label class="c2c-fee-option">
-      <input
-        type="radio"
-        name="c2cFeeMode"
-        value="split"
-        checked
-        onchange="refreshCheckout()"
-      >
-      <div class="c2c-fee-option-text">
-        <div class="c2c-fee-option-title">超過 5000 元時，分段累加運費</div>
-        <div class="c2c-fee-option-desc">
-          例如訂單金額較高時，會依拆成多筆交貨便的方式累加運費。
+        <!-- 交貨便運費設定 -->
+
+        <div id="c2cFeeModeWrap"
+             class="sub-card"
+             style="display:none;">
+
+          <h3>交貨便運費設定</h3>
+
+          <div class="c2c-fee-mode-list">
+
+            <label class="c2c-fee-option">
+
+              <input
+                type="radio"
+                name="c2cFeeMode"
+                value="split"
+                checked
+                onchange="refreshCheckout()"
+              >
+
+              <div class="c2c-fee-option-text">
+
+                <div class="c2c-fee-option-title">
+                  超過 5000 元時，分段累加運費
+                </div>
+
+                <div class="c2c-fee-option-desc">
+                  例如訂單金額較高時，會依拆成多筆交貨便的方式累加運費。
+                </div>
+
+              </div>
+
+            </label>
+
+
+            <label class="c2c-fee-option">
+
+              <input
+                type="radio"
+                name="c2cFeeMode"
+                value="cap100"
+                onchange="refreshCheckout()"
+              >
+
+              <div class="c2c-fee-option-text">
+
+                <div class="c2c-fee-option-title">
+                  不論金額多少，最多只收 100 元
+                </div>
+
+                <div class="c2c-fee-option-desc">
+                  適合想直接固定運費計算的情況，不再依超過 5000 元拆單累加。
+                </div>
+
+              </div>
+
+            </label>
+
+          </div>
+
         </div>
-      </div>
-    </label>
 
-    <label class="c2c-fee-option">
-      <input
-        type="radio"
-        name="c2cFeeMode"
-        value="cap100"
-        onchange="refreshCheckout()"
-      >
-      <div class="c2c-fee-option-text">
-        <div class="c2c-fee-option-title">不論金額多少，最多只收 100 元</div>
-        <div class="c2c-fee-option-desc">
-          適合想直接固定運費計算的情況，不再依超過 5000 元拆單累加。
-        </div>
-      </div>
-    </label>
 
-  </div>
-</div>
+        <!-- 交貨便收件資訊 -->
 
-<div id="c2cFields" class="sub-card" style="display:none;">
+        <div id="c2cFields"
+             class="sub-card"
+             style="display:none;">
+
           <h3>交貨便收件資訊</h3>
 
           <div class="form-grid two-col">
+
             <div class="field">
-              <label for="receiverName">收件本名</label>
-              <input id="receiverName" placeholder="請填寫收件本名">
+
+              <label for="receiverName">
+                收件本名
+              </label>
+
+              <input id="receiverName"
+                     placeholder="請填寫收件本名">
+
             </div>
 
             <div class="field">
-              <label for="receiverPhone">收件電話</label>
-              <input id="receiverPhone" placeholder="請填寫收件電話">
+
+              <label for="receiverPhone">
+                收件電話
+              </label>
+
+              <input id="receiverPhone"
+                     inputmode="tel"
+                     placeholder="請填寫收件電話">
+
             </div>
 
             <div class="field">
-              <label for="storeName">7-11 門市</label>
-              <input id="storeName" placeholder="請填寫門市名稱">
+
+              <label for="storeName">
+                7-11 門市
+              </label>
+
+              <input id="storeName"
+                     placeholder="請填寫門市名稱">
+
             </div>
 
             <div class="field">
-              <label for="storeCode">7-11 店號</label>
-              <input id="storeCode" placeholder="請填寫店號">
+
+              <label for="storeCode">
+                7-11 店號
+              </label>
+
+              <input id="storeCode"
+                     inputmode="numeric"
+                     placeholder="請填寫店號">
+
             </div>
+
           </div>
+
         </div>
+
       </section>
 
     </div>
 
-    <!-- 右側：訂單摘要 -->
+
+    <!-- =================================
+         右側訂單摘要
+         ================================= -->
+
     <aside class="checkout-side">
+
       <section class="checkout-card summary-card">
+
         <div class="card-title-row">
+
           <h2>訂單摘要</h2>
-          <span class="card-badge accent">確認後送出</span>
+
+          <span class="card-badge accent">
+            確認後送出
+          </span>
+
         </div>
 
-        <div id="orderSummary" class="summary-list"></div>
 
-        <div id="checkoutNotice" class="warning-box"></div>
+        <div id="orderSummary"
+             class="summary-list"></div>
+
+
+        <div id="checkoutNotice"
+             class="warning-box"></div>
+
+
+        <!-- 付款資訊 -->
 
         <div class="total-box">
-  <div class="total-title">付款資訊</div>
-  <div id="total"></div>
-</div>
 
-<div class="agreement-box">
-  <label class="agreement-label">
-    <input type="checkbox" id="agreeNotice">
-    <span>我已閱讀並同意所有 ThaiBuy 代購下單規則、購物須知與運送相關說明</span>
-  </label>
-</div>
+          <div class="total-title">
+            付款資訊
+          </div>
 
-<button id="submitOrderBtn" class="checkout-submit" onclick="submitOrder()">送出訂單</button>
+          <div id="total"></div>
+
+        </div>
+
+
+        <!-- 同意購物須知 -->
+
+        <div class="agreement-box">
+
+          <label class="agreement-label">
+
+            <input type="checkbox"
+                   id="agreeNotice">
+
+            <span>
+              我已閱讀並同意所有 ThaiBuy 代購下單規則、購物須知與運送相關說明
+            </span>
+
+          </label>
+
+        </div>
+
+
+        <!-- 送出訂單 -->
+
+        <button id="submitOrderBtn"
+                class="checkout-submit"
+                onclick="submitOrder()">
+
+          送出訂單
+
+        </button>
+
         <div class="submit-note">
           送單成功後會顯示訂單編號與匯款資訊
         </div>
+
       </section>
+
     </aside>
 
   </div>
 
-<footer class="site-footer">
+</main>
 
-  <div class="footer-brand">THAI BUY</div>
-  <div class="footer-subtitle">泰國代購 ♡</div>
 
-  <div class="footer-links">
-    <a href="./notice.html">購物須知</a>
-    <span>｜</span>
-    <a href="./shipping.html">運送須知</a>
-    <span>｜</span>
-    <a href="./contact.html">聯繫方式</a>
-  </div>
+<!-- 共用新版頁尾 -->
+<div id="site-footer"></div>
 
-  <div class="footer-email">
-    客服信箱：
-    <a href="mailto:thaibuyyy@gmail.com">
-      thaibuyyy@gmail.com
-    </a>
-  </div>
 
-  <div class="footer-divider"></div>
+<!-- 共用品牌版型 -->
+<script src="../js/frontend-layout.js"></script>
 
-  <div class="footer-company">
-    泰百企業社｜統一編號：61423049
-  </div>
 
-  <div class="footer-copyright">
-    © ThaiBuy 版權所有
-  </div>
-
-</footer>
-</div>
-
+<!-- 保留原本結帳程式 -->
 <script type="module" src="../js/checkout.js"></script>
+
 
 </body>
 </html>
