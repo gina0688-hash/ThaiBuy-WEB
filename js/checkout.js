@@ -83,13 +83,54 @@ if(shippingMethod === "交貨便"){
   • 目前運費模式：<b>${feeMode === "cap100" ? "最高只收 100 元" : "超過 5000 元分段累加"}</b><br>
   • 選擇此方式者，須在下單時填寫完整運送資訊。
 `
-  }else if(shippingMethod === "賣貨便"){
+}else if(shippingMethod === "賣貨便"){
+
+    const riskAgreed =
+      document.getElementById("agreeShippingRisk")?.checked || false
+
     notice.innerHTML = `
       <b>📦 賣貨便</b><br>
-      • 無保險之配送項目，<b>本次訂單總金額不先加運費</b>。<br>
-      • 商品抵達超商後，若無二補，將支付最低商品價格 20 + 運費 38 元。<br>
-      • 其中 20 元會內退於包裹，<b>請勿自行先扣除</b>。<br>
-      • 選擇此方式若貨品遺失，無法賠償。
+
+      • 無商品全額保障之配送方式，
+        <b>本次訂單總金額不先加運費</b>。<br>
+
+      • 商品抵達超商後，若無二補，
+        將支付最低商品價格 20 + 運費 38 元。<br>
+
+      • 其中 20 元會內退於包裹，
+        <b>請勿自行先扣除</b>。
+
+      <div class="shipping-risk-box">
+
+        <div class="shipping-risk-title">
+          ⚠️ 包裹遺失風險
+        </div>
+
+        <p>
+          若包裹於物流配送過程中遺失，
+          <strong>
+            已另外支付的商品款項無法獲得賣貨便平台理賠。
+          </strong>
+          若無法接受此風險，請選擇交貨便。
+          下單前務必審慎選擇。
+        </p>
+
+        <label class="shipping-risk-agreement">
+
+          <input
+            type="checkbox"
+            id="agreeShippingRisk"
+            ${riskAgreed ? "checked" : ""}
+          >
+
+          <span>
+            我已了解上述配送風險及理賠限制，
+            並確認選擇賣貨便。
+          </span>
+
+        </label>
+
+      </div>
     `
   }else{
     notice.innerHTML = ""
@@ -611,15 +652,43 @@ window.submitOrder = async function(){
     return
   }
 
-  if(!shippingMethod){
-    alert("請選擇運送方式")
+if(!shippingMethod){
+  alert("請選擇運送方式")
+  return
+}
+
+// 賣貨便配送風險確認
+if(shippingMethod === "賣貨便"){
+
+  const riskCheckbox =
+    document.getElementById("agreeShippingRisk")
+
+  if(!riskCheckbox?.checked){
+
+    alert(
+      "請先閱讀並勾選賣貨便配送風險確認，" +
+      "若無法接受此風險，請改選交貨便。"
+    )
+
+    riskCheckbox?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    })
+
+    riskCheckbox?.focus({
+      preventScroll: true
+    })
+
     return
+
   }
 
-  if(!agreeNotice){
-    alert("請先勾選同意 ThaiBuy 代購下單規則")
-    return
-  }
+}
+
+if(!agreeNotice){
+  alert("請先勾選同意 ThaiBuy 代購下單規則")
+  return
+}
 
   if(shippingMethod === "交貨便"){
     if(!receiverName){

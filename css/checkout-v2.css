@@ -799,3 +799,75 @@ body.thai-frontend.tb-checkout-page{
   }
 
 }
+
+/* ========================================
+   賣貨便配送風險提醒
+   ======================================== */
+
+.tb-checkout-page .shipping-risk-box{
+  margin-top:12px;
+  padding:12px;
+
+  background:#fff3f1;
+  border:1px solid #e4b6af;
+  border-left:3px solid #b65c52;
+  border-radius:7px;
+
+  color:#a33f36;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.tb-checkout-page .shipping-risk-title{
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.tb-checkout-page .shipping-risk-box p{
+  margin:0;
+  color:#a33f36;
+}
+
+.tb-checkout-page .shipping-risk-box strong{
+  color:#a33f36;
+  font-weight:800;
+}
+
+
+/* 風險確認勾選框 */
+
+.tb-checkout-page .shipping-risk-agreement{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+
+  margin:10px 0 0;
+  padding-top:10px;
+
+  border-top:1px dashed #dbb2ac;
+
+  color:#a33f36;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.7;
+
+  cursor:pointer;
+}
+
+.tb-checkout-page .shipping-risk-agreement input[type="checkbox"]{
+  flex:0 0 16px;
+
+  width:16px;
+  height:16px;
+
+  margin:3px 0 0;
+  padding:0;
+
+  accent-color:#b65c52;
+  cursor:pointer;
+}
+
+.tb-checkout-page .shipping-risk-agreement span{
+  flex:1;
+}
