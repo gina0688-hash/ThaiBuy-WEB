@@ -1088,15 +1088,10 @@ body.thai-frontend.tb-shipping-page{
   box-sizing:border-box;
 }
 
-.tb-shipping-page .method-box > details,
+.tb-shipping-page .method-box > details{
+  margin-top:20px;
+}
+
 .tb-shipping-page .method-box > .method-links{
-  margin-top:auto;
-}
-
-.tb-shipping-page .method-box > ul{
-  margin-bottom:16px;
-}
-
-.tb-shipping-page .method-box > .shipping-price-box{
-  margin-bottom:16px;
+  margin-top:16px;
 }
