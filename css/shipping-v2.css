@@ -1024,46 +1024,79 @@ body.thai-frontend.tb-shipping-page{
 }
 
 /* ========================================
-   賣貨便包裹遺失風險警示
+   賣貨便配送風險 - 橫向提醒
    ======================================== */
 
 .tb-shipping-page .shipping-loss-warning{
-  margin:16px 0;
-  padding:16px;
+  box-sizing:border-box;
+  width:100%;
+
+  margin:18px 0 0;
+  padding:14px 18px;
 
   background:#fff3f1;
   border:1px solid #e4b6af;
-  border-left:4px solid #b65c52;
+  border-left:3px solid #b65c52;
   border-radius:8px;
 
   color:#79504a;
-  font-size:14px;
-  line-height:1.9;
+  font-size:13px;
+  line-height:1.8;
 }
 
 .tb-shipping-page .shipping-loss-warning h5{
-  margin:0 0 10px;
-
+  margin:0 0 8px;
   color:#a33f36;
-  font-size:16px;
-  font-weight:800;
+  font-size:15px;
+  font-weight:700;
 }
 
 .tb-shipping-page .shipping-loss-warning p{
-  margin:8px 0;
+  margin:6px 0;
 }
 
 .tb-shipping-page .shipping-loss-warning strong{
   color:#a33f36;
-  font-weight:800;
+  font-weight:700;
 }
 
 .tb-shipping-page .shipping-loss-important{
-  margin-top:12px;
-  padding-top:12px;
-
-  border-top:1px dashed #dbb2ac;
-
   color:#a33f36;
-  font-weight:700;
+  font-weight:600;
+  border:none;
+  padding:0;
+}
+
+@media(max-width:768px){
+
+  .tb-shipping-page .shipping-loss-warning{
+    padding:12px;
+  }
+
+}
+
+/* 配送方式卡片等高 */
+
+.tb-shipping-page .shipping-methods{
+  align-items:stretch;
+}
+
+.tb-shipping-page .method-box{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  box-sizing:border-box;
+}
+
+.tb-shipping-page .method-box > details,
+.tb-shipping-page .method-box > .method-links{
+  margin-top:auto;
+}
+
+.tb-shipping-page .method-box > ul{
+  margin-bottom:16px;
+}
+
+.tb-shipping-page .method-box > .shipping-price-box{
+  margin-bottom:16px;
 }
