@@ -1022,3 +1022,48 @@ body.thai-frontend.tb-shipping-page{
   }
 
 }
+
+/* ========================================
+   賣貨便包裹遺失風險警示
+   ======================================== */
+
+.tb-shipping-page .shipping-loss-warning{
+  margin:16px 0;
+  padding:16px;
+
+  background:#fff3f1;
+  border:1px solid #e4b6af;
+  border-left:4px solid #b65c52;
+  border-radius:8px;
+
+  color:#79504a;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.tb-shipping-page .shipping-loss-warning h5{
+  margin:0 0 10px;
+
+  color:#a33f36;
+  font-size:16px;
+  font-weight:800;
+}
+
+.tb-shipping-page .shipping-loss-warning p{
+  margin:8px 0;
+}
+
+.tb-shipping-page .shipping-loss-warning strong{
+  color:#a33f36;
+  font-weight:800;
+}
+
+.tb-shipping-page .shipping-loss-important{
+  margin-top:12px;
+  padding-top:12px;
+
+  border-top:1px dashed #dbb2ac;
+
+  color:#a33f36;
+  font-weight:700;
+}
