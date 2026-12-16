@@ -90,6 +90,66 @@ function getStoragePathFromPublicUrl(url){
   return decodeURIComponent(str.slice(index + marker.length))
 }
 
+// ========================================
+// 清理不再使用的 Storage 圖片
+// ========================================
+
+async function cleanupUnusedImages(imageUrls){
+
+  const urls = [...new Set(imageUrls.filter(Boolean))]
+  const failed = []
+  console.log("待清理 Storage 圖片數量：", urls.length)
+
+  for(const url of urls){
+
+    try{
+
+      const path = getStoragePathFromPublicUrl(url)
+
+      if(!path){
+  console.warn("無法取得 Storage 路徑：", url)
+  continue
+}
+
+      // 確認是否仍有商品使用這張圖片
+      const { data, error: checkError } = await supabase
+        .from("product_images")
+        .select("id")
+        .eq("image_url", url)
+        .limit(1)
+
+      if(checkError){
+        throw checkError
+      }
+
+      // 仍有其他商品使用，不刪除
+   if(data && data.length > 0){
+  console.log("圖片仍被其他商品使用，保留：", path)
+  continue
+}
+
+      // 確認沒有使用後，刪除 Storage 檔案
+      const { error: storageError } = await supabase.storage
+        .from("product-images")
+        .remove([path])
+
+      if(storageError){
+        throw storageError
+      }
+
+      console.log("已清理 Storage 圖片：", path)
+
+    }catch(error){
+
+      console.warn("Storage 圖片清理失敗：", url, error)
+      failed.push(url)
+
+    }
+  }
+
+  return failed
+}
+
 function setFormMode(isEdit){
   const title = document.getElementById("formTitle")
   const submitBtn = document.getElementById("submitBtn")
@@ -656,20 +716,33 @@ for(let index = 0; index < productImages.length; index++){
   img.image_label = imageData.image_label
 }
 
-// 3. 最後才刪除使用者移除的舊圖片紀錄
+// 3. 刪除圖片紀錄及清理 Storage
 if(deletedImageIds.length > 0){
 
-  const { error } = await supabase
+  const { data: deletedImages, error } = await supabase
     .from("product_images")
     .delete()
     .eq("product_id", productId)
     .in("id", [...new Set(deletedImageIds)])
+    .select("image_url")
 
   if(error){
     throw new Error("刪除圖片失敗：" + error.message)
   }
 
   deletedImageIds = []
+
+  // 清理已移除且不再使用的圖片
+  const deletedUrls = (deletedImages || [])
+    .map(img => img.image_url)
+
+  const failed = await cleanupUnusedImages(deletedUrls)
+
+  if(failed.length > 0){
+    alert(
+      `圖片紀錄已更新，但有 ${failed.length} 張 Storage 圖片未能清理。`
+    )
+  }
 }
 
 renderImages()
@@ -972,25 +1045,71 @@ variants = vData.map(v => ({
 }
 
 
-// ⭐ 刪除
+// ⭐ 刪除商品及清理 Storage
 window.deleteProduct = async function(id){
 
   if(isSavingProduct || isLoadingProductImages) return
 
   if(!confirm("確定刪除？")) return
 
-  const { error } = await supabase
-    .from("products")
-    .delete()
-    .eq("id", id)
+  isSavingProduct = true
 
-  if(error){
+  try{
+
+    // 1. 先取得商品原有圖片
+    const { data: images, error: imageError } = await supabase
+      .from("product_images")
+      .select("image_url")
+      .eq("product_id", id)
+
+    if(imageError){
+      throw new Error("讀取商品圖片失敗：" + imageError.message)
+    }
+
+    // 2. 刪除商品
+    const { data: deletedProduct, error } = await supabase
+      .from("products")
+      .delete()
+      .eq("id", id)
+      .select("id")
+      .single()
+
+    if(error || !deletedProduct){
+      throw new Error(
+        "刪除商品失敗：" + (error?.message || "商品未刪除")
+      )
+    }
+
+    // 3. 清理不再使用的 Storage 圖片
+    const imageUrls = (images || [])
+      .map(img => img.image_url)
+
+    const failed = await cleanupUnusedImages(imageUrls)
+
+    // 4. 如果正在編輯這個商品，重置表單
+    if(editingId === id){
+      resetForm()
+    }
+
+    if(failed.length > 0){
+      alert(
+        `商品已刪除，但有 ${failed.length} 張 Storage 圖片未能清理。`
+      )
+    }
+
+    // 5. 重新載入商品列表
+    await loadProducts()
+
+  }catch(error){
+
     console.error("deleteProduct error:", error)
-    alert("刪除失敗")
-    return
-  }
+    alert(error.message)
 
-  loadProducts()
+  }finally{
+
+    isSavingProduct = false
+
+  }
 }
 
 // ⭐ 重置
