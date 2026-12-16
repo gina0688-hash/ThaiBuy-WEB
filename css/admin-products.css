@@ -78,3 +78,77 @@
   background:#fffcf9;
   border-top:1px solid #dfcbb9;
 }
+
+/* ========================================
+   商品圖片管理
+   ======================================== */
+
+.products-v2 .image-toolbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.products-v2 .image-upload-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 14px;
+  background:#a96e4d;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+  margin:0;
+}
+
+.products-v2 #images[hidden]{
+  display:none;
+}
+
+.products-v2 #preview > div{
+  width:140px;
+  padding:9px;
+  background:#fffcf9;
+  position:relative;
+}
+
+.products-v2 #preview img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.products-v2 .image-card-status{
+  font-size:11px;
+  color:#796b63;
+  margin-bottom:5px;
+}
+
+.products-v2 .image-card-cover{
+  border-color:#a96e4d !important;
+  background:#fff5e9 !important;
+}
+
+.products-v2 .image-card-cover .image-card-status{
+  color:#a96e4d;
+  font-weight:700;
+}
+
+.products-v2 .image-card-actions{
+  display:flex;
+  justify-content:center;
+  gap:4px;
+  margin-top:6px;
+}
+
+.products-v2 .image-card-actions button{
+  padding:4px 7px;
+  min-height:26px;
+}
+
+.products-v2 .image-label-input{
+  width:100%;
+  text-align:center;
+}

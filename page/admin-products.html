@@ -384,28 +384,51 @@
              6. 商品圖片
              ================================ -->
 
-        <section class="form-section">
+<section class="form-section">
 
-          <div class="form-section-title">商品圖片</div>
+  <div class="form-section-title">商品圖片</div>
 
-          <div class="field">
+  <div class="field">
 
-            <label>商品圖片</label>
+    <div class="image-toolbar">
 
-            <input
-              type="file"
-              id="images"
-              multiple
-              onchange="previewImages()"
-            >
+      <label for="images" class="image-upload-btn">
+        ＋ 新增圖片
+      </label>
 
-          </div>
+      <input
+        type="file"
+        id="images"
+        accept="image/*"
+        multiple
+        onchange="previewImages()"
+        hidden
+      >
 
-          <!-- 圖片預覽及命名 -->
+      <button
+        type="button"
+        class="btn-danger"
+        onclick="clearAllImages()"
+      >
+        清空全部圖片
+      </button>
 
-          <div id="preview" class="preview-grid"></div>
+      <span id="imageCount" class="small-muted">
+        共 0 張圖片
+      </span>
 
-        </section>
+    </div>
+
+    <div class="helper-text">
+      可一次選取多張圖片，亦可分批追加。
+      第一張圖片為商品列表封面，圖片變更於儲存後生效。
+    </div>
+
+  </div>
+
+  <div id="preview" class="preview-grid"></div>
+
+</section>
 
 
         <!-- ================================

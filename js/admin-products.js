@@ -15,6 +15,9 @@ let variants = []
 let editingId = null
 let expandedProducts = new Set()
 let isSavingProduct = false
+let productImages = []
+let deletedImageIds = []
+let isLoadingProductImages = false
 
 const sizeOrder = {
   "XXS Size": 1,
@@ -136,8 +139,10 @@ function keepProductFormOpen(){
 }
 
 window.cancelEdit = function(){
-  resetForm()
 
+  if(isSavingProduct || isLoadingProductImages) return
+
+  resetForm()
 }
 window.toggleProductForm = toggleProductForm
 window.toggleDepositFields = function(){
@@ -399,8 +404,8 @@ if(preorder_type === "limited" && deposit_required && (isNaN(deposit_amount) || 
 // ⭐ 儲存商品（含圖片）
 window.saveProduct = async function(){
 
-  if(isSavingProduct) return
-  if(!validateProductForm()) return
+if(isSavingProduct || isLoadingProductImages) return
+if(!validateProductForm()) return
 
   isSavingProduct = true
 
@@ -582,99 +587,94 @@ const shipping_method = document.getElementById("shipping_method").value.trim()
 
   // ⭐⭐⭐ 圖片上傳（修正後）
 
- const files = document.getElementById("images")?.files || []
-const imageLabelInputs = [...document.querySelectorAll(".image-label-input")]
+// ========================================
+// 圖片同步：新增、更新、刪除
+// ========================================
 
-// 先抓目前 DB 裡原本的圖片
-const { data: existingImages, error: existingImagesError } = await supabase
-  .from("product_images")
-  .select("*")
-  .eq("product_id", productId)
-  .order("sort_order")
+// 1. 先上傳所有新圖片
+for(const img of productImages){
 
-if(existingImagesError){
-  console.error("read existing images error:", existingImagesError)
-  alert("讀取原圖片資料失敗")
-  return
+  if(!img.dbId && img.file && !img.image_url){
+
+    img.image_url = await uploadSingleImage(img.file)
+
+  }
 }
 
-// 情況 A：有重新選新圖片 → 刪掉舊圖，重建圖片資料
-// 情況 A：有重新選新圖片 → 刪掉舊圖，重建圖片資料
-if(files.length > 0){
+// 2. 新增或更新圖片資料
+for(let index = 0; index < productImages.length; index++){
 
-  // ⭐ 先刪 Storage 裡的舊圖片檔案
-  const oldPaths = (existingImages || [])
-    .map(img => getStoragePathFromPublicUrl(img.image_url))
-    .filter(Boolean)
+  const img = productImages[index]
 
-  if(oldPaths.length > 0){
-    const { error: storageDeleteError } = await supabase.storage
-      .from("product-images")
-      .remove(oldPaths)
+  const imageData = {
+    product_id: productId,
+    image_url: img.image_url,
+    sort_order: index,
+    image_label:
+      img.image_label?.trim() ||
+      `圖${numberToChinese(index + 1)}`
+  }
 
-    if(storageDeleteError){
-      console.error("delete old storage images error:", storageDeleteError)
-      alert("刪除 Storage 舊圖片失敗：" + (storageDeleteError.message || "未知錯誤"))
-      return
+  if(img.dbId){
+
+    // 已存在的圖片：只更新名稱及順序
+    const { error } = await supabase
+      .from("product_images")
+      .update({
+        image_label: imageData.image_label,
+        sort_order: imageData.sort_order
+      })
+      .eq("id", img.dbId)
+      .eq("product_id", productId)
+
+    if(error){
+      throw new Error("圖片更新失敗：" + error.message)
+    }
+
+  }else{
+
+    // 新圖片：建立新的資料庫紀錄
+    const { data, error } = await supabase
+      .from("product_images")
+      .insert(imageData)
+      .select()
+      .single()
+
+    if(error){
+      throw new Error("新增圖片失敗：" + error.message)
+    }
+
+    img.dbId = data.id
+    img.file = null
+
+    if(img.previewUrl){
+      URL.revokeObjectURL(img.previewUrl)
+      img.previewUrl = null
     }
   }
 
-  // ⭐ 再刪 DB 裡的舊圖片紀錄
-  const { error: deleteImageError } = await supabase
+  img.image_label = imageData.image_label
+}
+
+// 3. 最後才刪除使用者移除的舊圖片紀錄
+if(deletedImageIds.length > 0){
+
+  const { error } = await supabase
     .from("product_images")
     .delete()
     .eq("product_id", productId)
+    .in("id", [...new Set(deletedImageIds)])
 
-  if(deleteImageError){
-    console.error("delete old images error:", deleteImageError)
-    alert("刪除舊圖片失敗：" + (deleteImageError.message || "未知錯誤"))
-    return
+  if(error){
+    throw new Error("刪除圖片失敗：" + error.message)
   }
 
-  const imageUrls = await uploadImages(files)
-
-  if(imageUrls.length > 0){
-    const imageData = imageUrls.map((url, index) => ({
-      product_id: productId,
-      image_url: url,
-      sort_order: index,
-      image_label: imageLabelInputs[index]?.value?.trim() || `圖${numberToChinese(index + 1)}`
-    }))
-
-    const { error: imageDbError } = await supabase
-      .from("product_images")
-      .insert(imageData)
-
-    if(imageDbError){
-      console.error("product_images insert error:", imageDbError)
-      alert("圖片資料寫入失敗：" + (imageDbError.message || "未知錯誤"))
-      return
-    }
-  }
+  deletedImageIds = []
 }
 
-// 情況 B：沒重選圖片，但有在編輯舊圖片名稱 → 只更新 label
-else if(editingId && existingImages?.length > 0){
+renderImages()
 
-  for(let index = 0; index < existingImages.length; index++){
-    const img = existingImages[index]
-    const newLabel = imageLabelInputs[index]?.value?.trim() || `圖${numberToChinese(index + 1)}`
 
-    const { error: updateImageLabelError } = await supabase
-      .from("product_images")
-      .update({
-        image_label: newLabel,
-        sort_order: index
-      })
-      .eq("id", img.id)
-
-    if(updateImageLabelError){
-      console.error("update image label error:", updateImageLabelError)
-      alert("圖片名稱更新失敗：" + (updateImageLabelError.message || "未知錯誤"))
-      return
-    }
-  }
-}
 alert("完成 🎉")
 
 const wasEditing = !!editingId
@@ -682,14 +682,30 @@ const wasEditing = !!editingId
 await loadProducts()
 
 if(wasEditing){
-  setFormMode(true)
-  keepProductFormOpen()
+
+  isSavingProduct = false
+
+  await editProduct(productId)
+
 }else{
+
   resetForm()
+
 }
 
-  } finally {
-    isSavingProduct = false
+ } catch(error){
+
+  console.error("saveProduct error:", error)
+
+  alert(
+    error.message +
+    "\n部分資料可能已儲存，請重新確認商品內容。"
+  )
+
+  renderImages()
+
+} finally {
+  isSavingProduct = false
 
     if(submitBtn){
       submitBtn.disabled = false
@@ -821,6 +837,14 @@ if(!container.innerHTML){
 // ⭐ 編輯
 window.editProduct = async function(id){
 
+    if(isSavingProduct || isLoadingProductImages) return
+
+  isLoadingProductImages = true
+
+  try{
+
+    resetImageState()
+
   editingId = id
   setFormMode(true)
   
@@ -843,6 +867,7 @@ if(formCard){
   if(productError || !product){
     console.error("editProduct product error:", productError)
     alert("讀取商品失敗")
+    resetForm()
     return
   }
 
@@ -855,6 +880,7 @@ if(formCard){
   if(variantReadError){
     console.error("editProduct variants error:", variantReadError)
     alert("讀取商品規格失敗")
+    resetForm()
     return
   }
 
@@ -867,6 +893,7 @@ if(formCard){
   if(imageReadError){
     console.error("editProduct images error:", imageReadError)
     alert("讀取商品圖片失敗")
+    resetForm()
     return
   }
 
@@ -916,41 +943,39 @@ variants = vData.map(v => ({
 
   renderVariants()
 
-// ⭐ 顯示圖片（加在 renderVariants() 下面）
-const preview = document.getElementById("preview")
+  // ⭐ 載入原有商品圖片
 
-if(preview){
-  preview.innerHTML = ""
+  productImages = (images || []).map((img, index) => ({
+    id: crypto.randomUUID(),
+    dbId: img.id,
+    file: null,
+    image_url: img.image_url,
+    previewUrl: null,
+    image_label: img.image_label ||
+      `圖${numberToChinese(index + 1)}`
+  }))
 
-  images.forEach((img, index) => {
-    const div = document.createElement("div")
+  deletedImageIds = []
 
-    div.innerHTML = `
-      <img src="${img.image_url}" style="width:80px;"><br>
-      <input
-        type="text"
-        class="image-label-input"
-        data-index="${index}"
-        value="${img.image_label || `圖${numberToChinese(index + 1)}`}"
-        placeholder="例如：圖一"
-      >
-        <button type="button"
-    onclick="deleteImage('${img.id}')"
-    style="margin-top:4px; color:red;">
-    刪除
-  </button>
-`
-    
+  renderImages()
 
-    preview.appendChild(div)
-  })
-}
+  } catch(error){
 
+    console.error("editProduct error:", error)
+    alert("讀取商品資料失敗")
+    resetForm()
+
+  } finally {
+    isLoadingProductImages = false
+  }
 
 }
+
 
 // ⭐ 刪除
 window.deleteProduct = async function(id){
+
+  if(isSavingProduct || isLoadingProductImages) return
 
   if(!confirm("確定刪除？")) return
 
@@ -986,8 +1011,7 @@ document.getElementById("event_registration_enabled").value = "false"
 document.getElementById("shipping_method").value = ""
   document.getElementById("series_id").value = ""
   document.getElementById("is_active").value = "true"
-  document.getElementById("images").value = ""
-  document.getElementById("preview").innerHTML = ""
+resetImageState()
 
   toggleDepositFields()
   toggleDepositAmount()
@@ -1025,119 +1049,248 @@ async function init(){
     ?.addEventListener("change", loadProducts)
 }
 
-// ⭐ 上傳圖片
-async function uploadImages(files){
+// ========================================
+// 商品圖片管理
+// ========================================
 
-  const urls = []
-
-  for(const file of files){
-
-    const fileExt = file.name.split(".").pop()
-    const fileName = `products/${crypto.randomUUID()}.${fileExt}`
-
-    const { error } = await supabase.storage
-      .from("product-images")
-      .upload(fileName, file, {
-        upsert: false
-      })
-
-    if(error){
-      console.error("storage upload error:", error)
-      alert("圖片上傳失敗：" + (error.message || "未知錯誤"))
-      continue
+// 釋放暫存圖片網址
+function releaseImagePreviews(){
+  productImages.forEach(img => {
+    if(img.previewUrl){
+      URL.revokeObjectURL(img.previewUrl)
     }
-
-    const { data } = supabase
-      .storage
-      .from("product-images")
-      .getPublicUrl(fileName)
-
-    urls.push(data.publicUrl)
-  }
-
-  return urls
+  })
 }
 
-window.previewImages = function(){
-  const files = document.getElementById("images")?.files || []
+// 清除圖片編輯暫存
+function resetImageState(){
+  releaseImagePreviews()
+
+  productImages = []
+  deletedImageIds = []
+
+  document.getElementById("images").value = ""
+
+  renderImages()
+}
+
+// 統一顯示圖片
+function renderImages(){
+
   const preview = document.getElementById("preview")
+  const count = document.getElementById("imageCount")
 
   if(!preview) return
 
   preview.innerHTML = ""
 
-  Array.from(files).forEach((file, index) => {
-    const reader = new FileReader()
+  if(count){
+    count.textContent = `共 ${productImages.length} 張圖片`
+  }
 
-    reader.onload = function(e){
-      const div = document.createElement("div")
+  if(productImages.length === 0){
+    preview.innerHTML = `
+      <div class="helper-text">目前尚未新增圖片</div>
+    `
+    return
+  }
 
-      div.innerHTML = `
-        <img src="${e.target.result}" style="width:80px;"><br>
-        <input
-          type="text"
-          class="image-label-input"
-          data-index="${index}"
-          value="圖${numberToChinese(index + 1)}"
-          placeholder="例如：圖一"
-        >
-      `
+  productImages.forEach((img, index) => {
 
-      preview.appendChild(div)
+    const div = document.createElement("div")
+
+    if(index === 0){
+      div.classList.add("image-card-cover")
     }
 
-    reader.readAsDataURL(file)
+    div.innerHTML = `
+      <div class="image-card-status">
+        ${index === 0 ? "★ 商品封面" : `第 ${index + 1} 張圖片`}
+        ${img.dbId ? "" : "・新圖"}
+      </div>
+
+      <img src="${pvEscape(img.previewUrl || img.image_url)}">
+
+      <input
+        type="text"
+        class="image-label-input"
+        value="${pvEscape(img.image_label)}"
+        placeholder="圖片名稱"
+        oninput="updateImageLabel('${img.id}', this.value)"
+      >
+
+      <div class="image-card-actions">
+
+        <button
+          type="button"
+          onclick="moveImage('${img.id}', -1)"
+          ${index === 0 ? "disabled" : ""}
+          title="向左移動"
+        >←</button>
+
+        <button
+          type="button"
+          onclick="moveImage('${img.id}', 1)"
+          ${index === productImages.length - 1 ? "disabled" : ""}
+          title="向右移動"
+        >→</button>
+
+        <button
+          type="button"
+          class="btn-danger"
+          onclick="deleteImage('${img.id}')"
+        >刪除</button>
+
+      </div>
+    `
+
+    preview.appendChild(div)
   })
 }
 
-window.deleteImage = async function(imageId){
+// 批次或單張追加圖片
+window.previewImages = function(){
 
-  const ok = confirm("確定要刪除這張圖片嗎？")
-  if(!ok) return
+  const input = document.getElementById("images")
 
-  // ⭐ 先讀取這張圖片資料，取得 image_url
-  const { data: img, error: readError } = await supabase
-    .from("product_images")
-    .select("*")
-    .eq("id", imageId)
-    .single()
-
-  if(readError || !img){
-    console.error("read image error:", readError)
-    alert("讀取圖片資料失敗")
+  if(isSavingProduct || isLoadingProductImages){
+    input.value = ""
     return
   }
 
-  // ⭐ 刪 Storage 檔案
-  const storagePath = getStoragePathFromPublicUrl(img.image_url)
+  const files = Array.from(input.files || [])
 
-  if(storagePath){
-    const { error: storageDeleteError } = await supabase.storage
-      .from("product-images")
-      .remove([storagePath])
+  for(const file of files){
 
-    if(storageDeleteError){
-      console.error("delete storage image error:", storageDeleteError)
-      alert("刪除 Storage 圖片失敗：" + (storageDeleteError.message || "未知錯誤"))
-      return
+    if(!file.type.startsWith("image/")){
+      continue
     }
+
+    productImages.push({
+      id: crypto.randomUUID(),
+      dbId: null,
+      file: file,
+      image_url: "",
+      previewUrl: URL.createObjectURL(file),
+      image_label: `圖${numberToChinese(productImages.length + 1)}`
+    })
   }
 
-  // ⭐ 再刪 DB 紀錄
-  const { error } = await supabase
-    .from("product_images")
-    .delete()
-    .eq("id", imageId)
+  // 清空選檔欄位，但保留陣列中的圖片
+  input.value = ""
+
+  renderImages()
+}
+
+// 更新圖片名稱
+window.updateImageLabel = function(id, value){
+
+  if(isSavingProduct || isLoadingProductImages) return
+
+  const img = productImages.find(x => x.id === id)
+
+  if(img){
+    img.image_label = value
+  }
+}
+
+// 單張刪除
+window.deleteImage = function(id){
+
+  if(isSavingProduct || isLoadingProductImages) return
+
+  const img = productImages.find(x => x.id === id)
+
+  if(!img) return
+
+  // 舊圖片先記錄，儲存時才刪除
+  if(img.dbId){
+    deletedImageIds.push(img.dbId)
+  }
+
+  // 新圖片尚未上傳，直接釋放預覽
+  if(img.previewUrl){
+    URL.revokeObjectURL(img.previewUrl)
+  }
+
+  productImages = productImages.filter(x => x.id !== id)
+
+  renderImages()
+}
+
+// 清空整組圖片
+window.clearAllImages = function(){
+
+  if(isSavingProduct || isLoadingProductImages) return
+
+  if(productImages.length === 0) return
+
+  if(!confirm("確定清空全部圖片？儲存商品後才會生效。")){
+    return
+  }
+
+  productImages.forEach(img => {
+
+    if(img.dbId){
+      deletedImageIds.push(img.dbId)
+    }
+
+    if(img.previewUrl){
+      URL.revokeObjectURL(img.previewUrl)
+    }
+  })
+
+  productImages = []
+
+  document.getElementById("images").value = ""
+
+  renderImages()
+}
+
+// 調整圖片排序
+window.moveImage = function(id, direction){
+
+  if(isSavingProduct || isLoadingProductImages) return
+
+  const index = productImages.findIndex(x => x.id === id)
+
+  if(index === -1) return
+
+  const targetIndex = index + direction
+
+  if(targetIndex < 0 || targetIndex >= productImages.length){
+    return
+  }
+
+  const temp = productImages[index]
+
+  productImages[index] = productImages[targetIndex]
+  productImages[targetIndex] = temp
+
+  renderImages()
+}
+
+// 上傳單張新圖片
+async function uploadSingleImage(file){
+
+  const fileExt = file.name.split(".").pop()
+
+  const fileName =
+    `products/${crypto.randomUUID()}.${fileExt}`
+
+  const { error } = await supabase.storage
+    .from("product-images")
+    .upload(fileName, file, {
+      upsert: false
+    })
 
   if(error){
-    console.error("delete image error:", error)
-    alert("刪除圖片資料失敗")
-    return
+    throw new Error("圖片上傳失敗：" + error.message)
   }
 
-  alert("已刪除")
+  const { data } = supabase.storage
+    .from("product-images")
+    .getPublicUrl(fileName)
 
-  if(editingId){
-    await editProduct(editingId)
-  }
+  return data.publicUrl
 }
