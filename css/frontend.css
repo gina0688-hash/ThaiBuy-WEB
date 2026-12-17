@@ -1193,3 +1193,198 @@ body.thai-frontend:has(.shop-page){
   }
 
 }
+
+/* =========================================
+   精選代購／常駐商城代購
+   ========================================= */
+
+.thai-frontend .tb-shop-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 22px;
+  background: #EFE1D6;
+  border: 1px solid var(--tb-line);
+  border-radius: 10px;
+}
+
+.thai-frontend .tb-shop-tab {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tb-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.thai-frontend .tb-shop-tab:hover {
+  background: #E6D1C3;
+  color: var(--tb-cocoa);
+}
+
+.thai-frontend .tb-shop-tab.active {
+  background: var(--tb-terracotta);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(74, 13, 18, 0.08);
+}
+
+.thai-frontend .tb-shop-tab:focus-visible {
+  outline: 2px solid var(--tb-cocoa);
+  outline-offset: 2px;
+}
+
+
+/* 確保切換頁籤時正確隱藏 */
+
+.thai-frontend #productGrid[hidden],
+.thai-frontend #officialShopPanel[hidden],
+.thai-frontend #generalSidebar[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================
+   官方商城模式
+   ========================================= */
+
+.thai-frontend .shop-layout.official-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.thai-frontend .tb-shop-intro {
+  margin: 0 0 22px;
+}
+
+.thai-frontend .tb-shop-intro h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--tb-cocoa);
+}
+
+.thai-frontend .tb-shop-intro p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--tb-muted);
+}
+
+.thai-frontend .tb-shop-notice {
+  font-size: 12px !important;
+}
+
+
+/* =========================================
+   官方商城入口卡片
+   ========================================= */
+
+.thai-frontend .tb-official-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill, minmax(210px, 1fr)
+  );
+  gap: 18px;
+}
+
+.thai-frontend .tb-official-shop-card {
+  display: block;
+  min-width: 0;
+  padding: 14px;
+  background: var(--brand-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  color: var(--tb-cocoa);
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(74, 13, 18, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.thai-frontend .tb-official-shop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(74, 13, 18, 0.08);
+}
+
+.thai-frontend .tb-official-shop-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #F3E8DF;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.thai-frontend .tb-official-shop-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thai-frontend .tb-official-shop-name {
+  margin: 14px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.thai-frontend .tb-official-shop-desc {
+  color: var(--tb-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.thai-frontend .tb-official-shop-enter {
+  margin-top: 14px;
+  color: var(--tb-terracotta);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.thai-frontend .tb-shop-empty {
+  grid-column: 1 / -1;
+  padding: 24px 15px;
+  text-align: center;
+  color: var(--tb-muted);
+  font-size: 14px;
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .thai-frontend .tb-shop-tabs {
+    margin-bottom: 18px;
+  }
+
+  .thai-frontend .tb-shop-tab {
+    padding: 10px 5px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .thai-frontend .tb-official-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .thai-frontend .tb-official-shop-card {
+    padding: 10px;
+  }
+
+  .thai-frontend .tb-official-shop-name {
+    font-size: 15px;
+  }
+
+}

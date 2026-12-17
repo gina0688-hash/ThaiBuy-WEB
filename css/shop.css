@@ -1,0 +1,752 @@
+/* =========================================
+   ThaiBuy 官方商城代購
+   ========================================= */
+
+.tb-official-shop-page .tb-shop-container {
+  max-width: 1360px;
+  margin: 28px auto 50px;
+  padding: 0 36px;
+  box-sizing: border-box;
+}
+
+.tb-official-shop-page [hidden] {
+  display: none !important;
+}
+
+
+/* =========================================
+   返回商城與麵包屑
+   ========================================= */
+
+.tb-shop-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  color: var(--tb-muted);
+}
+
+.tb-shop-breadcrumb a {
+  color: var(--tb-terracotta);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tb-shop-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+#shopBreadcrumbName:not(:empty)::before {
+  content: "/";
+  margin-right: 12px;
+  color: var(--tb-muted);
+}
+
+
+/* =========================================
+   商城品牌介紹
+   ========================================= */
+
+.tb-shop-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px;
+  margin-bottom: 24px;
+
+  background: var(--brand-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+
+  box-shadow: 0 3px 14px rgba(74, 13, 18, 0.04);
+}
+
+.tb-shop-brand-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 145px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--tb-oat);
+
+  color: var(--tb-cocoa);
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tb-shop-brand-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tb-shop-brand-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-shop-eyebrow {
+  margin-bottom: 8px;
+  color: var(--tb-terracotta);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.tb-shop-brand-info h1 {
+  margin: 0 0 12px;
+  color: var(--tb-cocoa);
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.tb-shop-description {
+  color: var(--tb-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tb-shop-brand-notice {
+  margin-top: 14px;
+  color: var(--tb-terracotta);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   搜尋與篩選
+   ========================================= */
+
+.tb-shop-filter-panel {
+  display: grid;
+
+  grid-template-columns:
+    minmax(220px, 2fr)
+    repeat(3, minmax(120px, 1fr))
+    auto;
+
+  gap: 14px;
+  align-items: end;
+
+  padding: 20px;
+  margin-bottom: 30px;
+
+  background: var(--brand-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+}
+
+.tb-shop-search,
+.tb-shop-filter-field {
+  min-width: 0;
+}
+
+.tb-shop-filter-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--brand-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tb-shop-search-input {
+  display: flex;
+  gap: 6px;
+}
+
+.tb-shop-filter-panel input,
+.tb-shop-filter-panel select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  background: #FFFCF8;
+  border: 1px solid var(--brand-border);
+  border-radius: 7px;
+
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tb-shop-filter-panel input:focus,
+.tb-shop-filter-panel select:focus {
+  border-color: var(--tb-terracotta);
+}
+
+#shopSearchBtn {
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0 15px;
+
+  background: var(--tb-terracotta);
+  color: white;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#shopSearchBtn:hover {
+  background: var(--brand-orange-dark);
+}
+
+.tb-shop-reset-btn {
+  height: 40px;
+  padding: 0 12px;
+
+  background: #EFE1D6;
+  color: var(--tb-muted);
+
+  border: 1px solid var(--brand-border);
+  border-radius: 7px;
+
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tb-shop-reset-btn:hover {
+  color: var(--tb-cocoa);
+  background: var(--tb-oat);
+}
+
+
+/* =========================================
+   商品區標題
+   ========================================= */
+
+.tb-shop-products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tb-shop-products-heading h2 {
+  margin: 0;
+  color: var(--tb-cocoa);
+  font-size: 21px;
+}
+
+#shopProductCount {
+  color: var(--tb-muted);
+  font-size: 13px;
+}
+
+
+/* =========================================
+   商城商品卡片
+   ========================================= */
+
+#shopProductGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#shopProductGrid .product-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--brand-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 12px rgba(74, 13, 18, 0.04);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#shopProductGrid .product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(74, 13, 18, 0.08);
+}
+
+#shopProductGrid .product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #F3E8DF;
+}
+
+#shopProductGrid .product-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#shopProductGrid .product-info {
+  padding: 13px;
+}
+
+#shopProductGrid .product-name {
+  min-height: 40px;
+  margin-bottom: 8px;
+
+  color: var(--brand-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+#shopProductGrid .product-price {
+  margin: 8px 0;
+  color: var(--tb-cocoa);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#shopProductGrid .product-card.soldout .product-img {
+  opacity: 0.6;
+}
+
+
+/* =========================================
+   官方貨態標籤
+   ========================================= */
+
+.tb-shop-source-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+
+  padding: 6px 10px;
+
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tb-shop-source-badge.preorder {
+  background: #8E2F45;
+}
+
+.tb-shop-source-badge.in_stock {
+  background: #B85A22;
+}
+
+.tb-shop-source-badge.sold_out {
+  background: #4A0D12;
+}
+
+.tb-shop-source-badge.unknown,
+.tb-shop-source-badge.ended,
+.tb-shop-source-badge.unavailable {
+  background: #81766D;
+}
+
+.tb-shop-deadline {
+  margin-top: 10px;
+  padding: 7px 8px;
+
+  background: var(--tb-countdown-bg);
+  color: var(--tb-countdown-text);
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.tb-shop-deadline.ended {
+  background: #EBE7E3;
+  color: #746D68;
+}
+
+
+/* =========================================
+   查看詳情按鈕
+   ========================================= */
+
+.tb-shop-detail-btn {
+  display: block;
+  width: 100%;
+
+  margin-top: 12px;
+  padding: 9px 10px;
+
+  background: var(--tb-detail);
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tb-shop-detail-btn:hover {
+  background: var(--tb-detail-hover);
+}
+
+
+/* =========================================
+   載入、錯誤、空白提示
+   ========================================= */
+
+.tb-shop-message {
+  padding: 42px 20px;
+  color: var(--tb-muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#shopError {
+  background: var(--brand-card);
+  border: 1px solid var(--brand-border);
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   分頁
+   ========================================= */
+
+.tb-shop-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.tb-shop-pagination button {
+  padding: 10px 16px;
+
+  background: var(--brand-card);
+  color: var(--tb-cocoa);
+
+  border: 1px solid var(--brand-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tb-shop-pagination button:hover:not(:disabled) {
+  background: var(--tb-oat);
+}
+
+.tb-shop-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#shopPageInfo {
+  color: var(--tb-muted);
+  font-size: 13px;
+}
+
+
+/* =========================================
+   平板
+   ========================================= */
+
+@media (max-width: 1050px) {
+
+  .tb-shop-filter-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tb-shop-search {
+    grid-column: span 2;
+  }
+
+  #shopProductGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .tb-official-shop-page .tb-shop-container {
+    margin: 20px auto 30px;
+    padding: 0 14px;
+  }
+
+  .tb-shop-breadcrumb {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tb-shop-hero {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+    margin-bottom: 18px;
+  }
+
+  .tb-shop-brand-cover {
+    width: 82px;
+    font-size: 15px;
+  }
+
+  .tb-shop-brand-info h1 {
+    margin-bottom: 8px;
+    font-size: 22px;
+  }
+
+  .tb-shop-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .tb-shop-description {
+    font-size: 12px;
+  }
+
+  .tb-shop-brand-notice {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .tb-shop-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 24px;
+  }
+
+  .tb-shop-search {
+    grid-column: 1 / -1;
+  }
+
+  .tb-shop-filter-panel input,
+  .tb-shop-filter-panel select {
+    font-size: 12px;
+  }
+
+  .tb-shop-products-heading h2 {
+    font-size: 18px;
+  }
+
+  #shopProductCount {
+    font-size: 12px;
+  }
+
+  #shopProductGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #shopProductGrid .product-info {
+    padding: 10px;
+  }
+
+  #shopProductGrid .product-name {
+    font-size: 12px;
+  }
+
+  #shopProductGrid .product-price {
+    font-size: 16px;
+  }
+
+  .tb-shop-source-badge {
+    top: 8px;
+    left: 8px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .tb-shop-pagination {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .tb-shop-pagination button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   管理員商城預覽模式
+   ========================================= */
+
+.tb-preview-notice {
+  padding: 16px 20px;
+  margin-bottom: 22px;
+
+  background: #F5E7CC;
+  border: 1px solid #DFC69D;
+  border-radius: 10px;
+
+  color: #89612D;
+}
+
+.tb-preview-title {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tb-preview-description {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* 未上架商品標籤 */
+
+.tb-preview-product-badge {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+
+  padding: 6px 9px;
+
+  background: #81766D;
+  color: #FFFFFF;
+
+  border: 1px solid #FFFFFF;
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* 預覽模式不允許點擊 */
+
+.tb-preview-mode #shopProductGrid .product-card {
+  cursor: default;
+}
+
+.tb-preview-mode #shopProductGrid .product-card:hover {
+  transform: none;
+}
+
+.tb-preview-mode .tb-shop-detail-btn:disabled {
+  background: #E9DED4;
+  color: #958478;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+
+  .tb-preview-notice {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tb-preview-product-badge {
+    top: 8px;
+    right: 8px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   搜尋及篩選欄位對齊修正
+   ========================================= */
+
+.tb-shop-filter-panel {
+  align-items: end;
+}
+
+.tb-shop-search-input {
+  display: flex;
+  align-items: center;
+}
+
+.tb-shop-filter-panel input,
+.tb-shop-filter-panel select,
+.tb-shop-filter-panel button {
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.tb-shop-filter-panel #shopSearchBtn,
+.tb-shop-filter-panel #shopResetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  line-height: 1;
+  white-space: nowrap;
+  align-self: end;
+}
+
+/* 商品卡片底部按鈕對齊 */
+
+#shopProductGrid .product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#shopProductGrid .product-img-wrap {
+  flex-shrink: 0;
+}
+
+#shopProductGrid .product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#shopProductGrid .tb-shop-detail-btn {
+  margin-top: auto;
+}
+
+#shopProductGrid .tb-shop-deadline {
+  margin-bottom: 12px;
+}
+
+#shopProductGrid .product-price {
+  margin-bottom: 12px;
+}

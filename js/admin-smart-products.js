@@ -115,6 +115,7 @@ defaults.release_date = today()
 let batch = null
 let batches = []
 let series = []
+let shops = []
 let customs = []
 let drafts = []
 let variants = []
@@ -301,8 +302,26 @@ $("publishBtn").title =
   $("recalculateBtn").disabled = !edit
 $("recalculateBtn").title = "重新計算所有草稿成本及售價"
 
-  $("openImagePoolBtn").disabled = !batch || !authorized
+$("openImagePoolBtn").disabled = !batch || !authorized
 $("openImagePoolBtn").title = "管理整批商品圖片"
+
+updateShopMode()
+
+// 官方商城正式商品建立測試
+if($("shop_id").value){
+
+  $("publishBtn").disabled =
+    !edit ||
+    busy ||
+    imageBusy ||
+    !drafts.length ||
+    !getCurrentShop()
+
+  $("publishBtn").title =
+    "建立官方商城商品（暫不公開販售）"
+
+}
+
 }
 
 
@@ -365,9 +384,18 @@ function batchPayload(){
     p[k] = $(k).value
   }
 
-  p.series_id = p.series_id || null
+p.series_id = p.series_id || null
 
-  p.release_date = p.release_date || null
+p.shop_id = $("shop_id").value || null
+
+if(p.shop_id){
+
+  p.publish_mode = "individual"
+  p.preorder_deadline = ""
+
+}
+
+p.release_date = p.release_date || null
 
   p.preorder_deadline =
     p.preorder_deadline
@@ -432,6 +460,13 @@ const draftKeys = [
   "category",
   "source_url",
   "source_product_id",
+
+  // 官方商城資料
+  "source_status",
+  "source_preorder_end",
+  "source_shipping_note",
+  "source_tags",
+
   "price_thb",
   "weight_kg",
   "length_cm",
@@ -488,7 +523,11 @@ const variantKeys = [
   "price_twd",
   "stock",
   "is_active",
-  "sort_order"
+  "sort_order",
+
+  // 官方規格資料
+  "source_variant_id",
+  "source_status"
 ]
 
 const pick = (o, keys) =>
@@ -758,6 +797,193 @@ async function loadBatches(){
 
 
 // ========================================
+// 官方商城設定
+// ========================================
+
+async function loadShops(){
+
+  shops = result(
+    await supabase
+      .from("shops")
+      .select("*")
+      .order("sort_order")
+      .order("created_at")
+  )
+
+  renderShopOptions()
+}
+
+
+// ========================================
+// 商城選單
+// ========================================
+
+function renderShopOptions(){
+
+  const select = $("shop_id")
+
+  const current = batch?.shop_id || ""
+
+  select.replaceChildren(
+    new Option("一般商品", "")
+  )
+
+  shops.forEach(shop => {
+
+    select.add(
+      new Option(
+        shop.name +
+        (shop.is_active ? "" : "（尚未公開）"),
+        shop.id
+      )
+    )
+
+  })
+
+  if(current && !shops.some(s => s.id === current)){
+
+    select.add(
+      new Option("原商城（無法讀取）", current)
+    )
+
+  }
+
+  select.value = current
+
+  updateShopMode()
+}
+
+
+// ========================================
+// 取得目前選擇的商城
+// ========================================
+
+function getCurrentShop(){
+
+  return shops.find(
+    s => s.id === $("shop_id").value
+  ) || null
+
+}
+
+
+// ========================================
+// 商城介面控制
+// ========================================
+
+function updateShopMode(){
+
+  const isShop = !!$("shop_id").value
+  const shop = getCurrentShop()
+  const edit = !!editable()
+
+  $("shopDefaultsWrap").hidden = !isShop
+  $("shopDeadlineHint").hidden = !isShop
+
+  // 避免已有商品的批次被轉移至其他商城
+  $("shop_id").disabled =
+    !edit || drafts.length > 0
+
+  $("applyShopDefaultsBtn").disabled =
+    !edit || !shop
+
+  $("publish_mode").disabled =
+    !edit || isShop
+
+  $("preorder_deadline").disabled =
+    !edit || isShop
+
+  if(isShop){
+
+    $("publish_mode").value = "individual"
+
+    $("shopSettingHint").textContent =
+      "官方商城商品固定獨立上架"
+
+    $("shopDefaultsSummary").textContent =
+      shop
+        ? `提前結單 ${shop.preorder_buffer_days} 天・` +
+          `預設庫存 ${shop.default_stock}`
+        : "無法讀取商城設定"
+
+  }else{
+
+    $("shopSettingHint").textContent =
+      "選擇官方商城可自動帶入商城設定"
+
+    $("shopDefaultsSummary").textContent = ""
+
+  }
+
+}
+
+
+// ========================================
+// 套用商城預設設定
+// ========================================
+
+function applyShopDefaults(){
+
+  if(!editable()) return
+
+  const shop = getCurrentShop()
+
+  if(!shop) return
+
+  const settings = shop.default_settings || {}
+
+  $("publish_mode").value = "individual"
+
+  $("preorder_type").value =
+    settings.preorder_type || "normal"
+
+  $("display_status").value = "ongoing"
+
+  $("preorder_deadline").value = ""
+
+  $("defaultStock").value =
+    shop.default_stock ?? 10
+
+  $("payment_method").value =
+    settings.payment_method ||
+    "銀行轉帳／LINE PAY轉帳"
+
+  $("shipping_method").value =
+    settings.shipping_method ||
+    "賣貨便／交貨便"
+
+  $("second_payment_rule").value =
+    settings.second_payment_rule || "none"
+
+  $("deposit_required").value =
+    String(
+      $("preorder_type").value === "limited" &&
+      settings.deposit_required === true
+    )
+
+  $("deposit_amount").value =
+    $("deposit_required").value === "true"
+      ? settings.deposit_amount ?? 0
+      : 0
+
+  $("description").value =
+    settings.description || ""
+
+  $("preorder_note").value =
+    settings.preorder_note || ""
+
+  updateMode()
+  updateShopMode()
+
+  mark({
+    batchField: true
+  })
+
+  refreshPricing()
+
+}
+
+// ========================================
 // 商品系列
 // ========================================
 
@@ -832,6 +1058,7 @@ async function loadCustoms(){
 function fillBatch(){
 
   renderSeries()
+  renderShopOptions()
 
   for(const k of sales){
 
@@ -858,9 +1085,10 @@ function fillBatch(){
 
   }
 
-  updateMode()
-  setControls()
-  render()
+updateShopMode()
+updateMode()
+setControls()
+render()
 
   status(
     batch
@@ -1458,6 +1686,103 @@ function makeVariant(
 
 
 // ========================================
+// 官方商品狀態標準化
+// ========================================
+
+function normalizeSourceStatus(value){
+
+  const v = String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_")
+
+  const map = {
+
+    in_stock: "in_stock",
+    available: "in_stock",
+    instock: "in_stock",
+
+    pre_order: "preorder",
+    preorder: "preorder",
+
+    sold_out: "sold_out",
+    soldout: "sold_out",
+    out_of_stock: "sold_out",
+    outofstock: "sold_out",
+
+    unknown: "unknown"
+
+  }
+
+  return map[v] || "unknown"
+
+}
+
+
+// ========================================
+// 官方結單日期格式驗證
+// ========================================
+
+function normalizeSourceDate(value){
+
+  const v = String(value ?? "").trim()
+
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){
+    return null
+  }
+
+  const date = new Date(v + "T00:00:00Z")
+
+  if(!Number.isFinite(date.getTime())){
+    return null
+  }
+
+  return date.toISOString().slice(0, 10) === v
+    ? v
+    : null
+
+}
+
+
+// ========================================
+// 計算 ThaiBuy 商城結單日期
+// ========================================
+
+function calculateShopDeadline(sourceDate){
+
+  const date = normalizeSourceDate(sourceDate)
+
+  const shop = getCurrentShop()
+
+  if(!date || !shop){
+
+    return null
+
+  }
+
+  const days = Number(
+    shop.preorder_buffer_days ?? 2
+  )
+
+  if(!Number.isInteger(days) || days < 0){
+
+    return null
+
+  }
+
+  const deadline = new Date(
+    date + "T00:00:00Z"
+  )
+
+  deadline.setUTCDate(
+    deadline.getUTCDate() - days
+  )
+
+  return deadline.toISOString().slice(0, 10)
+
+}
+
+// ========================================
 // 建立商品草稿
 // ========================================
 
@@ -1505,13 +1830,34 @@ function makeDraft(p = {}){
     batch_id: batch.id,
 
     name,
+name_en: en || null,
+name_zh: zh || null,
 
-    name_en: en || null,
-    name_zh: zh || null,
+// 個別商品完整描述
+description: String(p.description ?? "").trim(),
 
-    category: String(p.category ?? ""),
+category: String(p.category ?? ""),
 
-    source_url: source,
+// 官方商城資料
+source_status: $("shop_id").value
+  ? normalizeSourceStatus(p.source_status)
+  : null,
+
+source_preorder_end:
+  normalizeSourceDate(p.source_preorder_end),
+
+source_shipping_note:
+  String(p.source_shipping_note ?? "").trim() || null,
+
+source_tags: Array.isArray(p.source_tags)
+  ? [...new Set(
+      p.source_tags
+        .map(x => String(x).trim())
+        .filter(Boolean)
+    )]
+  : [],
+
+source_url: source,
 
     source_product_id:
       p.source_product_id
@@ -1582,27 +1928,44 @@ function makeDraft(p = {}){
 
       }
 
-      return makeVariant(
+const variant = makeVariant(
 
-        d,
+  d,
 
-        String(
-          v.group_name ?? v.color ?? ""
-        ),
+  String(
+    v.group_name ?? v.color ?? ""
+  ),
 
-        sizeName(
-          String(
-            v.name ??
-            v.size ??
-            "F"
-          )
-        ),
+  sizeName(
+    String(
+      v.name ??
+      v.size ??
+      "F"
+    )
+  ),
 
-        qty,
-        pr,
-        thb
+  qty,
+  pr,
+  thb
 
-      )
+)
+
+if($("shop_id").value){
+
+  variant.source_variant_id =
+    v.source_variant_id != null
+      ? String(v.source_variant_id).trim() || null
+      : null
+
+  variant.source_status =
+    normalizeSourceStatus(v.source_status)
+
+  // 官方商城使用 ThaiBuy 自訂的庫存上限
+  variant.stock = stock
+
+}
+
+return variant
 
     })
 
@@ -1630,15 +1993,33 @@ function makeDraft(p = {}){
       /服飾|衣服|上衣|襯衫|t-shirt|shirt|clothing|apparel/i
         .test(d.category)
 
-    const ss = sizes.length
+const isShop = !!$("shop_id").value
 
-      ? sizes
+const ss = sizes.length
 
-      : clothing
+  ? sizes
 
-        ? ["S Size", "M Size", "L Size"]
+  : isShop
 
-        : ["F"]
+    ? p.single_variant === true
+      ? ["F"]
+      : []
+
+    : clothing
+
+      ? ["S Size", "M Size", "L Size"]
+
+      : ["F"]
+
+
+// 官方商城未取得規格資料
+if(isShop && !ss.length){
+
+  d.warnings.push(
+    "未取得完整官方規格，請手動確認"
+  )
+
+}
 
     for(const c of colors.length ? colors : [null]){
 
@@ -1659,13 +2040,78 @@ function makeDraft(p = {}){
 
   }
 
-  vs.forEach((v, i) => {
+vs.forEach((v, i) => {
 
-    v.sort_order = i
+  v.sort_order = i
 
-  })
+  if($("shop_id").value){
 
-  return { d, vs }
+    v.source_status =
+      normalizeSourceStatus(v.source_status)
+
+    // 單一規格商品沿用商品本身的官方貨態
+    if(
+      p.single_variant === true &&
+      vs.length === 1 &&
+      v.source_status === "unknown"
+    ){
+
+      v.source_status = d.source_status
+
+    }
+
+    v.source_variant_id =
+      v.source_variant_id || null
+
+    // 整款商品已售完
+    if(d.source_status === "sold_out"){
+
+      v.source_status = "sold_out"
+
+    }
+
+  }
+
+})
+
+if($("shop_id").value){
+
+  if(d.source_status === "unknown"){
+
+    d.warnings.push("官方商品貨態尚未確認")
+
+  }
+
+  if(
+    d.source_status === "preorder" &&
+    !d.source_preorder_end
+  ){
+
+    d.warnings.push("官方預購結單日期尚未確認")
+
+  }
+
+  if(!d.description){
+
+    d.warnings.push("缺少個別商品描述")
+
+  }
+
+  if(!d.source_url){
+
+    d.warnings.push("缺少官方商品網址")
+
+  }
+
+  if(vs.some(v => v.source_status === "unknown")){
+
+    d.warnings.push("部分規格官方貨態尚未確認")
+
+  }
+
+}
+
+return { d, vs }
 }
 
 function addMade({ d, vs }){
@@ -1793,6 +2239,15 @@ function editVariants(d){
     v => v.draft_id === d.id
   )
 
+  const isShop = !!$("shop_id").value
+
+const sourceStatusOptions = [
+  ["unknown", "待確認"],
+  ["in_stock", "有貨"],
+  ["preorder", "預購中"],
+  ["sold_out", "已售完"]
+]
+
   const row = v => `
 
     <div
@@ -1800,8 +2255,10 @@ function editVariants(d){
       data-id="${esc(v.id)}"
       style="
         display:grid;
-        grid-template-columns:
-          1fr 1fr 90px 85px auto;
+      grid-template-columns:
+  ${isShop
+    ? "1fr 1fr 75px 65px 95px auto"
+    : "1fr 1fr 90px 85px auto"};
         gap:6px;
         margin:6px 0;
       "
@@ -1835,6 +2292,27 @@ function editVariants(d){
         step="1"
         value="${esc(v.stock)}"
       >
+
+${isShop ? `
+
+  <select data-source-status>
+
+    ${sourceStatusOptions.map(([value, label]) => `
+
+      <option
+        value="${value}"
+        ${normalizeSourceStatus(v.source_status) === value
+          ? "selected"
+          : ""}
+      >
+        ${label}
+      </option>
+
+    `).join("")}
+
+  </select>
+
+` : ""}
 
       <button
         type="button"
@@ -1930,10 +2408,17 @@ function editVariants(d){
 
           price_twd: num(p),
 
-          stock: Number(s),
+       stock: Number(s),
 
-          sort_order: i
+...(isShop ? {
 
+  source_status: normalizeSourceStatus(
+    r.querySelector("[data-source-status]")?.value
+  )
+
+} : {}),
+
+sort_order: i
         }
 
       })
@@ -2023,54 +2508,184 @@ function editVariants(d){
 
 function editDetails(d){
 
-  modal(
+  const isShop = !!$("shop_id").value
 
-    "商品詳細：" + d.name,
+  const disabled = canEdit(d) ? "" : "disabled"
+
+  const sourceStatusOptions = [
+    ["unknown", "待確認"],
+    ["in_stock", "有貨"],
+    ["preorder", "預購中"],
+    ["sold_out", "已售完"]
+  ]
+
+const dlg = modal(
+
+  "商品詳細：" + d.name,
 
     `
-      <p>
-        商品描述及預購說明沿用整批設定。
-      </p>
+
+      ${isShop ? `
+
+        <label>個別商品描述</label>
+
+        <textarea
+          id="detailDescription"
+          style="min-height:180px"
+          placeholder="商品尺寸、材質、內容物、贈品等"
+          ${disabled}
+        >${esc(d.description)}</textarea>
+
+        <label>官方商品貨態</label>
+
+        <select
+          id="detailSourceStatus"
+          ${disabled}
+        >
+
+          ${sourceStatusOptions.map(([value, label]) => `
+
+            <option
+              value="${value}"
+              ${normalizeSourceStatus(d.source_status) === value
+                ? "selected"
+                : ""}
+            >
+              ${label}
+            </option>
+
+          `).join("")}
+
+        </select>
+
+        <label>官方預購結單日期</label>
+
+        <input
+          id="detailSourceDeadline"
+          type="date"
+          value="${esc(d.source_preorder_end)}"
+          ${disabled}
+        >
+
+      <small>
+  請填寫官方原始結單日期。
+</small>
+
+<label>ThaiBuy 預計結單日期（自動計算）</label>
+
+<input
+  id="detailShopDeadline"
+  type="date"
+  value="${esc(
+    calculateShopDeadline(d.source_preorder_end)
+  )}"
+  readonly
+  style="background:#f2ebe3"
+>
+
+<small>
+  依商城設定提前
+  ${getCurrentShop()?.preorder_buffer_days ?? 2}
+  天結單，無官方日期則不自動設定。
+</small>
+
+        <label>官方預計出貨資訊</label>
+
+        <textarea
+          id="detailShippingNote"
+          style="min-height:70px"
+          placeholder="例如：預計2027年2月底開始出貨"
+          ${disabled}
+        >${esc(d.source_shipping_note)}</textarea>
+
+        <label>搜尋標籤</label>
+
+        <textarea
+          id="detailTags"
+          style="min-height:70px"
+          placeholder="藝人、CP、系列名稱，以換行分隔"
+          ${disabled}
+        >${esc((d.source_tags || []).join("\n"))}</textarea>
+
+        <hr>
+
+      ` : `
+
+        <p>
+          商品描述及預購說明沿用整批設定。
+        </p>
+
+      `}
 
       <label>來源網址</label>
 
       <input
         id="detailSource"
         value="${esc(d.source_url)}"
-        ${canEdit(d) ? "" : "disabled"}
+        ${disabled}
       >
 
       <label>資料提醒</label>
 
       <textarea
         id="detailWarnings"
-        ${canEdit(d) ? "" : "disabled"}
+        ${disabled}
       >${esc((d.warnings || []).join("\n"))}</textarea>
 
       <p>
-        來源圖片網址（下一階段處理）：
+        來源圖片網址：
       </p>
 
       <pre style="
         white-space:pre-wrap;
         overflow-wrap:anywhere;
-      ">${
-        esc(
-          JSON.stringify(
-            d.source_data?.image_urls ??
-            d.source_data?.images ??
-            [],
-            null,
-            2
-          )
+      ">${esc(
+        JSON.stringify(
+          d.source_data?.image_urls ??
+          d.source_data?.images ??
+          [],
+          null,
+          2
         )
-      }</pre>
+      )}</pre>
 
     `,
 
     canEdit(d)
 
       ? el => {
+
+        if(isShop){
+
+          d.description =
+            el.querySelector("#detailDescription")
+              .value.trim()
+
+          d.source_status =
+            normalizeSourceStatus(
+              el.querySelector("#detailSourceStatus").value
+            )
+
+          d.source_preorder_end =
+            normalizeSourceDate(
+              el.querySelector("#detailSourceDeadline").value
+            )
+
+          d.source_shipping_note =
+            el.querySelector("#detailShippingNote")
+              .value.trim() || null
+
+          d.source_tags = [...new Set(
+
+            el.querySelector("#detailTags")
+              .value
+              .split("\n")
+              .map(x => x.trim())
+              .filter(Boolean)
+
+          )]
+
+        }
 
         d.source_url =
           el.querySelector("#detailSource")
@@ -2095,6 +2710,26 @@ function editDetails(d){
       : null
 
   )
+
+  if(isShop){
+
+    const sourceDeadline =
+      dlg.querySelector("#detailSourceDeadline")
+
+    const shopDeadline =
+      dlg.querySelector("#detailShopDeadline")
+
+    sourceDeadline.addEventListener("input", () => {
+
+      shopDeadline.value =
+        calculateShopDeadline(
+          sourceDeadline.value
+        ) || ""
+
+    })
+
+  }
+
 }
 
 
@@ -2600,6 +3235,60 @@ $("cleanupImagesBtn").onclick = () =>
     })
 
 
+    // ======================================
+// 官方商城選擇事件
+// ======================================
+
+$("shop_id").addEventListener("change", () => {
+
+  if(!editable() || drafts.length > 0){
+    renderShopOptions()
+    return
+  }
+
+  if(getCurrentShop()){
+
+    applyShopDefaults()
+
+  }else{
+
+    updateShopMode()
+    updateMode()
+
+    mark({
+      batchField: true
+    })
+
+  }
+
+  setControls()
+
+})
+
+
+// ======================================
+// 手動重新套用商城預設設定
+// ======================================
+
+$("applyShopDefaultsBtn").onclick = () => {
+
+  if(!editable() || !getCurrentShop()){
+    return
+  }
+
+  if(!confirm(
+    "確定重新套用商城預設販售設定？" +
+    "\n目前手動修改的共用販售設定將被覆蓋。"
+  )){
+    return
+  }
+
+  applyShopDefaults()
+
+  setControls()
+
+}
+
   // ======================================
   // 共用設定自動儲存
   // ======================================
@@ -2652,39 +3341,84 @@ $("cleanupImagesBtn").onclick = () =>
 
 $("copyPromptBtn").onclick = async () => {
 
+  const shop = getCurrentShop()
+
+  const isShop = !!$("shop_id").value
+
   const promptText = `
-請分析我提供的官方商品網址或圖片。
+請分析我提供的官方商品網址或圖片，
+並整理成可直接匯入 ThaiBuy 智能上架系統的商品資料。
 
 【擷取條件】
 
-官方網站網址：
+商品模式：${isShop ? "官方商城" : "一般商品"}
+商城名稱：${shop?.name || ""}
+官方網站網址：${shop?.official_url || ""}
 商品系列／搜尋關鍵字：
 排除商品：
+圖片命名前綴：${shop?.slug?.toUpperCase() || ""}
 
 【官方網址分析規則】
 
 1. 必須使用雲端瀏覽器實際開啟指定網站。
 2. 等待商品及動態內容完整載入。
 3. 自動判斷網站結構、商品分類及搜尋方式。
-4. 依指定系列或關鍵字搜尋相關商品，包含大小寫及拼寫差異。
-5. 若未指定關鍵字，則擷取指定頁面及相關分頁內的商品。
+4. 依指定系列或關鍵字搜尋商品，包含大小寫及拼寫差異。
+5. 若未指定關鍵字，擷取指定頁面及相關分頁內的商品。
 6. 檢查所有相關分頁、載入更多按鈕及無限滾動內容。
-7. 逐一進入商品詳情頁，確認官方價格、規格及圖片。
+7. 逐一進入商品詳情頁，確認價格、規格、商品描述及圖片。
 8. 避免遺漏或重複擷取商品。
-9. 已售完商品仍須擷取，並於 warnings 註明。
+9. 已售完商品仍須擷取，並記錄官方貨態。
 10. 不加入購物車、不下單、不付款。
+11. 單次匯入最多200項商品，超過時分批輸出。
+12. 遵守網站存取規則，不繞過登入或存取限制。
 
 【圖片分析規則】
 
 1. 辨識圖片中的商品名稱、價格及規格。
-2. 若提供多張圖片，需交叉比對並排除重複商品。
-3. 僅擷取可確認的商品資料，不自行猜測。
+2. 多張圖片須交叉比對並排除重複商品。
+3. 僅擷取可確認的商品資料。
 4. 可從原始圖片裁切對應商品圖，不得生成替代圖片。
 
 【JSON 輸出格式】
 
-請輸出可直接匯入 ThaiBuy 智能上架系統的純 JSON：
+請輸出合法且可直接匯入的純 JSON：
 
+${isShop ? `
+{
+  "products": [
+    {
+      "name": "完整英文品名 繁體中文品名",
+      "name_en": "英文品名",
+      "name_zh": "繁體中文品名",
+      "category": "商品分類",
+      "description": "完整繁體中文商品描述",
+      "price_thb": null,
+      "source_product_id": null,
+      "source_status": "unknown",
+      "source_preorder_end": null,
+      "source_shipping_note": "",
+      "source_tags": [],
+      "single_variant": false,
+      "sizes": [],
+      "colors": [],
+      "variants": [
+        {
+          "group_name": "",
+          "name": "規格名稱",
+          "price_thb": null,
+          "source_variant_id": null,
+          "source_status": "unknown"
+        }
+      ],
+      "source_url": null,
+      "image_urls": [],
+      "image_key": "",
+      "warnings": []
+    }
+  ]
+}
+` : `
 {
   "products": [
     {
@@ -2695,13 +3429,14 @@ $("copyPromptBtn").onclick = async () => {
       "price_thb": null,
       "sizes": [],
       "colors": [],
-      "source_url": "官方商品網址",
+      "source_url": null,
       "image_urls": [],
       "image_key": "",
       "warnings": []
     }
   ]
 }
+`}
 
 【商品資料規則】
 
@@ -2714,26 +3449,156 @@ $("copyPromptBtn").onclick = async () => {
 7. 缺少尺寸或顏色使用空陣列。
 8. 不自行新增官方未提供的規格。
 9. 價格不一致、規格缺漏及擷取不完整寫入 warnings。
-10. 若不同規格有不同官方價格，需於 warnings 詳細註明。
-11. 不猜測重量、材積、庫存或價格。
-12. 無法確認的商品網址使用 null。
-13. 不得捏造商品資料或圖片網址。
-14. 若列表價格與詳情頁價格不一致，需記錄差異；只有能確認實際販售價格時才填入，否則使用 null。
+10. 不猜測重量、材積、庫存或價格。
+11. 無法確認的商品網址使用 null。
+12. 不得捏造商品資料或圖片網址。
+13. 列表與詳情頁價格不一致時，記錄差異。
+14. 不得自行換算或設定臺幣售價。
+
+${isShop ? `
+【官方商城專用規則】
+
+一、完整商品描述
+
+description 必須整理官方提供的商品資訊，
+使用繁體中文並適當換行。
+
+包含以下官方有提供的內容：
+
+- 商品介紹
+- 商品尺寸
+- 服飾尺寸表
+- 材質
+- 顏色及款式
+- 商品內容物及數量
+- 隨附贈品
+- 使用方式
+- 保存及清潔方式
+- 官方注意事項
+- 特殊購買限制
+
+不得省略已取得的重要商品資訊。
+不得自行編造官方未提供的內容。
+商品尺寸不等於包裝尺寸，不得用於推算材積重。
+
+二、官方商品貨態
+
+source_status 僅允許以下四種值：
+
+in_stock：官方有貨
+preorder：官方預購中
+sold_out：官方已售完或停止販售
+unknown：無法確認
+
+官方有貨不代表 ThaiBuy 有現貨。
+不得將擷取失敗直接判定為售完。
+
+三、官方預購日期
+
+source_preorder_end 使用 YYYY-MM-DD 格式。
+只填寫官方原始結單日期。
+若官方使用泰國佛曆，須轉換為西元日期。
+若官方有提供確切結單時間及時區，另記錄於 warnings。
+無法確認日期時使用 null。
+不得自行提前兩天或推測結單日期。
+ThaiBuy 系統會自行計算提前結單日期。
+
+四、官方出貨資訊
+
+source_shipping_note 填寫官方預計出貨時間，
+以繁體中文呈現。
+
+必須區分官方出貨與臺灣到貨時間。
+不得將官方出貨日期當成臺灣到貨日期。
+
+五、商品及規格識別碼
+
+source_product_id 使用可確認的官方商品識別碼。
+source_variant_id 使用可確認的官方規格識別碼。
+無法取得時使用 null，不得自行編造。
+
+source_url 使用對應商品的官方詳情頁網址，
+優先使用官方 canonical URL。
+
+六、商品規格
+
+有尺寸、顏色或款式選項的商品，
+優先使用 variants 列出實際存在的各個規格。
+
+每個規格包含：
+
+group_name：顏色或款式，沒有則留空。
+name：規格名稱。
+price_thb：個別規格泰銖價格，無獨立價格則為 null。
+source_variant_id：官方規格識別碼。
+source_status：個別規格官方貨態。
+
+不得自行交叉組合未確認存在的顏色與尺寸。
+不得因為整款商品有貨，就判斷所有規格都有貨。
+
+如果官方只有 M、L，
+不得自行新增 S 或 XL。
+
+只有確認商品沒有任何規格選項時，
+才能設定 single_variant 為 true，
+並將 variants、sizes、colors 設為空陣列。
+
+無法確認規格時，
+single_variant 設為 false，
+variants、sizes、colors 設為空陣列，
+並於 warnings 註明。
+
+不得填寫 stock 或 price_twd。
+ThaiBuy 系統會自行管理庫存及臺幣售價。
+
+若不同規格有不同官方價格，
+需逐一記錄並於 warnings 提醒人工確認售價。
+
+七、搜尋標籤
+
+source_tags 使用字串陣列。
+
+可包含官方確認的：
+
+- 藝人英文名稱
+- 藝人中文名稱
+- CP 名稱
+- 戲劇名稱
+- 商品系列
+- 品牌名稱
+- 官方商品分類
+
+不得自行猜測藝人或 CP 關係。
+避免重複標籤及不相關的搜尋詞。
+` : `
+【一般商品補充規則】
+
+維持原有商品匯入格式。
+尺寸及顏色依官方資料填寫。
+若官方未提供尺寸則留空，
+由 ThaiBuy 原有預設規格邏輯處理。
+
+若不同規格價格不同，
+請於 warnings 詳細註明。
+`}
 
 【圖片處理規則】
 
 1. 每個商品必須提供唯一的 image_key。
-2. 格式為系列英文簡稱加三位流水號，例如 KOKO_001。
-3. 同一批次不得有重複的 image_key。
-4. 每個商品預設只下載一張官方主圖。
-5. 優先取得清晰、完整且解析度較高的商品圖片。
-6. 排除網站 Logo、廣告及無關圖片。
-7. 圖片檔名必須與 image_key 完全一致，副檔名除外。
-8. 圖片格式限 JPG、PNG、WEBP。
-9. 單張圖片不得超過 10MB。
-10. 將成功取得的圖片打包成 ZIP，供使用者下載。
-11. ZIP 解壓縮後可直接取得圖片，不需再次重新命名。
-12. 若圖片無法取得，請寫入 warnings，不得以其他商品圖片替代。
+2. 使用指定英文前綴及流水號。
+3. 例如 GMMTV_001、GMMTV_002。
+4. 不同批次或分批輸出不得重複使用配對碼。
+5. 每個商品預設只下載一張官方主圖。
+6. 優先取得清晰、完整且解析度較高的圖片。
+7. 排除網站 Logo、廣告及無關圖片。
+8. 圖片檔名必須與 image_key 完全一致，副檔名除外。
+9. 圖片格式限 JPG、PNG、WEBP。
+10. 單張圖片不得超過10MB。
+11. 將可合法取得的商品圖片打包成 ZIP。
+12. ZIP 解壓縮後不需重新命名。
+13. 若圖片無法取得，寫入 warnings。
+14. 不得以其他商品圖片或 AI 生成圖片替代。
+15. 僅下載可取得且允許使用的商品圖片。
 
 【完整度檢查】
 
@@ -2742,10 +3607,13 @@ $("copyPromptBtn").onclick = async () => {
 - 是否已檢查所有相關商品分頁。
 - 是否有遺漏或重複商品。
 - 官方價格及規格是否正確。
+- 官方商品及規格貨態是否正確。
+- 商品描述是否完整。
+- 官方結單日期是否正確。
 - 圖片是否與商品正確對應。
-- 圖片檔名是否與 image_key 完全一致。
-- JSON 商品數量與實際擷取數量是否一致。
-- JSON 格式是否合法且可直接匯入。
+- 圖片檔名是否與 image_key 一致。
+- JSON 商品數量是否正確。
+- JSON 格式是否合法。
 
 【最終交付】
 
@@ -2757,11 +3625,17 @@ $("copyPromptBtn").onclick = async () => {
 6. 價格差異及資料異常說明。
 7. 商品擷取完整度及尚未確認的範圍。
 
-若遇到網站登入、驗證、存取限制或技術問題，請如實說明。
+若商品超過200項，請分批提供，
+並保持所有圖片配對碼唯一。
 
-若無法使用雲端瀏覽器或無法產生圖片 ZIP，也請明確告知，不得宣稱已完成。
+若遇到網站登入、驗證、存取限制或技術問題，
+請如實說明。
+
+若無法使用雲端瀏覽器或產生圖片 ZIP，
+請明確告知，不得宣稱已完成。
 
 僅進行商品資料瀏覽、擷取及整理，不進行購買。
+
   `.trim()
 
   try{
@@ -2770,7 +3644,11 @@ $("copyPromptBtn").onclick = async () => {
       promptText
     )
 
-    alert("已複製分析指令")
+    alert(
+      isShop
+        ? "已複製官方商城分析指令"
+        : "已複製一般商品分析指令"
+    )
 
   }catch{
 
@@ -2792,7 +3670,6 @@ $("copyPromptBtn").onclick = async () => {
   }
 
 }
-
 
 
   // ======================================
@@ -3531,15 +4408,14 @@ async function init(){
 
     authorized = true
 
-    await Promise.all([
+await Promise.all([
 
-      loadBatches(),
+  loadBatches(),
+  loadSeries(),
+  loadCustoms(),
+  loadShops()
 
-      loadSeries(),
-
-      loadCustoms()
-
-    ])
+])
 
     bind()
 
@@ -6177,10 +7053,20 @@ message.textContent =
 
 async function validateCurrentBatch(batchId){
 
+  if(!batch || batch.id !== batchId){
+    throw Error("目前批次資料不一致")
+  }
+
+  const rpcName = batch.shop_id
+    ? "smart_validate_shop_publish"
+    : "smart_validate_publish"
+
+  console.log("上架驗證 RPC：", rpcName)
+
   const validation = result(
 
     await supabase.rpc(
-      "smart_validate_publish",
+      rpcName,
       {
         p_batch_id: batchId
       }
@@ -6197,7 +7083,6 @@ async function validateCurrentBatch(batchId){
   return validation
 
 }
-
 
 // ========================================
 // 正式上架：確認視窗
@@ -6343,11 +7228,13 @@ function confirmPublish(validation){
         </div>
 
         <div>
-          結單時間：
-          ${esc(
-            localTime(batch.preorder_deadline)
-            .replace("T"," ") || "未設定"
-          )}
+結單時間：
+${esc(
+  batch.shop_id
+    ? "依各商品官方結單日期自動計算"
+    : localTime(batch.preorder_deadline)
+        .replace("T"," ") || "未設定"
+)}
         </div>
 
         <div>
@@ -6509,8 +7396,10 @@ function confirmPublish(validation){
 
     if(confirmBtn){
 
-      confirmBtn.textContent =
-        "確認正式上架"
+confirmBtn.textContent =
+  batch.shop_id
+    ? "確認建立商品（暫不公開）"
+    : "確認正式上架"
 
     }
 
@@ -6902,11 +7791,17 @@ async function publishCurrentBatch(){
 
     rpcStarted = true
 
-    publishResult = result(
+const rpcName = batch.shop_id
+  ? "smart_publish_shop_batch"
+  : "smart_publish_batch"
 
-      await supabase.rpc(
+console.log("正式上架 RPC：", rpcName)
 
-        "smart_publish_batch",
+publishResult = result(
+
+  await supabase.rpc(
+
+    rpcName,
 
         {
 

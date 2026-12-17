@@ -159,7 +159,7 @@
          左側商品篩選
          ===================================== -->
 
-    <aside class="shop-sidebar">
+    <aside class="shop-sidebar" id="generalSidebar">
 
       <div class="sidebar-card">
 
@@ -290,11 +290,65 @@
          右側商品展示區
          ===================================== -->
 
-    <section class="shop-main">
+<section class="shop-main">
 
-      <div id="productGrid"></div>
+  <!-- 商品分類頁籤 -->
 
-    </section>
+  <div class="tb-shop-tabs">
+
+    <button type="button"
+            class="tb-shop-tab active"
+            data-shop-tab="general"
+            aria-pressed="true">
+
+      精選代購
+
+    </button>
+
+    <button type="button"
+            class="tb-shop-tab"
+            data-shop-tab="official"
+            aria-pressed="false">
+
+      常駐商城代購
+
+    </button>
+
+  </div>
+
+
+  <!-- 原有精選代購商品 -->
+
+  <div id="productGrid"></div>
+
+
+  <!-- 常駐商城代購 -->
+
+  <div id="officialShopPanel" hidden>
+
+    <div class="tb-shop-intro">
+
+      <h2>♡ 常駐商城代購</h2>
+
+      <p>
+        探索更多泰國官方商城好物，
+        由 ThaiBuy 為您提供代購服務。
+      </p>
+
+      <p class="tb-shop-notice">
+        商品供應及出貨時間依官方公告為準。
+      </p>
+
+    </div>
+
+    <div id="officialShopGrid"
+         class="tb-official-shop-grid">
+
+    </div>
+
+  </div>
+
+</section>
 
 
   </div>

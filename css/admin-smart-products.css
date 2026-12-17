@@ -1615,3 +1615,51 @@
   }
 
 }
+
+/* ========================================
+   智能上架－官方商城設定
+   ======================================== */
+
+.smart-page #shopDefaultsWrap[hidden],
+.smart-page #shopDeadlineHint[hidden]{
+  display:none !important;
+}
+
+.smart-page #shopDefaultsWrap{
+  padding:10px 12px;
+  background:#f8eee4;
+  border:1px solid #e5d8cd;
+  border-radius:8px;
+}
+
+.smart-page #applyShopDefaultsBtn{
+  width:100%;
+  font-size:13px;
+}
+
+.smart-page #shopDefaultsSummary,
+.smart-page #shopSettingHint{
+  font-size:12px;
+  line-height:1.6;
+  margin-top:4px;
+}
+
+.smart-page #shopDeadlineHint{
+  padding:8px 10px;
+  margin-top:5px;
+  background:#f3e7dc;
+  border-left:3px solid #a96e4d;
+  border-radius:4px;
+  color:#895e46;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.smart-page #publish_mode:disabled,
+.smart-page #preorder_deadline:disabled,
+.smart-page #shop_id:disabled{
+  background:#eee7df;
+  color:#8a7768;
+  cursor:not-allowed;
+  opacity:1;
+}

@@ -554,3 +554,83 @@ body.thai-frontend.tb-detail-page{
   }
 
 }
+
+/* =========================================
+   官方商城商品詳細頁
+   ========================================= */
+
+.tb-detail-page .tb-detail-shop-link {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+
+  margin: 0 0 12px;
+  padding: 6px 12px;
+
+  background: #EFE1D6;
+  color: var(--brand-orange-dark);
+
+  border: 1px solid var(--tb-line);
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tb-detail-page .tb-detail-shop-link:hover {
+  background: var(--tb-oat);
+  color: var(--tb-cocoa);
+}
+
+
+/* 官方售完、已結單及暫停販售 */
+
+.tb-detail-page .tb-detail-badge.source-blocked {
+  background: #81766D;
+  color: #FFFFFF;
+}
+
+
+/* 停用中的商品規格 */
+
+.tb-detail-page .tb-detail-selection select:disabled {
+  background: #EFEAE5;
+  color: var(--tb-muted);
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 768px) {
+
+  .tb-detail-page .tb-detail-shop-link {
+    font-size: 11px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+  }
+
+}
+/* 官方有貨 */
+
+.tb-detail-page .tb-detail-badge.source-in-stock {
+  background: #E4EEE4;
+  color: #48734E;
+}
+
+/* 官方預購中 */
+
+.tb-detail-page .tb-detail-badge.source-preorder {
+  background: #F6E8D1;
+  color: #9A702D;
+}
+
+/* 官方售完、已結單、暫停販售 */
+
+.tb-detail-page .tb-detail-badge.source-blocked {
+  background: #F3DDDD;
+  color: #A54D4D;
+}

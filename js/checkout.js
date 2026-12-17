@@ -1,6 +1,9 @@
 import { supabase } from "./supabase.js"
-import { getCart, saveCart } from "./cart.js"
-
+import {
+  getCart,
+  saveCart,
+  validateCartItems
+} from "./cart.js"
 function escapeHtml(str){
   return String(str || "")
     .replaceAll("&", "&amp;")
@@ -166,91 +169,73 @@ if(shippingMethod === "交貨便"){
 }
 }
 
+// ========================================
+// 結帳商品驗證
+// ========================================
+
 async function validateCartWithLatestData(){
 
-  if(cart.length === 0){
-    return { ok: false }
-  }
+  return await validateCartItems(cart)
 
-  const variantIds = cart
-    .map(i => i.variant_id)
-    .filter(Boolean)
-
-  if(variantIds.length === 0){
-    return { ok: false }
-  }
-
-  const { data, error } = await supabase
-    .from("product_variants")
-    .select(`
-      id,
-      price,
-      stock,
-      product:products(
-        id,
-        is_active,
-        preorder_type,
-        deposit_amount
-      )
-    `)
-    .in("id", variantIds)
-
-  if(error){
-    console.error("validateCart error:", error)
-    return { ok: false }
-  }
-
-  const latestMap = new Map()
-  data.forEach(v => {
-    latestMap.set(v.id, v)
-  })
-
-  let hasError = false
-
-  for(const item of cart){
-    const latest = latestMap.get(item.variant_id)
-
-    // ❌ 規格不存在
-    if(!latest){
-      hasError = true
-      break
-    }
-
-    // ❌ 商品下架
-    if(!latest.product?.is_active){
-      hasError = true
-      break
-    }
-
-    // ❌ 價格改了
-    if(Number(item.original_price) !== Number(latest.price)){
-      hasError = true
-      break
-    }
-
-    // ❌ 庫存不足
-    if(Number(item.quantity) > Number(latest.stock)){
-      hasError = true
-      break
-    }
-
-    // ❌ 預購類型變了
-    if(item.preorder_type !== latest.product?.preorder_type){
-      hasError = true
-      break
-    }
-
-    // ❌ 訂金變了（限量）
-    if(item.preorder_type === "limited"){
-      if(Number(item.deposit_amount || 0) !== Number(latest.product?.deposit_amount || 0)){
-        hasError = true
-        break
-      }
-    }
-  }
-
-  return { ok: !hasError }
 }
+
+
+// ========================================
+// 顯示商品無法結帳的原因
+// ========================================
+
+function showCartValidation(validation){
+
+  const notice = document.getElementById(
+    "cartValidationNotice"
+  )
+
+  const message = document.getElementById(
+    "cartValidationMessage"
+  )
+
+  if(!notice || !message) return
+
+
+  if(validation.ok){
+
+    notice.style.display = "none"
+
+    message.textContent = ""
+
+    return
+
+  }
+
+
+  notice.style.display = "block"
+
+
+  if(validation.error){
+
+    message.textContent = validation.error
+
+    return
+
+  }
+
+
+  const details = (validation.issues || [])
+    .map(({ item, reason }) =>
+
+      `${item.product_name} / ${item.variant}\n${reason}`
+
+    )
+    .join("\n\n")
+
+
+  message.textContent =
+    "⚠️ 以下商品目前無法結帳：\n\n" +
+    details +
+    "\n\n請返回購物車調整商品後再下單。"
+
+}
+
 
 // ======================================
 // 活動登記：讀取購物車內的活動商品
@@ -756,19 +741,79 @@ const rpcItems = cart.map(i => ({
   quantity: Number(i.quantity || 1)
 }))
 
-const validation = await validateCartWithLatestData()
+// ========================================
+// 確認購物車沒有在其他分頁被修改
+// ========================================
 
-if(!validation.ok){
-  alert("商品資訊已更新，請重新確認購物車後再下單")
+if(
+  JSON.stringify(getCart()) !==
+  JSON.stringify(cart)
+){
 
-  isSubmitting = false
-  if(submitBtn){
-    submitBtn.disabled = false
-    submitBtn.textContent = "送出訂單"
-  }
+  showCartValidation({
+    ok: false,
+    issues: [],
+    error: "購物車內容已變更，請重新整理結帳頁。"
+  })
+
+  alert(
+    "購物車內容已變更，請重新整理結帳頁。"
+  )
 
   return
+
 }
+
+
+// ========================================
+// 送出訂單前再次確認商品狀態
+// ========================================
+
+const validation =
+  await validateCartWithLatestData()
+
+showCartValidation(validation)
+
+if(!validation.ok){
+
+  alert(
+    validation.error ||
+    "部分商品目前無法購買，請查看訂單摘要中的提示。"
+  )
+
+  document.getElementById(
+    "cartValidationNotice"
+  )?.scrollIntoView({
+
+    behavior: "smooth",
+    block: "center"
+
+  })
+
+  return
+
+}
+
+
+// 避免非同步驗證期間購物車又被變更
+
+if(
+  JSON.stringify(getCart()) !==
+  JSON.stringify(cart)
+){
+
+  showCartValidation({
+    ok: false,
+    issues: [],
+    error: "購物車內容已變更，請重新整理結帳頁。"
+  })
+
+  alert("購物車內容已變更，請重新整理結帳頁。")
+
+  return
+
+}
+
  const { data, error } = await supabase.rpc("create_order_with_event_registration", {
   p_customer_name: name,
   p_phone: phone,
@@ -839,3 +884,23 @@ window.refreshCheckout = function(){
 
 render()
 loadEventProducts()
+
+
+// ========================================
+// 進入結帳頁時先確認商品狀態
+// ========================================
+
+async function initCheckoutValidation(){
+
+  const validation =
+    await validateCartWithLatestData()
+
+  if(!isSubmitting){
+
+    showCartValidation(validation)
+
+  }
+
+}
+
+initCheckoutValidation()

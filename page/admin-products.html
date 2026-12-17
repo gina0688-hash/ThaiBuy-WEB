@@ -45,6 +45,59 @@
 
     </header>
 
+<!-- 商品管理分類切換 -->
+<div class="pv-management-tabs">
+
+  <button type="button"
+          class="pv-tab active"
+          data-mode="general">
+    一般商品
+  </button>
+
+  <button type="button"
+          class="pv-tab"
+          data-mode="shops">
+    官方商城
+  </button>
+
+  <button type="button"
+          class="pv-tab"
+          data-mode="settings">
+    商城管理
+  </button>
+
+</div>
+
+<!-- 官方商城選擇區 -->
+<div id="shopListPanel" class="card" hidden>
+
+  <div class="card-header-row">
+    <h3>官方商城</h3>
+  </div>
+
+  <div id="shopList" class="pv-shop-grid"></div>
+
+</div>
+
+<!-- 商城管理區 -->
+<div id="shopSettingsPanel" class="card" hidden>
+
+  <div class="card-header-row">
+
+    <h3>商城管理</h3>
+
+    <button type="button"
+            class="btn-primary"
+            id="addShopBtn">
+      ＋新增商城
+    </button>
+
+  </div>
+
+  <div id="shopSettingsList"></div>
+
+</div>
+
 
     <!-- ========================================
          新增／編輯商品
@@ -79,6 +132,21 @@
           <div class="form-section-title">基本資料</div>
 
           <div class="form-grid-4">
+
+            <div class="field wide">
+
+  <label>商品歸屬</label>
+
+  <select id="shop_id">
+    <option value="">一般商品</option>
+  </select>
+
+  <div class="helper-text">
+    選擇此商品所屬的官方商城
+  </div>
+
+</div>
+
 
             <div class="field wide">
               <label>商品名稱</label>
@@ -469,7 +537,17 @@
 
     <div class="card product-list-card">
 
-      <h3>商品列表</h3>
+      <div class="card-header-row">
+
+  <h3 id="productListTitle">一般商品列表</h3>
+
+  <button type="button"
+          id="backToShopsBtn"
+          hidden>
+    ← 返回商城列表
+  </button>
+
+</div>
 
 
       <!-- 搜尋及篩選工具列 -->

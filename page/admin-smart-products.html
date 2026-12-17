@@ -70,7 +70,39 @@
   <details class="smart-card" open>
     <summary>整批共用販售設定</summary>
 
-    <div class="smart-settings-grid">
+<div class="smart-settings-grid">
+
+  <!-- 商品歸屬 -->
+  <div class="smart-field">
+    <label>商品歸屬</label>
+
+    <select id="shop_id">
+      <option value="">一般商品</option>
+    </select>
+
+    <div id="shopSettingHint"
+         class="smart-muted">
+      選擇官方商城可自動帶入商城設定
+    </div>
+  </div>
+
+  <div class="smart-field"
+     id="shopDefaultsWrap"
+     hidden>
+
+  <label>商城預設設定</label>
+
+  <button type="button"
+          class="smart-btn secondary"
+          id="applyShopDefaultsBtn">
+    套用商城預設設定
+  </button>
+
+  <div id="shopDefaultsSummary"
+       class="smart-muted">
+  </div>
+
+</div>
 
 <div class="smart-field">
   <label>商品上架模式</label>
@@ -120,10 +152,21 @@
         </select>
       </div>
 
-      <div class="smart-field">
-        <label>結單日期／時間</label>
-        <input type="datetime-local" id="preorder_deadline">
-      </div>
+ <div class="smart-field">
+
+  <label>結單日期／時間</label>
+
+  <input type="datetime-local"
+         id="preorder_deadline">
+
+  <div id="shopDeadlineHint"
+       class="smart-muted"
+       hidden>
+    官方商城商品將依各品項的官方結單期限計算，
+    無官方期限的商品不自動設定結單日期。
+  </div>
+
+</div>
 
       <div class="smart-field">
         <label>預設規格庫存</label>

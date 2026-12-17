@@ -105,6 +105,7 @@ let query = supabase
   .from("products")
   .select("*")
   .eq("is_active", true)
+  .is("shop_id", null)
   .order("sort_order", { ascending: true })
   .order("created_at", { ascending: true })
 
@@ -465,4 +466,214 @@ window.resetAllFilters = async function(){
   if(stockAll) stockAll.classList.add("active")
 
   await loadProducts()
+}
+
+// ========================================
+// 常駐商城代購
+// ========================================
+
+let currentShopTab = "general"
+let isLoadingOfficialShops = false
+
+
+// 切換商品頁籤
+
+function switchShopTab(tab){
+
+  currentShopTab = tab
+
+  const isOfficial = tab === "official"
+
+  document.querySelectorAll(".tb-shop-tab")
+    .forEach(btn => {
+
+      const active = btn.dataset.shopTab === tab
+
+      btn.classList.toggle("active", active)
+
+      btn.setAttribute(
+        "aria-pressed",
+        String(active)
+      )
+
+    })
+
+  document.getElementById("productGrid")
+    .hidden = isOfficial
+
+  document.getElementById("officialShopPanel")
+    .hidden = !isOfficial
+
+  document.getElementById("generalSidebar")
+    .hidden = isOfficial
+
+  document.querySelector(".shop-layout")
+    .classList.toggle(
+      "official-mode",
+      isOfficial
+    )
+
+  if(isOfficial){
+
+    loadOfficialShops()
+
+  }
+
+}
+
+
+// ========================================
+// 讀取已公開的官方商城
+// ========================================
+
+async function loadOfficialShops(){
+
+  if(isLoadingOfficialShops) return
+
+  const container =
+    document.getElementById("officialShopGrid")
+
+  if(!container) return
+
+  isLoadingOfficialShops = true
+
+  container.innerHTML = `
+    <div class="tb-shop-empty">
+      商城載入中...
+    </div>
+  `
+
+  try{
+
+    const { data, error } = await supabase
+      .from("shops")
+      .select(`
+        id,
+        name,
+        slug,
+        cover_image_url,
+        description
+      `)
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true })
+
+    if(error) throw error
+
+    container.innerHTML = ""
+
+    if(!data || data.length === 0){
+
+      container.innerHTML = `
+        <div class="tb-shop-empty">
+          更多泰國好物籌備中，敬請期待 ♡
+        </div>
+      `
+
+      return
+
+    }
+
+    data.forEach(shop => {
+
+const card = document.createElement("a")
+
+card.className = "tb-official-shop-card"
+
+card.href =
+  "shop.html?brand=" +
+  encodeURIComponent(shop.slug)
+
+      card.innerHTML = `
+
+        <div class="tb-official-shop-cover">
+
+          ${shop.cover_image_url
+
+            ? `<img
+                src="${escapeHtml(
+                  safeImageUrl(shop.cover_image_url)
+                )}"
+                alt="${escapeHtml(shop.name)}"
+                loading="lazy">`
+
+            : escapeHtml(shop.name)
+
+          }
+
+        </div>
+
+        <div class="tb-official-shop-name">
+          ${escapeHtml(shop.name)}
+        </div>
+
+        <div class="tb-official-shop-desc">
+          ${escapeHtml(shop.description || "")}
+        </div>
+
+<div class="tb-official-shop-enter">
+  逛逛商城 →
+</div>
+
+      `
+
+      container.appendChild(card)
+
+    })
+
+  }catch(error){
+
+    console.error(
+      "官方商城載入失敗：",
+      error
+    )
+
+    container.innerHTML = `
+      <div class="tb-shop-empty">
+        商城載入失敗，請稍後再試。
+      </div>
+    `
+
+  }finally{
+
+    isLoadingOfficialShops = false
+
+  }
+
+}
+
+
+// ========================================
+// 頁籤事件初始化
+// ========================================
+
+function initShopTabs(){
+
+  document.querySelectorAll(".tb-shop-tab")
+    .forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        switchShopTab(btn.dataset.shopTab)
+
+      })
+
+    })
+
+}
+
+// ========================================
+// 初始化首頁頁籤
+// ========================================
+
+initShopTabs()
+
+const initialTab = new URLSearchParams(
+  window.location.search
+).get("tab")
+
+if(initialTab === "official"){
+
+  switchShopTab("official")
+
 }

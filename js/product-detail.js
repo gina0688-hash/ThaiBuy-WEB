@@ -97,6 +97,138 @@ function formatDeadline(deadline){
 
 
 // ======================================
+// 官方商城販售狀態判斷
+// ======================================
+
+function getShopBlockReason(product){
+
+  if(!product?.shop_id) return ""
+
+  if(product.is_active !== true){
+    return "此商品已下架"
+  }
+
+  if(
+    !currentShop ||
+    currentShop.id !== product.shop_id ||
+    currentShop.is_active !== true
+  ){
+    return "此商城尚未開放"
+  }
+
+  if(product.source_status === "sold_out"){
+    return "官方已售完"
+  }
+
+  if(
+    !["in_stock", "preorder"]
+      .includes(product.source_status)
+  ){
+    return "官方貨態確認中"
+  }
+
+  if(product.preorder_deadline){
+
+    const deadline = new Date(
+      product.preorder_deadline
+    ).getTime()
+
+    if(!Number.isFinite(deadline)){
+      return "結單時間確認中"
+    }
+
+    if(deadline <= Date.now()){
+      return "此商品已結單"
+    }
+
+  }else if(product.source_status === "preorder"){
+
+    return "結單時間確認中"
+
+  }
+
+  return ""
+
+}
+
+
+// ======================================
+// 官方商城商品規格判斷
+// ======================================
+
+function isShopVariantAvailable(product, variant){
+
+  if(!product.shop_id) return true
+
+  if(getShopBlockReason(product)){
+    return false
+  }
+
+  if(variant.is_active !== true){
+    return false
+  }
+
+  if(Number(variant.stock || 0) <= 0){
+    return false
+  }
+
+  if(
+    !["in_stock", "preorder"]
+      .includes(variant.source_status)
+  ){
+    return false
+  }
+
+  const price = Number(variant.price)
+
+  if(
+    !Number.isFinite(price) ||
+    price <= 0
+  ){
+    return false
+  }
+
+  return true
+
+}
+
+
+// ======================================
+// 商品貨態標籤
+// ======================================
+
+function getDetailProductBadge(product){
+
+  if(!product.shop_id) return null
+
+  const reason = getShopBlockReason(product)
+
+  if(reason){
+
+    return {
+      label: reason,
+      className: "source-blocked"
+    }
+
+  }
+
+  if(product.source_status === "preorder"){
+
+    return {
+      label: "官方預購中",
+      className: "source-preorder"
+    }
+
+  }
+
+  return {
+    label: "官方有貨",
+    className: "source-in-stock"
+  }
+
+}
+
+// ======================================
 // 初始化
 // ======================================
 
@@ -105,6 +237,7 @@ const params = new URLSearchParams(window.location.search)
 const id = params.get("id")
 
 let currentProduct = null
+let currentShop = null
 let detailCountdownTimer = null
 
 loadProduct()
@@ -139,6 +272,51 @@ async function loadProduct(){
 
   currentProduct = product
 
+
+  // ======================================
+// 確認商品所屬商城
+// ======================================
+
+currentShop = null
+
+if(product.shop_id){
+
+  const { data: shop, error: shopError } =
+    await supabase
+      .from("shops")
+      .select("id, name, slug, is_active")
+      .eq("id", product.shop_id)
+      .eq("is_active", true)
+      .maybeSingle()
+
+  if(shopError || !shop){
+
+    document.getElementById(
+      "productDetail"
+    ).innerHTML = `
+      <div class="tb-detail-soldout">
+        此商城尚未開放或暫停服務
+      </div>
+    `
+
+    return
+
+  }
+
+  currentShop = shop
+
+  const backBtn = document.getElementById(
+    "detailBackBtn"
+  )
+
+  if(backBtn){
+
+    backBtn.textContent =
+      `← 返回 ${shop.name} 商城`
+
+  }
+
+}
 
   // 取得商品規格
 
@@ -175,11 +353,15 @@ async function loadProduct(){
   }
 
 
-  const safeVariants = (variants || [])
+const safeVariants = (variants || [])
 
-    .filter(v => Number(v.stock || 0) > 0)
+  .filter(v => Number(v.stock || 0) > 0)
 
-    .sort((a,b)=>{
+  .filter(v =>
+    isShopVariantAvailable(product, v)
+  )
+
+  .sort((a,b)=>{
 
       // 先照品名 / 款式排序
 
@@ -284,9 +466,29 @@ async function loadProduct(){
   const safeDescription = escapeHtml(product.description)
 
 
-  const showCountdown =
-    product.display_status === "current" &&
-    product.preorder_deadline
+const showCountdown =
+  !!product.preorder_deadline &&
+  (
+    product.display_status === "current" ||
+    (
+      product.shop_id &&
+      product.source_status === "preorder"
+    )
+  )
+
+const shopBlockReason =
+  getShopBlockReason(product)
+
+const productBadge =
+  getDetailProductBadge(product)
+
+const unavailableText =
+  shopBlockReason ||
+  (
+    product.shop_id
+      ? "目前沒有可購買的規格"
+      : "此商品目前已售完"
+  )
 
 
   const countdownText = showCountdown
@@ -392,9 +594,24 @@ async function loadProduct(){
       <section class="tb-detail-info">
 
 
-        <!-- 商品名稱 -->
+<!-- 所屬官方商城 -->
 
-        <h2>${safeProductName}</h2>
+${
+  currentShop
+    ? `
+      <a class="tb-detail-shop-link"
+         href="shop.html?brand=${encodeURIComponent(currentShop.slug)}">
+
+        ♡ ${escapeHtml(currentShop.name)} 商城代購
+
+      </a>
+    `
+    : ""
+}
+
+<!-- 商品名稱 -->
+
+<h2>${safeProductName}</h2>
 
 
         <!-- 商品狀態 -->
@@ -419,6 +636,18 @@ async function loadProduct(){
 
           </span>
 
+
+<!-- 官方商城貨態 -->
+
+${
+  productBadge
+    ? `
+      <span class="tb-detail-badge ${productBadge.className}">
+        ${escapeHtml(productBadge.label)}
+      </span>
+    `
+    : ""
+}
 
           <!-- 二補設定 -->
 
@@ -553,7 +782,11 @@ async function loadProduct(){
 
                         ${escapeHtml(v.name)}
                         - TWD $${Number(v.price || 0)}
-                        （庫存：${Number(v.stock || 0)}）
+                        ${
+  product.shop_id
+    ? ""
+    : `（庫存：${Number(v.stock || 0)}）`
+}
 
                       </option>
 
@@ -565,9 +798,9 @@ async function loadProduct(){
 
               : `
 
-                <div class="tb-detail-soldout">
-                  此商品目前已售完
-                </div>
+<div class="tb-detail-soldout">
+  ${escapeHtml(unavailableText)}
+</div>
 
               `
           }
@@ -604,13 +837,17 @@ async function loadProduct(){
 
             : `
 
-              <button
-                class="btn-primary tb-detail-add"
-                type="button"
-                disabled
-              >
-                已售完
-              </button>
+<button
+  class="btn-primary tb-detail-add"
+  type="button"
+  disabled
+>
+  ${
+    product.shop_id
+      ? escapeHtml(unavailableText)
+      : "已售完"
+  }
+</button>
 
             `
         }
@@ -749,7 +986,11 @@ async function loadProduct(){
 
         ${escapeHtml(v.name)}
         - TWD $${Number(v.price || 0)}
-        （庫存：${Number(v.stock || 0)}）
+${
+  product.shop_id
+    ? ""
+    : `（庫存：${Number(v.stock || 0)}）`
+}
 
       </option>
 
@@ -919,7 +1160,15 @@ function updatePrice(){
 
   if(stockEl){
 
-    stockEl.innerText = `目前庫存：${stock}`
+    stockEl.innerText = currentProduct?.shop_id
+
+  ? (
+      stock > 0
+        ? "目前可接受代購"
+        : "目前暫停接單"
+    )
+
+  : `目前庫存：${stock}`
 
     if(stock <= 0){
 
@@ -1000,11 +1249,150 @@ window.addDetailToCart = async function(){
   }
 
 
+// ======================================
+// 官方商城商品即時驗證
+// ======================================
+
+if(currentProduct?.shop_id){
+
+  try{
+
+    // 重新取得商品最新狀態
+
+    const { data: latestProduct, error: productError } =
+      await supabase
+        .from("products")
+        .select("*")
+        .eq("id", id)
+        .eq("is_active", true)
+        .maybeSingle()
+
+    if(productError) throw productError
+
+    if(!latestProduct){
+
+      alert("此商品已下架")
+      return
+
+    }
+
+    if(
+      latestProduct.shop_id !==
+      currentProduct.shop_id
+    ){
+
+      alert("商品資料已更新，請重新整理頁面")
+      return
+
+    }
+
+
+    // 重新確認商城是否公開
+
+    const { data: latestShop, error: shopError } =
+      await supabase
+        .from("shops")
+        .select("id, name, slug, is_active")
+        .eq("id", latestProduct.shop_id)
+        .eq("is_active", true)
+        .maybeSingle()
+
+    if(shopError) throw shopError
+
+    currentShop = latestShop
+
+    const reason =
+      getShopBlockReason(latestProduct)
+
+    if(reason){
+
+      alert(reason)
+      return
+
+    }
+
+
+    // 重新確認選擇的規格
+
+    const { data: latestVariant, error: variantError } =
+      await supabase
+        .from("product_variants")
+        .select("*")
+        .eq("id", variantId)
+        .eq("product_id", id)
+        .eq("is_active", true)
+        .maybeSingle()
+
+    if(variantError) throw variantError
+
+    if(
+      !latestVariant ||
+      !isShopVariantAvailable(
+        latestProduct,
+        latestVariant
+      )
+    ){
+
+      alert(
+        "此規格目前無法購買，請重新整理頁面"
+      )
+
+      return
+
+    }
+
+
+    // 價格、庫存及付款設定變動時要求重新確認
+
+    if(
+      Number(latestVariant.price) !== originalPrice ||
+      Number(latestVariant.stock) !== stock ||
+      latestVariant.name !== pureVariantName ||
+      String(latestVariant.group_name || "").trim()
+        !== groupName ||
+      latestProduct.name !== currentProduct.name ||
+      latestProduct.preorder_type
+        !== currentProduct.preorder_type ||
+      !!latestProduct.deposit_required
+        !== !!currentProduct.deposit_required ||
+      Number(latestProduct.deposit_amount || 0)
+        !== Number(currentProduct.deposit_amount || 0)
+    ){
+
+      alert(
+        "商品資訊已更新，請重新整理頁面後再購買"
+      )
+
+      return
+
+    }
+
+    currentProduct = latestProduct
+
+  }catch(error){
+
+    console.error(
+      "商城商品驗證失敗：",
+      error
+    )
+
+    alert(
+      "暫時無法確認商品狀態，請稍後再試"
+    )
+
+    return
+
+  }
+
+}
+
   // 等待購物車實際執行結果
 
-  const ok = await addToCart({
+const ok = await addToCart({
 
     product_id:id,
+
+    shop_id:currentProduct?.shop_id || null,
 
     product_name:currentProduct?.name || "",
 
@@ -1070,6 +1458,30 @@ function startDetailCountdown(deadline){
 
     if(text === "已結單"){
 
+      if(currentProduct?.shop_id){
+
+  const addBtn = document.getElementById(
+    "addDetailBtn"
+  )
+
+  if(addBtn){
+
+    addBtn.disabled = true
+
+    addBtn.textContent = "已結單"
+
+  }
+
+  document.getElementById(
+    "variantSelect"
+  )?.setAttribute("disabled", "")
+
+  document.getElementById(
+    "variantGroupSelect"
+  )?.setAttribute("disabled", "")
+
+}
+
       box.style.background = "#f3f4f6"
 
       box.style.borderColor = "#d1d5db"
@@ -1098,6 +1510,25 @@ function startDetailCountdown(deadline){
 // ======================================
 
 window.goBackHome = function(){
+
+  if(currentShop?.slug){
+
+    window.location.href =
+      "./shop.html?brand=" +
+      encodeURIComponent(currentShop.slug)
+
+    return
+
+  }
+
+  if(currentProduct?.shop_id){
+
+    window.location.href =
+      "./index.html?tab=official"
+
+    return
+
+  }
 
   window.location.href = "./index.html"
 
