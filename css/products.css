@@ -601,3 +601,55 @@ body:has(.shop-page){
   }
 }
 
+/* ========================================
+   首頁分類切換區 — 固定滿版
+   ======================================== */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.tb-shop-tabs-fixed {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0 0 22px;
+  padding: 4px;
+  gap: 5px;
+  background: #ebded2;
+  border: 1px solid #e5d8cd;
+  border-radius: 9px;
+}
+
+.tb-shop-tabs-fixed .tb-shop-tab {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  padding: 6px 12px;
+  margin: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+
+  .tb-shop-tabs-fixed {
+    margin-bottom: 16px;
+  }
+
+  .tb-shop-tabs-fixed .tb-shop-tab {
+    font-size: 13px;
+    height: 36px;
+    min-height: 36px;
+  }
+
+}

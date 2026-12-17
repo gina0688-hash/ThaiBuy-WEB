@@ -549,35 +549,100 @@
 
 </div>
 
+<!-- 官方商城批次管理 -->
+
+<div id="shopBatchPanel" hidden>
+
+  <div id="shopProductStats"
+       class="pv-shop-stats">
+  </div>
+
+  <div class="pv-batch-toolbar">
+
+    <label class="pv-batch-check">
+
+      <input type="checkbox"
+             id="selectAllShopProducts"
+             disabled>
+
+      全選篩選結果
+
+    </label>
+
+    <span id="selectedShopProductCount">
+      已選取 0 件
+    </span>
+
+    <div class="pv-batch-actions">
+
+      <button type="button"
+              id="batchPublishBtn"
+              class="btn-primary"
+              disabled>
+
+        批次上架
+
+      </button>
+
+      <button type="button"
+              id="batchUnpublishBtn"
+              class="btn-danger"
+              disabled>
+
+        批次下架
+
+      </button>
+
+      <button type="button"
+              id="clearShopSelectionBtn"
+              disabled>
+
+        取消選取
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 
       <!-- 搜尋及篩選工具列 -->
 
-      <div class="product-toolbar">
+<div class="product-toolbar">
 
-        <input
-          id="searchKeyword"
-          placeholder="搜尋商品名稱 / 描述 / 規格"
-        >
+  <input
+    id="searchKeyword"
+    placeholder="搜尋商品名稱 / 描述 / 規格"
+  >
 
-        <select id="searchSeries">
-          <option value="">全部系列</option>
-        </select>
+  <select id="searchSeries">
+    <option value="">全部系列</option>
+  </select>
 
-        <select id="searchStatus">
-          <option value="">全部狀態</option>
-          <option value="true">上架中</option>
-          <option value="false">已下架</option>
-        </select>
+  <select id="searchStatus">
+    <option value="">全部狀態</option>
+    <option value="true">上架中</option>
+    <option value="false">已下架</option>
+  </select>
 
-        <button
-          type="button"
-          class="btn-secondary"
-          onclick="loadProducts()"
-        >
-          搜尋
-        </button>
+  <select id="searchSourceStatus" hidden>
+    <option value="">全部官方貨態</option>
+    <option value="in_stock">官方有貨</option>
+    <option value="preorder">官方預購中</option>
+    <option value="sold_out">官方已售完</option>
+    <option value="unknown">官方待確認</option>
+  </select>
 
-      </div>
+  <button
+    type="button"
+    class="btn-secondary"
+    onclick="loadProducts()"
+  >
+    搜尋
+  </button>
+
+</div>
 
 
       <!-- 商品列表表頭 -->

@@ -1388,3 +1388,112 @@ body.thai-frontend:has(.shop-page){
   }
 
 }
+
+/* ========================================
+   首頁分類頁籤｜淺色雙入口
+   ======================================== */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.thai-frontend .tb-shop-tabs-fixed {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+  margin: 0 auto 24px;
+  padding: 0;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* 分類按鈕 */
+
+.thai-frontend .tb-shop-tabs-fixed .tb-shop-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 6px 14px;
+  margin: 0;
+
+  background: #fffaf5;
+  border: 1px solid #e5d8cd;
+  border-radius: 8px;
+  box-shadow: none;
+
+  color: #796b63;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+
+/* 滑鼠移入 */
+
+.thai-frontend .tb-shop-tabs-fixed .tb-shop-tab:hover {
+  background: #f3e7dc;
+  border-color: #c9aa94;
+  color: #89523c;
+}
+
+
+/* 目前選中的分類 */
+
+.thai-frontend .tb-shop-tabs-fixed .tb-shop-tab.active {
+  background: #ebd9ca;
+  border-color: #ba947a;
+  color: #89523c;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+
+/* 小圖示 */
+
+.thai-frontend .tb-tab-icon {
+  font-size: 17px;
+  line-height: 1;
+  color: #a96e4d;
+}
+
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+
+  .thai-frontend .tb-shop-tabs-fixed {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .thai-frontend .tb-shop-tabs-fixed .tb-shop-tab {
+    font-size: 13px;
+    height: 38px;
+    min-height: 38px;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .thai-frontend .tb-tab-icon {
+    font-size: 15px;
+  }
+
+}

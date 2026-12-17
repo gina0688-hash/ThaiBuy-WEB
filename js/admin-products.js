@@ -95,6 +95,12 @@ let shops = [];
 let managementMode = "general";
 let currentShopId = null;
 let isSavingShop = false;
+// 官方商城批次管理
+
+let selectedShopProductIds = new Set();
+let visibleShopProducts = [];
+let isBatchUpdating = false;
+let isShopListLoading = false;
 
 // 商品圖片管理
 let productImages = [];
@@ -1231,6 +1237,530 @@ async function saveShop(shop, dialog) {
 }
 
 // ========================================
+// 官方商城商品批次管理
+// ========================================
+
+function isShopProductMode() {
+
+    return managementMode === "shops" &&
+        !!currentShopId;
+
+}
+
+
+// ========================================
+// 更新批次工具列
+// ========================================
+
+function updateShopBatchToolbar() {
+
+    const panel =
+        document.getElementById("shopBatchPanel");
+
+    const selectAll =
+        document.getElementById("selectAllShopProducts");
+
+    const count =
+        document.getElementById("selectedShopProductCount");
+
+    const sourceFilter =
+        document.getElementById("searchSourceStatus");
+
+    const toolbar =
+        document.querySelector(".product-toolbar");
+
+    const show = isShopProductMode();
+
+    panel.hidden = !show;
+    sourceFilter.hidden = !show;
+
+    toolbar.classList.toggle(
+        "shop-mode",
+        show
+    );
+
+    if (!show) return;
+
+    const total = visibleShopProducts.length;
+
+    const selected =
+        selectedShopProductIds.size;
+
+    const busy =
+        isBatchUpdating || isShopListLoading;
+
+    count.textContent =
+        `已選取 ${selected} / ${total} 件`;
+
+    selectAll.checked =
+        total > 0 && selected === total;
+
+    selectAll.indeterminate =
+        selected > 0 && selected < total;
+
+    selectAll.disabled =
+        busy || total === 0;
+
+    document.getElementById(
+        "batchPublishBtn"
+    ).disabled = busy || selected === 0;
+
+    document.getElementById(
+        "batchUnpublishBtn"
+    ).disabled = busy || selected === 0;
+
+    document.getElementById(
+        "clearShopSelectionBtn"
+    ).disabled = busy || selected === 0;
+
+    sourceFilter.disabled = isBatchUpdating;
+
+
+    // 同步每件商品的勾選狀態
+
+    document.querySelectorAll(
+        ".pv-product-check"
+    ).forEach(input => {
+
+        const checked =
+            selectedShopProductIds.has(
+                input.dataset.productId
+            );
+
+        input.checked = checked;
+        input.disabled = busy;
+
+        input.closest(".product-item")
+            ?.classList.toggle(
+                "pv-selected",
+                checked
+            );
+
+    });
+
+    document.querySelectorAll(
+        ".pv-quick-publish, .pv-quick-unpublish"
+    ).forEach(button => {
+
+        button.disabled = busy;
+
+    });
+
+}
+
+
+// ========================================
+// 顯示商城商品統計
+// ========================================
+
+function renderShopProductStats() {
+
+    const container =
+        document.getElementById("shopProductStats");
+
+    if (!container) return;
+
+    const rows = visibleShopProducts;
+
+    const stats = [
+
+        {
+            label: "篩選商品",
+            count: rows.length,
+            color: ""
+        },
+
+        {
+            label: "上架中",
+            count: rows.filter(
+                p => p.is_active === true
+            ).length,
+            color: "stat-green"
+        },
+
+        {
+            label: "已下架",
+            count: rows.filter(
+                p => p.is_active !== true
+            ).length,
+            color: "stat-red"
+        },
+
+        {
+            label: "官方有貨",
+            count: rows.filter(
+                p => p.source_status === "in_stock"
+            ).length,
+            color: "stat-green"
+        },
+
+        {
+            label: "官方預購中",
+            count: rows.filter(
+                p => p.source_status === "preorder"
+            ).length,
+            color: "stat-gold"
+        },
+
+        {
+            label: "官方售完",
+            count: rows.filter(
+                p => p.source_status === "sold_out"
+            ).length,
+            color: "stat-red"
+        },
+
+        {
+            label: "官方待確認",
+            count: rows.filter(
+                p => ![
+                    "in_stock",
+                    "preorder",
+                    "sold_out"
+                ].includes(p.source_status)
+            ).length,
+            color: ""
+        }
+
+    ];
+
+    container.innerHTML = stats.map(s => `
+
+        <div class="pv-shop-stat ${s.color}">
+
+            <span>${s.label}</span>
+
+            <strong>${s.count}</strong>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// ========================================
+// 單件商品勾選
+// ========================================
+
+window.toggleShopProductSelection = function (
+    productId,
+    checked
+) {
+
+    if (
+        !isShopProductMode() ||
+        isBatchUpdating ||
+        isShopListLoading
+    ) return;
+
+    const product = visibleShopProducts.find(
+        p => p.id === productId
+    );
+
+    if (!product) return;
+
+    if (checked) {
+
+        selectedShopProductIds.add(productId);
+
+    } else {
+
+        selectedShopProductIds.delete(productId);
+
+    }
+
+    updateShopBatchToolbar();
+
+};
+
+
+// ========================================
+// 全選篩選結果
+// ========================================
+
+function selectAllShopProducts(checked) {
+
+    if (
+        !isShopProductMode() ||
+        isBatchUpdating ||
+        isShopListLoading
+    ) return;
+
+    selectedShopProductIds.clear();
+
+    if (checked) {
+
+        visibleShopProducts.forEach(p => {
+
+            selectedShopProductIds.add(p.id);
+
+        });
+
+    }
+
+    updateShopBatchToolbar();
+
+}
+
+
+// ========================================
+// 批次更新上下架狀態
+// ========================================
+
+async function updateShopProductsActive(
+    productIds,
+    active
+) {
+
+    if (
+        !isShopProductMode() ||
+        isBatchUpdating ||
+        isShopListLoading ||
+        isSavingProduct ||
+        isLoadingProductImages
+    ) return;
+
+
+    // 避免編輯中的舊資料覆蓋批次更新結果
+
+if (
+    editingId ||
+    !document.getElementById("productFormWrap")
+        .classList.contains("form-collapsed")
+) {
+
+        alert("請先完成商品編輯並收起表單");
+
+        return;
+
+    }
+
+
+    const shopId = currentShopId;
+
+    const shop = shops.find(
+        s => s.id === shopId
+    );
+
+    if (!shop) return;
+
+
+    // 確認商品屬於目前商城及篩選結果
+
+    const allowedIds = new Set(
+
+        visibleShopProducts.map(p => p.id)
+
+    );
+
+    const ids = [...new Set(productIds)]
+        .filter(id => allowedIds.has(id));
+
+    if (!ids.length) {
+
+        alert("請先選擇商品");
+
+        return;
+
+    }
+
+
+    // 排除已經是目標狀態的商品
+
+    const targetProducts =
+        visibleShopProducts.filter(p =>
+
+            ids.includes(p.id) &&
+            p.is_active !== active
+
+        );
+
+    if (!targetProducts.length) {
+
+        alert(
+            active
+                ? "選取商品皆已上架"
+                : "選取商品皆已下架"
+        );
+
+        return;
+
+    }
+
+
+    const action = active ? "上架" : "下架";
+
+    const targetIds =
+        targetProducts.map(p => p.id);
+
+    const blockedCount = targetProducts.filter(p =>
+
+        !["in_stock", "preorder"]
+            .includes(p.source_status) ||
+
+        (
+            p.source_status === "preorder" &&
+            !p.preorder_deadline
+        ) ||
+
+        (
+            p.preorder_deadline &&
+            (
+                !Number.isFinite(
+                    new Date(p.preorder_deadline).getTime()
+                ) ||
+
+                new Date(p.preorder_deadline).getTime()
+                    <= Date.now()
+            )
+        )
+
+    ).length;
+
+
+    let message =
+        `商城：${shop.name}\n` +
+        `確定${action} ${targetIds.length} 件商品？`;
+
+
+    if (active) {
+
+        if (shop.is_active) {
+
+            message +=
+                "\n\n注意：此商城已公開，" +
+                "商品上架後會立即對客人顯示。";
+
+        } else {
+
+            message +=
+                "\n\n商城尚未公開，" +
+                "本次上架不會公開整個商城。";
+
+        }
+
+
+        if (blockedCount > 0) {
+
+            message +=
+                `\n其中 ${blockedCount} 件商品` +
+                "因官方貨態或結單時間不可接單，" +
+                "上架後仍會受到購買限制。";
+
+        }
+
+    }
+
+
+    if (!confirm(message)) return;
+
+
+    isBatchUpdating = true;
+    isSavingProduct = true;
+
+    updateShopBatchToolbar();
+
+
+    const updatedIds = new Set();
+
+    // 分批更新，避免大量商品造成請求網址過長
+
+    const batchSize = 50;
+
+    try {
+
+        for (
+            let i = 0;
+            i < targetIds.length;
+            i += batchSize
+        ) {
+
+            const batch = targetIds.slice(
+                i,
+                i + batchSize
+            );
+
+            const { data, error } = await supabase
+
+                .from("products")
+
+                .update({
+                    is_active: active
+                })
+
+                .eq("shop_id", shopId)
+
+                .in("id", batch)
+
+                .select("id");
+
+            if (error) throw error;
+
+            for (const row of data || []) {
+
+                updatedIds.add(row.id);
+
+            }
+
+        }
+
+
+        const updated = updatedIds.size;
+
+        alert(
+            updated === targetIds.length
+
+                ? `已成功${action} ${updated} 件商品 🎉`
+
+                : `已${action} ${updated} 件商品，` +
+                  `另有 ${targetIds.length - updated} 件` +
+                  "未確認更新成功，請檢查列表。"
+        );
+
+
+    } catch (error) {
+
+        console.error("批次更新失敗：", error);
+
+        alert(
+            `批次${action}未完整完成。\n` +
+            `已確認更新：${updatedIds.size} 件。\n` +
+            `${error.message}\n` +
+            "請重新確認商品狀態。"
+        );
+
+    } finally {
+
+        isBatchUpdating = false;
+        isSavingProduct = false;
+
+        selectedShopProductIds.clear();
+
+        await loadProducts();
+
+    }
+
+}
+
+
+// ========================================
+// 單件商品快速上下架
+// ========================================
+
+window.quickShopProductActive = async function (
+    productId,
+    active
+) {
+
+    await updateShopProductsActive(
+        [productId],
+        active
+    );
+
+};
+
+// ========================================
 // 07｜商城切換及商品系列
 // ========================================
 
@@ -1255,6 +1785,20 @@ async function switchManagementMode(
 
     managementMode = mode;
     currentShopId = shopId;
+
+    selectedShopProductIds.clear();
+
+visibleShopProducts = [];
+
+isShopListLoading = false;
+
+document.getElementById(
+    "searchSourceStatus"
+).value = "";
+
+updateShopBatchToolbar();
+
+renderShopProductStats();
 
     // 讓前一次商品查詢失效
     productLoadVersion++;
@@ -2092,7 +2636,20 @@ window.toggleProductVariants = function (productId) {
 // 載入商品
 
 window.loadProducts = async function () {
+
+    if (isBatchUpdating) return;
+
     const loadVersion = ++productLoadVersion;
+
+    selectedShopProductIds.clear();
+
+visibleShopProducts = [];
+
+isShopListLoading = isShopProductMode();
+
+updateShopBatchToolbar();
+
+renderShopProductStats();
 
     const keyword =
         document.getElementById("searchKeyword")?.value.trim() || "";
@@ -2103,6 +2660,15 @@ window.loadProducts = async function () {
     const searchStatus =
         document.getElementById("searchStatus")?.value || "";
 
+        const searchSourceStatus =
+    isShopProductMode()
+
+        ? document.getElementById(
+            "searchSourceStatus"
+        ).value
+
+        : "";
+
     let query = supabase
         .from("products")
         .select(`
@@ -2112,7 +2678,8 @@ window.loadProducts = async function () {
                 name
             )
         `)
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: false })
+.order("id", { ascending: true });
 
     // 區分一般商品及官方商城商品
 
@@ -2155,7 +2722,58 @@ window.loadProducts = async function () {
         );
     }
 
-    const { data, error } = await query;
+    let data = [];
+let error = null;
+
+if (isShopProductMode()) {
+
+    // 官方商城分批讀取全部符合條件的商品
+
+    const pageSize = 100;
+
+    for (
+        let offset = 0;
+        ;
+        offset += pageSize
+    ) {
+
+        const result = await query.range(
+            offset,
+            offset + pageSize - 1
+        );
+
+        if (loadVersion !== productLoadVersion) {
+            return;
+        }
+
+        if (result.error) {
+
+            error = result.error;
+
+            break;
+
+        }
+
+        const rows = result.data || [];
+
+        data.push(...rows);
+
+        if (rows.length < pageSize) {
+            break;
+        }
+
+    }
+
+} else {
+
+    // 一般商品保留原本的查詢方式
+
+    const result = await query;
+
+    data = result.data || [];
+    error = result.error;
+
+}
 
     // 已切換商城或重新查詢，停止舊查詢
 
@@ -2163,18 +2781,67 @@ window.loadProducts = async function () {
         return;
     }
 
-    if (error) {
-        console.error("loadProducts error:", error);
-        return;
-    }
+ if (error) {
+
+    console.error("loadProducts error:", error);
+
+    isShopListLoading = false;
+
+    visibleShopProducts = [];
+
+    selectedShopProductIds.clear();
+
+    document.getElementById(
+        "productList"
+    ).textContent = "商品讀取失敗，請重新搜尋。";
+
+    updateShopBatchToolbar();
+
+    renderShopProductStats();
+
+    return;
+
+}
 
     const container =
         document.getElementById("productList");
 
     container.innerHTML = "";
 
-    for (const p of data) {
-        // 讀取啟用中的商品規格
+ for (const p of data) {
+
+    if (
+        loadVersion !== productLoadVersion
+    ) return;
+
+
+    // 官方商城貨態篩選
+
+    if (isShopProductMode() && searchSourceStatus) {
+
+        const status = [
+
+            "in_stock",
+            "preorder",
+            "sold_out"
+
+        ].includes(p.source_status)
+
+            ? p.source_status
+
+            : "unknown";
+
+
+        if (status !== searchSourceStatus) {
+
+            continue;
+
+        }
+
+    }
+
+
+    // 讀取啟用中的商品規格
 
         const {
             data: variantRows
@@ -2212,9 +2879,19 @@ window.loadProducts = async function () {
             }
         }
 
-        const div = document.createElement("div");
+if (loadVersion !== productLoadVersion) {
+    return;
+}
 
-        div.className = "product-item";
+if (isShopProductMode()) {
+
+    visibleShopProducts.push(p);
+
+}
+
+const div = document.createElement("div");
+
+div.className = "product-item";
 
         const isExpanded =
             expandedProducts.has(p.id);
@@ -2253,9 +2930,32 @@ window.loadProducts = async function () {
 
                 </div>
 
-                <div class="pv-name">
+<div class="pv-name">
 
-                    <b>${pvEscape(p.name)}</b>
+    ${p.shop_id && isShopProductMode() ? `
+
+        <label class="pv-product-select">
+
+            <input type="checkbox"
+
+                   class="pv-product-check"
+
+                   data-product-id="${pvEscape(p.id)}"
+
+                   onchange="toggleShopProductSelection(
+                       '${p.id}',
+                       this.checked
+                   )"
+
+                   disabled>
+
+            選取商品
+
+        </label>
+
+    ` : ""}
+
+    <b>${pvEscape(p.name)}</b>
 
                     <div class="small-muted">
 
@@ -2364,6 +3064,29 @@ window.loadProducts = async function () {
                 </div>
 
                 <div class="pv-actions">
+
+                ${p.shop_id && isShopProductMode() ? `
+
+    <button type="button"
+
+        class="${p.is_active
+            ? "pv-quick-unpublish"
+            : "pv-quick-publish"}"
+
+        onclick="quickShopProductActive(
+            '${p.id}',
+            ${!p.is_active}
+        )"
+
+        disabled>
+
+        ${p.is_active
+            ? "下架"
+            : "上架"}
+
+    </button>
+
+` : ""}
 
                     <button
                         type="button"
@@ -2613,6 +3336,14 @@ window.loadProducts = async function () {
             </div>
         `;
     }
+
+    // 更新商城商品統計及批次操作
+
+isShopListLoading = false;
+
+renderShopProductStats();
+
+updateShopBatchToolbar();
 };
 
 // ========================================
@@ -3290,7 +4021,73 @@ async function uploadSingleImage(file) {
 
 async function init() {
     // 先綁定商城頁籤事件
+// ========================================
+// 官方商城批次操作事件
+// ========================================
 
+document.getElementById(
+    "selectAllShopProducts"
+).addEventListener("change", e => {
+
+    selectAllShopProducts(e.target.checked);
+
+});
+
+
+document.getElementById(
+    "clearShopSelectionBtn"
+).addEventListener("click", () => {
+
+    if (isBatchUpdating) return;
+
+    selectedShopProductIds.clear();
+
+    updateShopBatchToolbar();
+
+});
+
+
+document.getElementById(
+    "batchPublishBtn"
+).addEventListener("click", async () => {
+
+    await updateShopProductsActive(
+
+        [...selectedShopProductIds],
+
+        true
+
+    );
+
+});
+
+
+document.getElementById(
+    "batchUnpublishBtn"
+).addEventListener("click", async () => {
+
+    await updateShopProductsActive(
+
+        [...selectedShopProductIds],
+
+        false
+
+    );
+
+});
+
+
+document.getElementById(
+    "searchSourceStatus"
+).addEventListener("change", () => {
+
+    if (!isBatchUpdating) {
+
+        loadProducts();
+
+    }
+
+});
     document.querySelectorAll(".pv-tab")
         .forEach(btn => {
             btn.addEventListener("click", () => {
