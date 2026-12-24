@@ -84,30 +84,25 @@ async function copyOrderNumber(){
 
 }
 
-
 // ======================================
-// 複製銀行帳號
+// 複製付款金額
 // ======================================
 
-async function copyBankAccount(){
+async function copyPaymentAmount(){
 
   if(!isValid) return
 
-  const bankAccount =
-    document.getElementById("bankAccountBox")
-      .textContent.trim()
-
   try{
 
-    await navigator.clipboard.writeText(bankAccount)
+    await navigator.clipboard.writeText(String(amount))
 
-    alert("銀行帳號已複製")
+    alert("付款金額已複製")
 
   }catch(error){
 
-    console.error("複製銀行帳號失敗：", error)
+    console.error("複製付款金額失敗：", error)
 
-    alert("複製失敗，請手動複製銀行帳號")
+    alert("複製失敗，請手動輸入付款金額")
 
   }
 

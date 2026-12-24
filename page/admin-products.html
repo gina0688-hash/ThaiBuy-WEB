@@ -137,7 +137,8 @@
 
   <label>商品歸屬</label>
 
-  <select id="shop_id">
+  <select id="shop_id"
+        onchange="refreshDeadlineMode()">
     <option value="">一般商品</option>
   </select>
 
@@ -241,8 +242,38 @@
               </select>
             </div>
 
-            <div class="field">
-              <label>結單日期 / 時間</label>
+<div class="field">
+
+  <div id="deadlineModeWrap" style="display:none;">
+
+    <label for="preorder_deadline_mode">
+      結單模式
+    </label>
+
+    <select id="preorder_deadline_mode"
+            onchange="refreshDeadlineMode()">
+
+      <option value="manual">
+        手動結單
+      </option>
+
+      <option value="auto">
+        自動結單
+      </option>
+
+    </select>
+
+    <div id="deadlineModeHint"
+         class="helper-text">
+    </div>
+
+  </div>
+
+  <label for="preorder_deadline">
+    結單日期 / 時間
+  </label>
+
+
 
               <input
                 type="datetime-local"

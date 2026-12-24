@@ -485,3 +485,27 @@ body.thai-frontend.tb-success-page{
   }
 
 }
+
+/* 綠界付款按鈕 */
+
+.tb-ecpay-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  background: #48745d;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.tb-ecpay-button:hover {
+  background: #365a47;
+  color: #fff;
+}

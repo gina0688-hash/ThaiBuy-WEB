@@ -29,7 +29,7 @@
       <h1>填寫訂單</h1>
 
       <p>
-        請先填寫完整資料並送出訂單，本名/電話/信箱請務必填寫正確，送單成功後系統會顯示匯款資訊。
+        請先填寫完整資料並送出訂單，本名/電話/信箱請務必填寫正確，送單成功後請依照系統指示完成付款。
       </p>
 
     </div>
@@ -119,43 +119,47 @@
       </section>
 
 
-      <!-- =================================
-           付款資料
-           ================================= -->
+ <!-- 付款資料 -->
 
-      <section class="checkout-card">
+<section class="checkout-card">
 
-        <div class="card-title-row">
-          <h2>付款資料</h2>
-          <span class="card-badge soft">送單後匯款</span>
-        </div>
+  <div class="card-title-row">
+    <h2>付款資料</h2>
+    <span class="card-badge soft">綠界支付</span>
+  </div>
 
-        <div class="form-grid two-col">
+  <div class="form-grid two-col">
 
-          <div class="field">
-            <label for="bankLast5">匯款帳號末五碼</label>
+    <div class="field">
+      <label for="bankLast5">
+        匯款帳號末五碼
+      </label>
 
-            <input id="bankLast5"
-                   inputmode="numeric"
-                   placeholder="請填寫末五碼">
-          </div>
+      <input id="bankLast5"
+             inputmode="numeric"
+             placeholder="請填寫末五碼">
+    </div>
 
-          <div class="field">
-            <label for="expectedRemitTime">
-              預計匯款時間
-            </label>
+    <div class="field">
+      <label for="expectedRemitTime">
+        預計付款時間
+      </label>
 
-            <input type="datetime-local"
-                   id="expectedRemitTime">
-          </div>
+      <input type="datetime-local"
+             id="expectedRemitTime">
+    </div>
 
-        </div>
+  </div>
 
-        <div class="hint-box">
-          送出訂單後，系統會顯示匯款帳號與付款提醒，請再依成功頁資訊完成匯款。
-        </div>
+<div class="hint-box">
+  本站採用綠界科技第三方金流服務。
+  送出訂單後，請依照訂單金額前往指定付款頁面完成付款，
+  並確認填寫的匯款帳號末五碼與實際付款帳號一致。
+  <br><br>
+  如需其他付款方式，請私訊官方客服。
+</div>
 
-      </section>
+</section>
 
 
       <!-- =================================
@@ -442,10 +446,9 @@
 
         </button>
 
-        <div class="submit-note">
-          送單成功後會顯示訂單編號與匯款資訊
-        </div>
-
+<div class="submit-note">
+  送單成功後會顯示訂單編號與付款連結
+</div>
       </section>
 
     </aside>

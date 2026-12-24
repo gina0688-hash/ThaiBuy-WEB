@@ -84,6 +84,8 @@ function safeSourceUrl(value) {
 // 商品管理
 let variants = [];
 let editingId = null;
+// 結單設定的原始資料快照
+let deadlineEditProduct = null;
 let expandedProducts = new Set();
 
 let isSavingProduct = false;
@@ -2100,6 +2102,371 @@ window.removeVariant = function (id) {
     renderVariants();
 };
 
+
+// ========================================
+// 官方商城結單模式管理
+// ========================================
+
+// 將資料庫時間轉為表單本地時間
+
+function deadlineToLocalInput(value) {
+
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+        return "";
+    }
+
+    return new Date(
+        date.getTime() -
+        date.getTimezoneOffset() * 60000
+    )
+        .toISOString()
+        .slice(0, 16);
+
+}
+
+
+// 取得自動結單設定
+
+function getAutoDeadlinePlan() {
+
+    const shopId =
+        document.getElementById("shop_id").value;
+
+    const product = deadlineEditProduct;
+
+    // 必須為原本所屬的官方商城商品
+
+    if (
+        !shopId ||
+        !product ||
+        product.id !== editingId ||
+        product.shop_id !== shopId
+    ) {
+        return null;
+    }
+
+    // 原本已使用自動模式：
+    // 保留資料庫既有結單日期
+
+    if (product.preorder_deadline_mode === "auto") {
+
+        return {
+            deadline: product.preorder_deadline || null
+        };
+
+    }
+
+    // 手動切換自動模式時，
+    // 必須具有可確認的官方資料
+
+    if (!product.source_url) {
+        return null;
+    }
+
+    const shop = shops.find(
+        s => s.id === shopId
+    );
+
+    if (
+        !shop ||
+        shop.preorder_buffer_days == null
+    ) {
+        return null;
+    }
+
+    const bufferDays = Number(
+        shop.preorder_buffer_days
+    );
+
+    if (
+        !Number.isInteger(bufferDays) ||
+        bufferDays < 0
+    ) {
+        return null;
+    }
+
+    // 官方有貨，不需要預購結單日期
+
+    if (product.source_status === "in_stock") {
+
+        return {
+            deadline: null
+        };
+
+    }
+
+    // 無法確認貨態或官方日期時，
+    // 不允許由手動切換為自動
+
+    if (
+        product.source_status !== "preorder" ||
+        !product.source_preorder_end
+    ) {
+        return null;
+    }
+
+    const sourceDate =
+        product.source_preorder_end;
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(sourceDate)) {
+        return null;
+    }
+
+    const dateCheck = new Date(
+        `${sourceDate}T00:00:00Z`
+    );
+
+    if (
+        !Number.isFinite(dateCheck.getTime()) ||
+        dateCheck.toISOString().slice(0, 10) !== sourceDate
+    ) {
+        return null;
+    }
+
+    // 統一依臺灣時間 23:59 結單
+
+    const officialDeadline = new Date(
+        `${sourceDate}T23:59:00+08:00`
+    );
+
+    const calculatedDeadline = new Date(
+
+        officialDeadline.getTime() -
+        bufferDays * 86400000
+
+    );
+
+    if (!Number.isFinite(calculatedDeadline.getTime())) {
+        return null;
+    }
+
+    return {
+
+        deadline: calculatedDeadline.toISOString()
+
+    };
+
+}
+
+
+// 更新結單模式畫面
+
+window.refreshDeadlineMode = function () {
+
+    const shopId =
+        document.getElementById("shop_id").value;
+
+    const wrap =
+        document.getElementById("deadlineModeWrap");
+
+    const mode =
+        document.getElementById("preorder_deadline_mode");
+
+    const input =
+        document.getElementById("preorder_deadline");
+
+    const hint =
+        document.getElementById("deadlineModeHint");
+
+    if (!wrap || !mode || !input || !hint) {
+        return;
+    }
+
+    // 一般商品維持原本手動設定
+
+    if (!shopId) {
+
+        wrap.style.display = "none";
+
+        mode.value = "manual";
+
+        input.disabled = false;
+
+        hint.textContent = "";
+
+        return;
+
+    }
+
+    wrap.style.display = "block";
+
+    const plan = getAutoDeadlinePlan();
+
+    const autoOption = mode.querySelector(
+        'option[value="auto"]'
+    );
+
+    autoOption.disabled = !plan;
+
+    if (!plan) {
+
+        mode.value = "manual";
+
+        input.disabled = false;
+
+        hint.textContent =
+            "尚未具備可確認的官方結單資料，請使用手動模式。";
+
+        return;
+
+    }
+
+    if (mode.value === "auto") {
+
+        input.disabled = true;
+
+        input.value = deadlineToLocalInput(
+            plan.deadline
+        );
+
+        const shop = shops.find(
+            s => s.id === shopId
+        );
+
+        hint.textContent =
+
+            "官方結單：" +
+            (
+                deadlineEditProduct?.source_preorder_end ||
+                "未設定"
+            ) +
+
+            "｜提前 " +
+            (
+                shop?.preorder_buffer_days ??
+                "未確認"
+            ) +
+
+            " 天";
+
+    } else {
+
+        input.disabled = false;
+
+        hint.textContent =
+            "手動設定的結單日期不會由結單同步功能覆蓋。";
+
+    }
+
+};
+
+
+// 產生儲存用結單欄位
+
+async function getDeadlineFields(shopId) {
+
+    const mode = shopId
+
+        ? document.getElementById(
+            "preorder_deadline_mode"
+        ).value
+
+        : "manual";
+
+    if (mode === "auto") {
+
+        const plan = getAutoDeadlinePlan();
+
+        if (!plan) {
+
+            throw new Error(
+                "無法確認官方結單資料，已停止儲存"
+            );
+
+        }
+
+        // 原本已使用自動模式：
+        // 不將表單上的日期重新寫入資料庫
+
+        if (
+            deadlineEditProduct?.preorder_deadline_mode
+                === "auto" &&
+            deadlineEditProduct.shop_id === shopId
+        ) {
+
+            return {
+
+                preorder_deadline_mode: "auto"
+
+            };
+
+        }
+
+        // 手動切換自動時重新確認商城設定
+
+        const currentShop = shops.find(
+            s => s.id === shopId
+        );
+
+        const { data: latestShop, error } =
+            await supabase
+                .from("shops")
+                .select("preorder_buffer_days")
+                .eq("id", shopId)
+                .single();
+
+        if (
+            error ||
+            !latestShop ||
+            latestShop.preorder_buffer_days !==
+                currentShop?.preorder_buffer_days
+        ) {
+
+            throw new Error(
+                "商城提前結單設定已變更，請重新整理後再操作"
+            );
+
+        }
+
+        return {
+
+            preorder_deadline_mode: "auto",
+
+            preorder_deadline: plan.deadline
+
+        };
+
+    }
+
+    // 手動結單模式
+
+    const input = document.getElementById(
+        "preorder_deadline"
+    ).value;
+
+    let deadline = input
+
+        ? new Date(input).toISOString()
+
+        : null;
+
+    // 日期未修改時保留資料庫原始時間精度
+
+    if (
+        deadlineEditProduct &&
+        input === deadlineToLocalInput(
+            deadlineEditProduct.preorder_deadline
+        )
+    ) {
+
+        deadline =
+            deadlineEditProduct.preorder_deadline || null;
+
+    }
+
+    return {
+
+        preorder_deadline_mode: "manual",
+
+        preorder_deadline: deadline
+
+    };
+
+}
 // ========================================
 // 09｜商品表單驗證及儲存
 // ========================================
@@ -2246,12 +2613,9 @@ window.saveProduct = async function () {
         const display_status =
             document.getElementById("display_status").value;
 
-        const preorderDeadlineInput =
-            document.getElementById("preorder_deadline").value;
-
-        const preorder_deadline = preorderDeadlineInput
-            ? new Date(preorderDeadlineInput).toISOString()
-            : null;
+const deadlineFields = await getDeadlineFields(
+    shop_id
+);
 
         const deposit_required =
             document.getElementById(
@@ -2293,37 +2657,145 @@ window.saveProduct = async function () {
         // 更新既有商品
         // ----------------------------------------
 
-        if (editingId) {
-            const { error } = await supabase
-                .from("products")
-                .update({
-                    shop_id,
-                    release_date,
-                    name,
-                    sort_order,
-                    description: desc,
-                    preorder_type,
-                    display_status,
-                    preorder_deadline,
-                    deposit_required,
-                    deposit_amount,
-                    preorder_note,
-                    payment_method,
-                    second_payment_rule,
-                    event_registration_enabled,
-                    shipping_method,
-                    series_id,
-                    is_active
-                })
-                .eq("id", editingId);
+if (editingId) {
 
-            if (error) {
-                console.error(error);
-                alert("更新失敗");
-                return;
+    // 確認商品編輯快照存在
+
+    if (
+        !deadlineEditProduct ||
+        deadlineEditProduct.id !== editingId
+    ) {
+
+        alert("商品編輯資料異常，請重新開啟商品");
+
+        return;
+
+    }
+
+    let updateQuery = supabase
+
+        .from("products")
+
+        .update({
+
+            shop_id,
+            release_date,
+            name,
+            sort_order,
+            description: desc,
+            preorder_type,
+            display_status,
+
+            ...deadlineFields,
+
+            deposit_required,
+            deposit_amount,
+            preorder_note,
+            payment_method,
+            second_payment_rule,
+            event_registration_enabled,
+            shipping_method,
+            series_id,
+            is_active
+
+        })
+
+        .eq("id", editingId);
+
+
+    // ====================================
+    // 官方商城資料防覆蓋檢查
+    // ====================================
+
+    if (
+        shop_id ||
+        deadlineEditProduct.shop_id
+    ) {
+
+        const expectedFields = [
+
+            "shop_id",
+
+            "source_url",
+
+            "source_status",
+
+            "source_preorder_end",
+
+            "preorder_deadline",
+
+            "preorder_deadline_mode"
+
+        ];
+
+        for (const field of expectedFields) {
+
+            const expectedValue =
+                deadlineEditProduct[field];
+
+            if (expectedValue == null) {
+
+                updateQuery = updateQuery.is(
+                    field,
+                    null
+                );
+
+            } else {
+
+                updateQuery = updateQuery.eq(
+                    field,
+                    expectedValue
+                );
+
             }
 
-            productId = editingId;
+        }
+
+    }
+
+
+    const {
+
+        data: updatedProduct,
+
+        error
+
+    } = await updateQuery
+
+        .select("id")
+
+        .maybeSingle();
+
+
+    if (error) {
+
+        console.error(error);
+
+        alert(
+            "更新失敗：" + error.message
+        );
+
+        return;
+
+    }
+
+
+    // 若資料已被其他程序修改，
+    // 更新條件不成立，不繼續儲存規格及圖片
+
+    if (!updatedProduct) {
+
+        alert(
+            "商品資料已變更或無法更新，" +
+            "本次儲存已停止。" +
+            "\n請重新開啟商品後再操作。"
+        );
+
+        return;
+
+    }
+
+    productId = editingId;
 
         } else {
 
@@ -2344,7 +2816,7 @@ window.saveProduct = async function () {
                     description: desc,
                     preorder_type,
                     display_status,
-                    preorder_deadline,
+                    ...deadlineFields,
                     deposit_required,
                     deposit_amount,
                     preorder_note,
@@ -3046,6 +3518,23 @@ div.className = "product-item";
                 <div class="pv-cell">
 
                     <small>結單時間</small>
+                    ${p.shop_id ? `
+
+    <small style="color:${
+        p.preorder_deadline_mode === "auto"
+            ? "#18724c"
+            : "#a96e4d"
+    };font-weight:600;">
+
+        ${
+            p.preorder_deadline_mode === "auto"
+                ? "自動結單"
+                : "手動結單"
+        }
+
+    </small>
+
+` : ""}
 
                     <span>
                         ${p.preorder_deadline
@@ -3538,6 +4027,31 @@ window.editProduct = async function (id) {
 
         renderShopOptions(product.shop_id || "");
 
+        // 保留編輯時的原始商品資料
+
+deadlineEditProduct = {
+    ...product
+};
+
+
+// 帶入商品原本的結單模式
+
+document.getElementById(
+    "preorder_deadline_mode"
+).value =
+
+    product.shop_id &&
+    product.preorder_deadline_mode === "auto"
+
+        ? "auto"
+
+        : "manual";
+
+
+// 更新結單模式畫面
+
+refreshDeadlineMode();
+
         // 帶入商品規格
 
         variants = vData.map(v => ({
@@ -3668,6 +4182,8 @@ window.deleteProduct = async function (id) {
 // 重置商品表單
 
 function resetForm() {
+
+    deadlineEditProduct = null;
     renderShopOptions(currentShopId || "");
 
     document.getElementById("release_date").value = "";
@@ -3713,9 +4229,15 @@ function resetForm() {
     toggleDepositAmount();
 
     variants = [];
-    editingId = null;
+editingId = null;
 
-    renderVariants();
+document.getElementById(
+    "preorder_deadline_mode"
+).value = "manual";
+
+refreshDeadlineMode();
+
+renderVariants();
 
     setFormMode(false);
 }
