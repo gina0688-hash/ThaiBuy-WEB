@@ -28,8 +28,49 @@ if(isValid){
   document.getElementById("orderNumberBox").textContent =
     orderNumber
 
-  document.getElementById("amountBox").textContent =
-    `TWD $${amount.toLocaleString("zh-TW")}`
+document.getElementById("amountBox").textContent =
+  `TWD $${amount.toLocaleString("zh-TW")}`
+
+
+// ======================================
+// 零元訂單：等待購得通知
+// ======================================
+
+if(amount === 0){
+
+  // 修改訂單成功提示
+  document.querySelector(".tb-success-heading p").textContent =
+    "目前無須付款，請等待購得通知。"
+
+  // 修改金額標題
+  document.querySelector(".tb-success-amount-label").textContent =
+    "目前應付金額"
+
+  // 隱藏付款資訊、複製金額按鈕及綠界連結
+  document.querySelector(".tb-success-bank").style.display =
+    "none"
+
+  // 將原本的付款提醒替換成購得通知
+  document.querySelector(".tb-success-reminder").innerHTML = `
+    <h2>請等待購得通知</h2>
+
+    <ol>
+      <li>
+        <strong>本筆訂單目前無須付款，請勿提前匯款。</strong>
+      </li>
+
+      <li>
+        待商品確認購得後，將另行通知付款資訊，
+        請收到通知後再進行付款。
+      </li>
+
+      <li>
+        請妥善保留訂單編號，以利後續查詢。
+      </li>
+    </ol>
+  `
+
+}
 
 }else{
 
@@ -90,7 +131,7 @@ async function copyOrderNumber(){
 
 async function copyPaymentAmount(){
 
-  if(!isValid) return
+  if(!isValid || amount <= 0) return
 
   try{
 
