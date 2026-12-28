@@ -1,11 +1,6 @@
 import { supabase } from "./supabase.js"
 
-const SECOND_PAYMENT_ACCOUNT_INFO = `
-補款帳號：
-銀行：你的銀行名稱
-代碼：812
-帳號：28881023699634
-`.trim()
+const SECOND_PAYMENT_URL = "https://p.ecpay.com.tw/7667E3E"
 
 const queryOrderNumber = document.getElementById("queryOrderNumber")
 const queryEmail = document.getElementById("queryEmail")
@@ -357,10 +352,11 @@ const totalSpent = paidOrders.reduce((sum, order) => {
       <b>$${Number(order.second_payment_amount || money.secondPaymentAmount || 0)}</b><br>
       補款狀態：<b>${formatSecondPaymentStatus(order.second_payment_status)}</b>
 
-      ${
-        order.second_payment_status !== "paid"
+            ${
+        order.second_payment_status !== "paid" &&
+        order.second_payment_status !== "submitted"
           ? `
-         <div style="
+<div style="
   margin-top:10px;
   background:linear-gradient(180deg,#fffaf5 0%, #fff 100%);
   border:1px solid #f7c9a8;
@@ -368,24 +364,74 @@ const totalSpent = paidOrders.reduce((sum, order) => {
   padding:14px 16px;
   color:#7c2d12;
 ">
-  <div style="font-size:15px;font-weight:800;color:#9a3412;margin-bottom:4px;">
-    補款匯款資訊
+
+  <div style="font-size:15px;font-weight:800;color:#9a3412;margin-bottom:8px;">
+    補款資訊
   </div>
 
-  <div style="font-size:12px;color:#c2410c;margin-bottom:10px;">
-    請務必確認帳號後再匯款
+  <div style="font-size:14px;margin-bottom:8px;">
+    金流服務：綠界科技 ECPay
   </div>
 
-  <div style="display:grid;gap:6px;font-size:14px;line-height:1.6;color:#7c2d12;">
-    <div>銀行：台新銀行</div>
-    <div>代碼：812</div>
-    <div>帳號：28881023699634</div>
+  <div style="font-size:13px;line-height:1.8;">
+    請依照本筆訂單的補款金額完成付款，
+    並於付款後填寫下方補款資料。
   </div>
+
+  <button
+    type="button"
+    class="copy-second-amount-btn"
+    data-amount="${Number(order.second_payment_amount || money.secondPaymentAmount || 0)}"
+    style="
+      display:block;
+      width:100%;
+      margin-top:12px;
+      padding:10px;
+      border:1px solid #e7d5c5;
+      border-radius:10px;
+      background:#fff;
+      color:#795d45;
+      font-weight:700;
+      cursor:pointer;
+    "
+  >
+    複製補款金額
+  </button>
+
+  <a
+    href="${SECOND_PAYMENT_URL}"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="
+      display:block;
+      margin-top:10px;
+      padding:12px 16px;
+      border-radius:10px;
+      background:#48745d;
+      color:#fff;
+      text-align:center;
+      text-decoration:none;
+      font-size:15px;
+      font-weight:700;
+    "
+  >
+    前往綠界付款 →
+  </a>
+
+  <div style="
+    margin-top:12px;
+    font-size:12px;
+    line-height:1.8;
+    color:#9a6b50;
+  ">
+    付款完成後請保留交易紀錄。<br>
+    如需其他付款方式，請私訊官方客服。
+  </div>
+
 </div>
           `
           : ""
       }
-    </div>
 
     ${
       order.second_payment_status === "paid"
@@ -434,7 +480,7 @@ const totalSpent = paidOrders.reduce((sum, order) => {
               <input
                 id="secondLast5-${order.id}"
                 type="text"
-                placeholder="請輸入補款帳號末五碼"
+                placeholder="請輸入實際付款帳號末五碼"
                 style="width:100%;box-sizing:border-box;border:1px solid #f0d9c7;background:#fffaf6;border-radius:14px;padding:12px 14px;font-size:14px;"
               >
 
@@ -535,6 +581,30 @@ const totalSpent = paidOrders.reduce((sum, order) => {
           </div>
     `
   }).join("")
+
+  // 複製補款金額
+
+queryResult.querySelectorAll(".copy-second-amount-btn").forEach(btn=>{
+
+  btn.addEventListener("click", async ()=>{
+
+    try{
+
+      await navigator.clipboard.writeText(btn.dataset.amount)
+
+      alert("補款金額已複製")
+
+    }catch(error){
+
+      console.error("複製補款金額失敗：", error)
+
+      alert("複製失敗，請手動輸入補款金額")
+
+    }
+
+  })
+
+})
 
   queryResult.querySelectorAll(".second-payment-btn").forEach(btn=>{
     btn.addEventListener("click", ()=>{
