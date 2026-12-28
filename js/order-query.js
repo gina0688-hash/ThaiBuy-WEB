@@ -352,86 +352,12 @@ const totalSpent = paidOrders.reduce((sum, order) => {
       <b>$${Number(order.second_payment_amount || money.secondPaymentAmount || 0)}</b><br>
       補款狀態：<b>${formatSecondPaymentStatus(order.second_payment_status)}</b>
 
-            ${
-        order.second_payment_status !== "paid" &&
-        order.second_payment_status !== "submitted"
-          ? `
-<div style="
-  margin-top:10px;
-  background:linear-gradient(180deg,#fffaf5 0%, #fff 100%);
-  border:1px solid #f7c9a8;
-  border-radius:14px;
-  padding:14px 16px;
-  color:#7c2d12;
-">
-
-  <div style="font-size:15px;font-weight:800;color:#9a3412;margin-bottom:8px;">
-    補款資訊
-  </div>
-
-  <div style="font-size:14px;margin-bottom:8px;">
-    金流服務：綠界科技 ECPay
-  </div>
-
-  <div style="font-size:13px;line-height:1.8;">
-    請依照本筆訂單的補款金額完成付款，
-    並於付款後填寫下方補款資料。
-  </div>
-
-  <button
-    type="button"
-    class="copy-second-amount-btn"
-    data-amount="${Number(order.second_payment_amount || money.secondPaymentAmount || 0)}"
-    style="
-      display:block;
-      width:100%;
-      margin-top:12px;
-      padding:10px;
-      border:1px solid #e7d5c5;
-      border-radius:10px;
-      background:#fff;
-      color:#795d45;
-      font-weight:700;
-      cursor:pointer;
-    "
-  >
-    複製補款金額
-  </button>
-
-  <a
-    href="${SECOND_PAYMENT_URL}"
-    target="_blank"
-    rel="noopener noreferrer"
-    style="
-      display:block;
-      margin-top:10px;
-      padding:12px 16px;
-      border-radius:10px;
-      background:#48745d;
-      color:#fff;
-      text-align:center;
-      text-decoration:none;
-      font-size:15px;
-      font-weight:700;
-    "
-  >
-    前往綠界付款 →
-  </a>
-
-  <div style="
-    margin-top:12px;
-    font-size:12px;
-    line-height:1.8;
-    color:#9a6b50;
-  ">
-    付款完成後請保留交易紀錄。<br>
-    如需其他付款方式，請私訊官方客服。
-  </div>
-
-</div>
-          `
-          : ""
-      }
+${
+  order.second_payment_status !== "paid" &&
+  order.second_payment_status !== "submitted"
+    ? renderSecondPaymentInfo(order, money)
+    : ""
+}
 
     ${
       order.second_payment_status === "paid"
@@ -601,6 +527,67 @@ queryResult.querySelectorAll(".copy-second-amount-btn").forEach(btn=>{
       alert("複製失敗，請手動輸入補款金額")
 
     }
+
+  })
+
+})
+
+// ========================================
+// 複製銀行代碼及銀行帳號
+// ========================================
+
+queryResult.querySelectorAll(
+  ".copy-second-payment-value"
+).forEach(btn=>{
+
+  btn.addEventListener("click", async ()=>{
+
+    try{
+
+      await navigator.clipboard.writeText(
+        btn.dataset.value
+      )
+
+      alert(`${btn.dataset.label}已複製`)
+
+    }catch(error){
+
+      console.error("複製付款資訊失敗", error)
+
+      alert("複製失敗，請手動複製")
+
+    }
+
+  })
+
+})
+
+
+// ========================================
+// 切換至 Email + 電話查詢
+// ========================================
+
+queryResult.querySelectorAll(
+  ".verify-payment-details-btn"
+).forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    queryOrderNumber.value = ""
+
+    renderEmpty(
+      "請驗證訂單資訊",
+      "請輸入下單時的 Email 與電話，重新查詢補款資訊。"
+    )
+
+    queryEmail.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    })
+
+    queryEmail.focus({
+      preventScroll: true
+    })
 
   })
 
@@ -814,6 +801,390 @@ function escapeHtml(str){
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;")
+}
+
+// ========================================
+// 顯示補款方式及付款資訊
+// ========================================
+
+function renderSecondPaymentInfo(order, money){
+
+  const method = order.second_payment_method
+
+  const details = order.second_payment_details
+
+  const amount = Number(
+    order.second_payment_amount ||
+    money.secondPaymentAmount ||
+    0
+  )
+
+  let paymentHtml = ""
+
+
+  // ======================================
+  // 綠界金流
+  // ======================================
+
+  if(method === "ecpay" && details){
+
+    let paymentUrl = ""
+
+    try{
+
+      const url = new URL(
+        details.info || SECOND_PAYMENT_URL
+      )
+
+      if(
+        url.protocol === "https:" &&
+        ["p.ecpay.com.tw", "ecpay.com.tw"].includes(
+          url.hostname
+        )
+      ){
+
+        paymentUrl = url.href
+
+      }
+
+    }catch(error){
+
+      console.error("付款連結格式錯誤", error)
+
+    }
+
+    paymentHtml = paymentUrl
+      ? `
+
+        <div style="font-size:14px;margin-bottom:8px;">
+          金流服務：綠界科技 ECPay
+        </div>
+
+        <div style="font-size:13px;line-height:1.8;">
+          請依照本筆訂單的補款金額完成付款。
+        </div>
+
+        ${renderCopyPaymentAmount(amount)}
+
+        <a
+          href="${escapeHtml(paymentUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="
+            display:block;
+            margin-top:10px;
+            padding:12px 16px;
+            border-radius:10px;
+            background:#48745d;
+            color:#fff;
+            text-align:center;
+            text-decoration:none;
+            font-size:15px;
+            font-weight:700;
+          "
+        >
+          前往綠界付款 →
+        </a>
+
+      `
+      : `<div>付款連結異常，請聯繫官方客服。</div>`
+
+  }
+
+
+  // ======================================
+  // 銀行轉帳
+  // ======================================
+
+  else if(method === "bank"){
+
+    if(!details){
+
+      paymentHtml = renderPaymentVerifyHint()
+
+    }else{
+
+      const bankCode = String(
+        details.bank_code || ""
+      )
+
+      const bankAccount = String(
+        details.bank_account || ""
+      )
+
+      if(
+        !/^\d{3}$/.test(bankCode) ||
+        !/^\d+$/.test(bankAccount)
+      ){
+
+        paymentHtml = `
+          銀行轉帳資訊尚未設定完成，
+          請聯繫官方客服。
+        `
+
+      }else{
+
+        paymentHtml = `
+
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">
+            銀行轉帳
+          </div>
+
+          ${renderPaymentCopyField(
+            "銀行代碼",
+            bankCode
+          )}
+
+          ${renderPaymentCopyField(
+            "銀行帳號",
+            bankAccount
+          )}
+
+          ${renderCopyPaymentAmount(amount)}
+
+        `
+
+      }
+
+    }
+
+  }
+
+
+  // ======================================
+  // 自訂補款方式
+  // ======================================
+
+  else if(method === "custom"){
+
+    if(!details){
+
+      paymentHtml = renderPaymentVerifyHint()
+
+    }else{
+
+      paymentHtml = `
+
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">
+          指定補款方式
+        </div>
+
+        <div style="
+          white-space:pre-wrap;
+          overflow-wrap:anywhere;
+          background:#fff;
+          border:1px solid #f0d9c7;
+          border-radius:10px;
+          padding:12px;
+          font-size:14px;
+        ">${escapeHtml(
+          details.info || "請聯繫官方客服確認付款方式。"
+        )}</div>
+
+        ${renderCopyPaymentAmount(amount)}
+
+      `
+
+    }
+
+  }
+
+
+  // ======================================
+  // 未取得付款設定
+  // ======================================
+
+  else{
+
+    paymentHtml = `
+      補款資訊暫時無法取得，請聯繫官方客服。
+    `
+
+  }
+
+
+  // ======================================
+  // 共用補款資訊外框
+  // ======================================
+
+  return `
+
+    <div style="
+      margin-top:10px;
+      background:linear-gradient(180deg,#fffaf5 0%,#fff 100%);
+      border:1px solid #f7c9a8;
+      border-radius:14px;
+      padding:14px 16px;
+      color:#7c2d12;
+    ">
+
+      <div style="
+        font-size:15px;
+        font-weight:800;
+        color:#9a3412;
+        margin-bottom:8px;
+      ">
+        補款資訊
+      </div>
+
+      ${paymentHtml}
+
+      <div style="
+        margin-top:12px;
+        font-size:12px;
+        line-height:1.8;
+        color:#9a6b50;
+      ">
+        付款完成後請保留交易紀錄。<br>
+        如需其他付款方式，請私訊官方客服。
+      </div>
+
+    </div>
+
+  `
+
+}
+
+
+// ========================================
+// 銀行代碼及銀行帳號顯示格
+// ========================================
+
+function renderPaymentCopyField(label, value){
+
+  return `
+
+    <div style="
+      padding:12px;
+      margin-bottom:8px;
+      background:#fff;
+      border:1px solid #f0d9c7;
+      border-radius:12px;
+    ">
+
+      <div style="
+        font-size:12px;
+        color:#9a6b50;
+        margin-bottom:4px;
+      ">
+        ${escapeHtml(label)}
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:8px;
+      ">
+
+        <div style="
+          font-size:17px;
+          font-weight:800;
+          color:#4f433c;
+          overflow-wrap:anywhere;
+          min-width:0;
+        ">
+          ${escapeHtml(value)}
+        </div>
+
+        <button
+          type="button"
+          class="copy-second-payment-value"
+          data-value="${escapeHtml(value)}"
+          data-label="${escapeHtml(label)}"
+          style="
+            border:1px solid #e7d5c5;
+            background:#fff8f2;
+            color:#795d45;
+            border-radius:8px;
+            padding:6px 10px;
+            font-size:12px;
+            cursor:pointer;
+          "
+        >
+          複製
+        </button>
+
+      </div>
+
+    </div>
+
+  `
+
+}
+
+
+// ========================================
+// 共用複製補款金額按鈕
+// ========================================
+
+function renderCopyPaymentAmount(amount){
+
+  return `
+
+    <button
+      type="button"
+      class="copy-second-amount-btn"
+      data-amount="${amount}"
+      style="
+        display:block;
+        width:100%;
+        margin-top:12px;
+        padding:10px;
+        border:1px solid #e7d5c5;
+        border-radius:10px;
+        background:#fff;
+        color:#795d45;
+        font-weight:700;
+        cursor:pointer;
+      "
+    >
+      複製補款金額
+    </button>
+
+  `
+
+}
+
+
+// ========================================
+// 補款資訊查詢驗證提醒
+// ========================================
+
+function renderPaymentVerifyHint(){
+
+  return `
+
+    <div style="
+      font-size:14px;
+      line-height:1.8;
+      margin-bottom:10px;
+    ">
+      🔒 為保障付款資訊安全，
+      請使用下單時的 Email 與電話查詢補款資訊。
+    </div>
+
+    <button
+      type="button"
+      class="verify-payment-details-btn"
+      style="
+        display:block;
+        width:100%;
+        border:none;
+        border-radius:10px;
+        padding:12px;
+        font-weight:700;
+        background:#48745d;
+        color:white;
+        cursor:pointer;
+      "
+    >
+      使用 Email ＋ 電話查詢
+    </button>
+
+  `
+
 }
 
 function formatSecondPaymentStatus(status){

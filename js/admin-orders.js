@@ -15,6 +15,35 @@ const user = await loadAuth()
 if(!user) throw new Error("未登入")
 
 bindLogout()
+
+// ======================================
+// 取得預設補款銀行帳號
+// ======================================
+
+let defaultBankPayment = {}
+
+try{
+
+  const { data, error } = await supabase.rpc(
+    "get_second_payment_bank_defaults"
+  )
+
+  if(error){
+
+    console.warn("預設銀行資訊載入失敗", error)
+
+  }else{
+
+    defaultBankPayment = data || {}
+
+  }
+
+}catch(error){
+
+  console.warn("預設銀行資訊載入失敗", error)
+
+}
+
 let overviewFilter = "all"
 let loadOrdersRunId = 0
 
@@ -589,6 +618,133 @@ ${
     onchange="updateSecondAmount('${o.id}', this.value)">
 </div>
 
+<!-- 補款方式設定 -->
+<div style="margin-top:12px;padding-top:12px;border-top:1px solid #e5e7eb;">
+
+  <div style="font-size:14px;font-weight:bold;margin-bottom:6px;">
+    補款方式
+  </div>
+
+  <select
+    class="second-payment-method"
+    style="width:100%;margin-bottom:8px;"
+  >
+    <option value="ecpay"
+      ${(o.second_payment_method || "ecpay") === "ecpay" ? "selected" : ""}>
+      綠界金流
+    </option>
+
+    <option value="bank"
+      ${o.second_payment_method === "bank" ? "selected" : ""}>
+      銀行轉帳
+    </option>
+
+    <option value="custom"
+      ${o.second_payment_method === "custom" ? "selected" : ""}>
+      自訂補款方式
+    </option>
+
+  </select>
+
+  <!-- 綠界付款資訊 -->
+<div class="second-payment-ecpay-fields">
+
+  <div style="font-size:13px;margin-bottom:4px;">
+    綠界付款連結
+  </div>
+
+  <input
+    type="url"
+    class="second-payment-ecpay-url"
+    value="${escapeHtml(
+      (o.second_payment_method || "ecpay") === "ecpay"
+        ? (o.second_payment_info || "https://p.ecpay.com.tw/7667E3E")
+        : "https://p.ecpay.com.tw/7667E3E"
+    )}"
+    style="width:100%;box-sizing:border-box;"
+  >
+
+</div>
+
+
+<!-- 銀行轉帳資訊 -->
+<div class="second-payment-bank-fields" style="display:none;">
+
+  <div style="font-size:13px;margin-bottom:4px;">
+    銀行代碼
+  </div>
+
+  <input
+    type="text"
+    inputmode="numeric"
+    maxlength="3"
+    class="second-payment-bank-code"
+    value="${escapeHtml(
+  o.second_payment_bank_code ||
+  defaultBankPayment.bank_code ||
+  ""
+)}"
+    placeholder="請輸入三位數銀行代碼"
+    style="width:100%;box-sizing:border-box;margin-bottom:8px;"
+  >
+
+  <div style="font-size:13px;margin-bottom:4px;">
+    銀行帳號
+  </div>
+
+  <input
+    type="text"
+    inputmode="numeric"
+    class="second-payment-bank-account"
+    value="${escapeHtml(
+  o.second_payment_bank_account ||
+  defaultBankPayment.bank_account ||
+  ""
+)}"
+    placeholder="請輸入銀行帳號"
+    style="width:100%;box-sizing:border-box;"
+  >
+
+</div>
+
+
+<!-- 自訂補款資訊 -->
+<div class="second-payment-custom-fields" style="display:none;">
+
+  <div style="font-size:13px;margin-bottom:4px;">
+    自訂補款資訊
+  </div>
+
+  <textarea
+    class="second-payment-custom-info"
+    rows="3"
+    placeholder="請輸入補款資訊"
+    style="width:100%;box-sizing:border-box;resize:vertical;"
+  >${escapeHtml(
+    o.second_payment_method === "custom"
+      ? (o.second_payment_info || "")
+      : ""
+  )}</textarea>
+
+</div>
+  <button
+    type="button"
+    class="save-second-payment-method"
+    style="
+      margin-top:8px;
+      background:#a77b55;
+      color:white;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    "
+  >
+    儲存補款方式
+  </button>
+
+</div>
+
 ${
   money.refundAmount > 0
     ? `
@@ -829,6 +985,201 @@ ${
 </div>
 </div>
     `
+
+// ==========================================
+// 補款方式設定
+// ==========================================
+
+const paymentMethodEl = div.querySelector(".second-payment-method")
+
+const ecpayFields = div.querySelector(".second-payment-ecpay-fields")
+const bankFields = div.querySelector(".second-payment-bank-fields")
+const customFields = div.querySelector(".second-payment-custom-fields")
+
+const ecpayUrlEl = div.querySelector(".second-payment-ecpay-url")
+const bankCodeEl = div.querySelector(".second-payment-bank-code")
+const bankAccountEl = div.querySelector(".second-payment-bank-account")
+const customInfoEl = div.querySelector(".second-payment-custom-info")
+
+const savePaymentMethodBtn = div.querySelector(".save-second-payment-method")
+
+
+if(paymentMethodEl && savePaymentMethodBtn){
+
+  // ======================================
+  // 切換付款方式及顯示欄位
+  // ======================================
+
+  const renderPaymentFields = ()=>{
+
+    const method = paymentMethodEl.value
+
+    ecpayFields.style.display =
+      method === "ecpay" ? "block" : "none"
+
+    bankFields.style.display =
+      method === "bank" ? "block" : "none"
+
+    customFields.style.display =
+      method === "custom" ? "block" : "none"
+
+  }
+
+  renderPaymentFields()
+
+  paymentMethodEl.addEventListener(
+    "change",
+    renderPaymentFields
+  )
+
+
+  // ======================================
+  // 儲存補款設定
+  // ======================================
+
+  savePaymentMethodBtn.addEventListener("click", async ()=>{
+
+    const method = paymentMethodEl.value
+
+    const updateData = {
+
+      second_payment_method: method,
+      second_payment_info: null,
+      second_payment_bank_code: null,
+      second_payment_bank_account: null
+
+    }
+
+
+    // 綠界金流
+    if(method === "ecpay"){
+
+      const url = ecpayUrlEl.value.trim()
+
+      try{
+
+        const parsedUrl = new URL(url)
+
+        if(
+          parsedUrl.protocol !== "https:" ||
+          !["p.ecpay.com.tw", "ecpay.com.tw"].includes(
+            parsedUrl.hostname
+          )
+        ){
+
+          throw new Error("付款連結格式錯誤")
+
+        }
+
+      }catch{
+
+        alert("請輸入正確的綠界付款連結")
+        return
+
+      }
+
+      updateData.second_payment_info = url
+
+    }
+
+
+    // 銀行轉帳
+    if(method === "bank"){
+
+      const bankCode = bankCodeEl.value.trim()
+      const bankAccount = bankAccountEl.value.trim()
+
+      if(!/^\d{3}$/.test(bankCode)){
+
+        alert("請輸入三位數銀行代碼")
+        return
+
+      }
+
+      if(!/^\d+$/.test(bankAccount)){
+
+        alert("請輸入正確的銀行帳號，僅限數字")
+        return
+
+      }
+
+      updateData.second_payment_bank_code = bankCode
+      updateData.second_payment_bank_account = bankAccount
+
+    }
+
+
+    // 自訂補款方式
+    if(method === "custom"){
+
+      const customInfo = customInfoEl.value.trim()
+
+      if(!customInfo){
+
+        alert("請輸入自訂補款資訊")
+        return
+
+      }
+
+      updateData.second_payment_info = customInfo
+
+    }
+
+
+    // 鎖定欄位
+    const controls = [
+
+      paymentMethodEl,
+      ecpayUrlEl,
+      bankCodeEl,
+      bankAccountEl,
+      customInfoEl,
+      savePaymentMethodBtn
+
+    ]
+
+    controls.forEach(el => el.disabled = true)
+
+    savePaymentMethodBtn.textContent = "儲存中..."
+
+
+    try{
+
+      const { data, error } = await supabase
+        .from("orders")
+        .update(updateData)
+        .eq("id", o.id)
+        .select("id")
+        .single()
+
+      if(error || !data){
+
+        throw error || new Error("找不到訂單")
+
+      }
+
+      Object.assign(o, updateData)
+
+      alert("補款方式已成功儲存")
+
+    }catch(error){
+
+      console.error("補款方式更新失敗", error)
+
+      alert("補款方式更新失敗")
+
+    }finally{
+
+      controls.forEach(el => el.disabled = false)
+
+      savePaymentMethodBtn.textContent = "儲存補款方式"
+
+    }
+
+  })
+
+}
+
 const toggleEl = div.querySelector(".toggle-btn")
 if(toggleEl){
   toggleEl.addEventListener("click", ()=>{
